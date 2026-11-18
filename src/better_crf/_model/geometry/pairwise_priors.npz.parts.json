@@ -1,0 +1,10 @@
+{
+  "format": "better_crf_npz_parts_v1",
+  "bytes": 8832369,
+  "sha256": "448cdd051ca27c7086b51954a13f303b7aef56985ee9cf82ffa5b17f42e5dc46",
+  "parts": [
+    "pairwise_priors.npz.part000",
+    "pairwise_priors.npz.part001",
+    "pairwise_priors.npz.part002"
+  ]
+}

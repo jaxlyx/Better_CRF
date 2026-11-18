@@ -1,0 +1,14 @@
+{
+  "format": "better_crf_npz_parts_v1",
+  "bytes": 20767471,
+  "sha256": "3945194e33e22fec360311ea58e5045fd388017dc0d7d1805766a73a861f8366",
+  "parts": [
+    "pair_templates.npz.part000",
+    "pair_templates.npz.part001",
+    "pair_templates.npz.part002",
+    "pair_templates.npz.part003",
+    "pair_templates.npz.part004",
+    "pair_templates.npz.part005",
+    "pair_templates.npz.part006"
+  ]
+}

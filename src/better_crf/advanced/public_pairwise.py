@@ -143,8 +143,8 @@ class PairwisePrior:
     @classmethod
     def load(cls, folder):
         folder = Path(folder)
-        with np.load(folder / "pairwise_priors.npz", allow_pickle=False) as z:
-            arrays = {key: z[key] for key in z.files}
+        from ..data import arrays as load_arrays
+        arrays = load_arrays(folder / "pairwise_priors.npz")
         return cls(arrays, json.loads((folder / "metadata.json").read_text(encoding="utf-8")))
 
     def subset(self, labels):

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 import hashlib
+import io
 import json
 from pathlib import Path
 
@@ -35,7 +36,23 @@ def sha256(path):
 
 
 def arrays(path):
-    with np.load(path, allow_pickle=False) as z:
+    """Read an NPZ or its lossless, checksummed deployment parts."""
+    path = Path(path)
+    if path.is_file():
+        with np.load(path, allow_pickle=False) as z:
+            return {k: z[k] for k in z.files}
+    manifest = read_json(path.with_name(path.name + ".parts.json"))
+    if manifest.get("format") != "better_crf_npz_parts_v1":
+        raise ValueError("Unsupported resource parts manifest.")
+    names = manifest.get("parts")
+    if not isinstance(names, list) or not names or names != [
+            path.name + f".part{i:03d}" for i in range(len(names))]:
+        raise ValueError("Invalid or noncontiguous resource parts.")
+    payload = b"".join((path.parent / name).read_bytes() for name in names)
+    if len(payload) != manifest.get("bytes") or (
+            hashlib.sha256(payload).hexdigest() != manifest.get("sha256")):
+        raise ValueError("Resource parts checksum mismatch: " + path.name)
+    with np.load(io.BytesIO(payload), allow_pickle=False) as z:
         return {k: z[k] for k in z.files}
 
 

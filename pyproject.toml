@@ -22,5 +22,5 @@ better-crf-editor = "better_crf.editor.server:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-better_crf = ["_model/*.npz", "_model/*.json", "_model/geometry/*.npz", "_model/geometry/*.json"]
+better_crf = ["_model/*.npz", "_model/*.npz.part*", "_model/*.json", "_model/geometry/*.npz", "_model/geometry/*.npz.part*", "_model/geometry/*.json"]
 "better_crf.editor" = ["*.js"]

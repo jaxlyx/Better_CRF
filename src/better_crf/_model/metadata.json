@@ -19,15 +19,26 @@
   "confidence": "Uncalibrated; no calibration transferred after refit.",
   "higher_order_training_observations_bundled": false,
   "runtime_template_storage": "The original activity scorer converts location/scale fields to torch.float32. These are stored in that same effective precision; support shrinkage keeps float64.",
+  "resource_layout": "Large NPZ resources use lossless contiguous parts with SHA256 manifests. Loading reconstructs identical NPZ bytes in memory.",
   "checksums": {
     "config.json": "9eaed4e2850091da42df5d12e3b6911bc682c4ccc289307b73c2aa76527162c4",
     "continuous_templates.npz": "d8a3648f6aa0ffd6541f15a10c893a5b903a66cf5def2e538fbc266382d2d73c",
     "feature_settings.json": "749ac841c56b71300119f49b536680a8b410953bd28974197d5a279a141a90f1",
-    "geometry/pairwise_priors.npz": "448cdd051ca27c7086b51954a13f303b7aef56985ee9cf82ffa5b17f42e5dc46",
+    "geometry/pairwise_priors.npz.part000": "18410afb86e2566b692d84197ea3be1b0248d903c02b8bf84495170dd0867262",
+    "geometry/pairwise_priors.npz.part001": "531eee19d2259de02a9227cdbb158c33480771661399f5f522112d371cb14b04",
+    "geometry/pairwise_priors.npz.part002": "b1bb28c20f80e795a193e9ad24d070afe5025f42e980bba3217994a3752954cf",
+    "geometry/pairwise_priors.npz.parts.json": "71862bd606e02cf5d9c252fa8d55a2ad4b25b32b161a4c56df271e902c8e30d2",
     "geometry/position_priors.npz": "075b4ecc3b65e22a049e0c88e7bad283271c524f867d376485ccfa464317e6bb",
-    "pair_templates.npz": "3945194e33e22fec360311ea58e5045fd388017dc0d7d1805766a73a861f8366",
+    "pair_templates.npz.part000": "b9c87fd8547f33d277028dbe13791643c95a809e61ef2bd225e82b4b13375505",
+    "pair_templates.npz.part001": "90e7fd1b68115798b9d5c6d228635c91503f0185b6b63e25690a3d7031fdc421",
+    "pair_templates.npz.part002": "d4ce8f6c82faa51dc202e482a037984afeebd453dc3bf915c5bda24fc28c1da4",
+    "pair_templates.npz.part003": "bb0883d8da593204b0f16dc22e5748d0a42ce39369211c1492595262b5702023",
+    "pair_templates.npz.part004": "6a4b9af7f5f87d8ecc48e95396513f0f4f493c74f433e903201a8379d32d7224",
+    "pair_templates.npz.part005": "50db216d71dbdf4083e630f741f122e13e45fbf4cb556daa4a3ebf36012bef2b",
+    "pair_templates.npz.part006": "a8dc026cb78a109802e271fbfefe4442f10410289b5696c22bdfc10c351a44b9",
+    "pair_templates.npz.parts.json": "eeb4c467193fe7ecd986e2b613918f7d6ce18343e2013c4f569c11cf5e6856ef",
     "performance.json": "a84ca9c7b1411d4c9951acc9f07cf9eeadf4fc49a36b4e9e9a8aa426116ca5eb",
     "geometry/metadata.json": "c70ac41cc5fd3a9bfe5e9498ff15ce1677e4b999ae768f3ce7800fdc108a6c2f"
   },
-  "signature": "602d4d1df873965b4e7abc2d66565394e6de9815d5bae7e749429eb1a303ac0b"
+  "signature": "c8edc01b453d963fa2bcac186291bd2b56f19e302518f86f823aa743d82febbc"
 }

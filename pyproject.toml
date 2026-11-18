@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "better-crf"
+version = "2.1.1"
+description = "Lightweight deployment package for C. elegans head-neuron identity inference"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24", "scipy>=1.11", "pandas>=2.0", "h5py>=3.8", "torch>=2.2"]
+
+[project.optional-dependencies]
+interactive = ["plotly>=5.18"]
+notebooks = ["plotly>=5.18", "nbformat>=5.9", "ipykernel>=6"]
+
+[project.scripts]
+better-crf = "better_crf.cli:main"
+better-crf-editor = "better_crf.editor.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+better_crf = ["_model/*.npz", "_model/*.json", "_model/geometry/*.npz", "_model/geometry/*.json"]
+"better_crf.editor" = ["*.js"]

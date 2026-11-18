@@ -1,0 +1,17 @@
+{
+  "version": "2.1",
+  "policy": "curated116",
+  "coordinate_order": [
+    "AP",
+    "DV",
+    "LR"
+  ],
+  "coordinate_unit": "um",
+  "training_animals_count": 116,
+  "settings": {
+    "min_animals": 5,
+    "shrinkage_df": 5.0,
+    "distance_floor": 2.0,
+    "beta_pseudocount": 0.5
+  }
+}

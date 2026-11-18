@@ -1,0 +1,33 @@
+{
+  "version": "2.1",
+  "package_version": "2.1.1",
+  "backend": "advanced21",
+  "source_release": "CRF_V1 2.1 / selected 2026-11-18",
+  "source_config_sha256": "9eaed4e2850091da42df5d12e3b6911bc682c4ccc289307b73c2aa76527162c4",
+  "source_metadata_sha256": "f8ee271d5036c5f9b681e498227c3a19c326c2f645b3f79abc885315e0d2ad1e",
+  "selected_candidate_id": "c_535c2d49c8fc",
+  "geometry_policy": "curated116",
+  "geometry_animals_count": 116,
+  "activity_training_animals": 328,
+  "coordinate_order": [
+    "AP",
+    "DV",
+    "LR"
+  ],
+  "coordinate_unit": "um",
+  "identities": 191,
+  "confidence": "Uncalibrated; no calibration transferred after refit.",
+  "higher_order_training_observations_bundled": false,
+  "runtime_template_storage": "The original activity scorer converts location/scale fields to torch.float32. These are stored in that same effective precision; support shrinkage keeps float64.",
+  "checksums": {
+    "config.json": "9eaed4e2850091da42df5d12e3b6911bc682c4ccc289307b73c2aa76527162c4",
+    "continuous_templates.npz": "d8a3648f6aa0ffd6541f15a10c893a5b903a66cf5def2e538fbc266382d2d73c",
+    "feature_settings.json": "749ac841c56b71300119f49b536680a8b410953bd28974197d5a279a141a90f1",
+    "geometry/pairwise_priors.npz": "448cdd051ca27c7086b51954a13f303b7aef56985ee9cf82ffa5b17f42e5dc46",
+    "geometry/position_priors.npz": "075b4ecc3b65e22a049e0c88e7bad283271c524f867d376485ccfa464317e6bb",
+    "pair_templates.npz": "3945194e33e22fec360311ea58e5045fd388017dc0d7d1805766a73a861f8366",
+    "performance.json": "a84ca9c7b1411d4c9951acc9f07cf9eeadf4fc49a36b4e9e9a8aa426116ca5eb",
+    "geometry/metadata.json": "c70ac41cc5fd3a9bfe5e9498ff15ce1677e4b999ae768f3ce7800fdc108a6c2f"
+  },
+  "signature": "602d4d1df873965b4e7abc2d66565394e6de9815d5bae7e749429eb1a303ac0b"
+}

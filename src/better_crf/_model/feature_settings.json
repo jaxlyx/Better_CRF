@@ -1,0 +1,36 @@
+{
+  "pair_settings": {
+    "min_frames": 100,
+    "min_block_frames": 30,
+    "min_state_frames": 60,
+    "min_blocks": 5,
+    "block_seconds": 15.0,
+    "clip_mad": 4.0,
+    "min_animals": 3,
+    "shrinkage": 5.0,
+    "condition_shrinkage": 5.0,
+    "variance_floor": 0.01,
+    "student_df": 5.0,
+    "max_log_ratio": 3.0,
+    "activity_neighbors": 8
+  },
+  "unary_settings": {
+    "clip_mad": 3.0,
+    "scale_floor_fraction": 0.1,
+    "min_valid": 100,
+    "min_state": 30,
+    "min_bouts": 2,
+    "min_state_blocks": 3,
+    "block_seconds": 15.0,
+    "bootstrap": 256,
+    "min_bootstrap_fraction": 0.8,
+    "se_floor": 0.03,
+    "student_df": 5.0,
+    "scale_floor": 0.05,
+    "shrinkage": 3.0,
+    "map_strength": 2.0,
+    "quadrature": 192,
+    "max_log_ratio": 4.0,
+    "seed": 20261112
+  }
+}

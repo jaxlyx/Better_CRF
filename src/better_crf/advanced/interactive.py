@@ -20,6 +20,7 @@ import pandas as pd
 
 from ..data import load_query, read_json, write_json, save_query, sha256
 from .engine import Config21, load, solve, feature_inputs
+from .progress import InferenceProgress
 from ..fingerprints import query_fingerprint, array_fingerprint
 from ..fingerprints import model_signature
 
@@ -111,6 +112,24 @@ def _normalised_json(value):
                                  if isinstance(x, np.ndarray) else x.item()))
 
 
+def relative_candidate_support(fields, labels, owners, row):
+    """Softmax over the whole non-hard-locked domain, including unassigned.
+
+    Other ROIs retain their current identities in the pairwise conditional
+    fields. This does not marginalize capacity-constrained reallocations and
+    is not a calibrated probability of biological correctness.
+    """
+    values = np.asarray(fields, float)
+    available = np.array([name == "__unassigned__" or name not in owners
+                          or owners[name] == row for name in labels], bool)
+    available &= np.isfinite(values)
+    result = np.full(len(labels), np.nan)
+    if available.any():
+        weights = np.exp(values[available] - values[available].max())
+        result[available] = weights / weights.sum()
+    return result
+
+
 class InteractiveSession:
     """Serialize edits, cache observed activity, and atomically commit inference."""
 
@@ -118,6 +137,7 @@ class InteractiveSession:
                  file_type="auto", anchors=None, activity_file=None, config=None,
                  coordinate_frame=None, registration="auto"):
         self._mutex = threading.RLock()
+        self._progress = InferenceProgress()
         self.input_file = Path(input_file).resolve()
         self.resource_folder = Path(resource_folder).resolve()
         self.output_folder = Path(output_folder).resolve()
@@ -200,6 +220,7 @@ class InteractiveSession:
         return list(self.constraints.identities)
 
     def _commit(self, manual, operation, *, selected=None, force=False):
+        self._progress.report("validate", 0.)
         proposal = self.constraints.proposed(manual)
         if proposal == self.constraints.manual and not force:
             if selected is not None:
@@ -207,13 +228,16 @@ class InteractiveSession:
             return self.state()
         started = time.perf_counter()
         if not proposal:
+            self._progress.report("restore_initial", .90)
             result = self.initial_result
             operation += "_restore_initial"
         else:
             q = replace(self.base_query, xyz=self._fixed_xyz.copy(),
                         anchors=self.constraints.combined(proposal),
                         coordinate_frame="AP_DV_LR").validate()
-            result = solve(self.resource, q, self.fixed_config, features=self.features)
+            result = solve(self.resource, q, self.fixed_config, features=self.features,
+                           progress=self._progress.report)
+        self._progress.report("verify", .99)
         self._check_result(result, self.constraints.combined(proposal))
         previous = np.asarray(self.result["prediction"], str)
         prediction = np.asarray(result["prediction"], str)
@@ -232,17 +256,21 @@ class InteractiveSession:
             changed_rows=self.changed_rows))
         return self.state()
 
-    def infer(self):
-        with self._mutex:
+    def progress(self):
+        """Read progress without waiting for the inference transaction lock."""
+        return self._progress.snapshot()
+
+    def infer(self, *, progress_id=None):
+        with self._mutex, self._progress.operation("infer", progress_id):
             return self._commit(dict(self.constraints.manual), "infer", force=True)
 
-    def add_constraint(self, row, identity):
-        with self._mutex:
+    def add_constraint(self, row, identity, *, progress_id=None):
+        with self._mutex, self._progress.operation("lock", progress_id):
             row = row_index(row)
             return self._commit({**self.constraints.manual, row: identity}, "lock", selected=row)
 
-    def remove_constraint(self, row):
-        with self._mutex:
+    def remove_constraint(self, row, *, progress_id=None):
+        with self._mutex, self._progress.operation("unlock", progress_id):
             row = self._validate_row(row)
             if row in self.pose_anchors:
                 raise ConstraintError(f"Pose anchor at ROI row {row} cannot be removed.")
@@ -250,8 +278,8 @@ class InteractiveSession:
             proposal.pop(row, None)
             return self._commit(proposal, "unlock", selected=row)
 
-    def clear_constraints(self):
-        with self._mutex:
+    def clear_constraints(self, *, progress_id=None):
+        with self._mutex, self._progress.operation("clear", progress_id):
             return self._commit({}, "clear", force=True)
 
     def _validate_row(self, row):
@@ -269,6 +297,9 @@ class InteractiveSession:
         with self._mutex:
             predictions = np.asarray(self.result["prediction"], str)
             ranking = np.asarray(self.result["ranking"], str)
+            labels = list(map(str, self.result["labels"]))
+            label_index = {name: index for index, name in enumerate(labels)}
+            fields = np.asarray(self.result["fields"], float)
             features = self.result.get("confidence_features", {})
             scores = np.asarray(features.get("normalised_full_score_margin",
                 np.full(len(predictions), np.nan)), float)
@@ -279,10 +310,18 @@ class InteractiveSession:
                 candidates = ([str(predictions[i])] if i in constraints else
                     [str(name) for name in ranking[i] if name == "__unassigned__"
                      or name not in owners or owners[name] == i][:5])
+                support = (np.full(len(labels), np.nan) if i in constraints else
+                           relative_candidate_support(fields[i], labels, owners, i))
+                candidate_support = [float(support[label_index[name]])
+                                     if np.isfinite(support[label_index[name]]) else None
+                                     for name in candidates]
                 rois.append(dict(row=i, roi_id=str(self.query.roi_id[i]),
                     AP=float(xyz[0]), DV=float(xyz[1]), LR=float(xyz[2]),
                     prediction=str(predictions[i]),
                     topk=candidates,
+                    topk_support=candidate_support,
+                    other_support=(max(0., 1.-sum(candidate_support))
+                                   if all(v is not None for v in candidate_support) else None),
                     score=float(scores[i]) if np.isfinite(scores[i]) else None,
                     confidence=None,
                     lock="pose_anchor" if i in self.pose_anchors else
@@ -307,6 +346,11 @@ class InteractiveSession:
                 initial_seconds=float(self.initial_seconds),
                 cached_activity_feature_seconds=float(self.feature_seconds),
                 score_status="normalised local full-score margin; not a posterior probability",
+                candidate_support_status=(
+                    "softmax of final pairwise conditional fields over all candidates not "
+                    "reserved by hard constraints, including unassigned; temperature=1; "
+                    "not a calibrated correctness probability or full CRF marginal; "
+                    "assigned identity remains first; hard-locked ROIs have null support"),
                 confidence_status="manual-constraint calibration unavailable",
                 last_operation=self.last_operation)
 
@@ -327,7 +371,9 @@ class InteractiveSession:
             for i in range(5):
                 frame["candidate_" + str(i + 1)] = frame.topk.map(
                     lambda values: values[i] if i < len(values) else "")
-            frame.drop(columns="topk").to_csv(target.with_suffix(".csv"), index=False,
+                frame["candidate_" + str(i + 1) + "_support"] = frame.topk_support.map(
+                    lambda values: values[i] if i < len(values) else None)
+            frame.drop(columns=["topk", "topk_support"]).to_csv(target.with_suffix(".csv"), index=False,
                                              encoding="utf-8-sig")
             query_path = target.with_suffix(".query.npz")
             save_query(query_path, replace(self.base_query,
@@ -350,8 +396,8 @@ class InteractiveSession:
             return dict(path=str(target), csv=str(target.with_suffix(".csv")),
                         query=str(query_path), revision=self.revision)
 
-    def restore(self, path=None):
-        with self._mutex:
+    def restore(self, path=None, *, progress_id=None):
+        with self._mutex, self._progress.operation("restore", progress_id):
             target = self._session_path(path)
             payload = read_json(target)
             if payload.get("format") != "crf21_interactive_session_v1":

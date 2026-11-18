@@ -154,10 +154,16 @@ def build_engine(resource, xyz, anchors, observed, activity, condition, cfg, *, 
     return e,geometry
 
 
-def bp(e,cfg,budget=None):
+def bp(e,cfg,budget=None, *, progress=None, stage="bp", span=(0., 1.)):
     budget=budget or cfg.iterations
+    callback = None
+    if progress is not None:
+        progress(stage, span[0], current=0, total=budget)
+        def callback(iteration, total):
+            progress(stage, span[0]+(span[1]-span[0])*iteration/total,
+                     current=iteration, total=total)
     return e.infer(max_iter=budget,average_after=(cfg.average_after if budget==cfg.iterations else budget-60),
-                   damping=cfg.damping)
+                   damping=cfg.damping, progress_callback=callback)
 
 
 def refine(problem, initial, cfg):
@@ -194,11 +200,14 @@ def problem_from_engine(engine):
     return problem
 
 
-def weighted_stage(resource, xyz, anchors, observed, activity, condition, cfg, initial):
+def weighted_stage(resource, xyz, anchors, observed, activity, condition, cfg, initial, *,
+                   progress=None):
     """Exact stage-5 inference, reusable for historical regression probes."""
     started=time.perf_counter()
+    if progress is not None:progress("weighted_graph", .65)
     e,g=build_engine(resource,xyz,anchors,observed,activity,condition,cfg,theta=cfg.learned_weights)
-    pred,_,bp_diag,beliefs=bp(e,cfg)
+    pred,_,bp_diag,beliefs=bp(e,cfg,progress=progress,stage="weighted_bp",span=(.68,.84))
+    if progress is not None:progress("weighted_refine", .84)
     p=problem_from_engine(e)
     a,da=refine(p,p.indices(pred),cfg); b,db=refine(p,initial,cfg)
     y=a if p.score(a)>=p.score(b) else b
@@ -212,9 +221,12 @@ def weighted_stage(resource, xyz, anchors, observed, activity, condition, cfg, i
     return y,beliefs,p,diag
 
 
-def solve(resource, query, cfg=None, *, features=None, keep_problem=False):
+def solve(resource, query, cfg=None, *, features=None, keep_problem=False, progress=None):
     """Full pipeline, with no reference identities accepted by the solver."""
     cfg=(cfg or Config21()).validate();q=query.validate(); started=time.perf_counter()
+    def report(stage, fraction, **counts):
+        if progress is not None:progress(stage, fraction, **counts)
+    report("prepare", .01)
     if not isinstance(resource,dict):resource=load(resource)
     physical=q.xyz.copy(); transform=None
     if q.coordinate_frame=='native':
@@ -223,8 +235,10 @@ def solve(resource, query, cfg=None, *, features=None, keep_problem=False):
     else:xyz=q.xyz.copy()
     f=features or feature_inputs(q,resource)
     act=np.asarray(f['activity_unary']);observed=f['pairs']
+    report("build_graph", .03)
     e,_=build_engine(resource,xyz,q.anchors,observed,act,q.condition,cfg)
-    pred,_,bp_diag,beliefs=bp(e,cfg)
+    pred,_,bp_diag,beliefs=bp(e,cfg,progress=progress,stage="bp",span=(.06,.27))
+    report("assignment", .27)
     p=problem_from_engine(e); base=p.indices(pred)
     diag=dict(BP=bp_diag,transform=transform,version='2.1',all_ROIs_enter_solver=True,
               unknown_truth_used=False,cross_animal_time_series_compared=False)
@@ -232,17 +246,21 @@ def solve(resource, query, cfg=None, *, features=None, keep_problem=False):
     if cfg.multistart:
         starts=[('BP180',base)]
         if cfg.bp360:
-            pred360,_,d360,_=bp(e,cfg,360); starts.append(('BP360',p.indices(pred360)))
+            pred360,_,d360,_=bp(e,cfg,360,progress=progress,stage="bp360",span=(.29,.43))
+            starts.append(('BP360',p.indices(pred360)))
             diag['BP360']=d360
         starts.append(('unary',p.linear_assignment()[0]))
         choices=[];ds=[]
-        for name,start in starts:
+        for index,(name,start) in enumerate(starts):
+            report("local_refine", .44+.05*index/len(starts), current=index, total=len(starts))
             z,d=refine(p,start,cfg);choices.append(z);ds.append(dict(start=name,**d))
         y=choices[int(np.argmax([p.score(z) for z in choices]))];diag['local_multistart']=ds
     if cfg.blocks:
+        report("blocks", .50)
         by,bd=block_refine(p,y,cfg);diag['stage2_blocks']=bd
     else:by=y.copy()
     if cfg.dual_iterations:
+        report("dual", .54)
         dy,dd=dual_decomposition(p,y,iterations=cfg.dual_iterations,device=str(e.device))
         dy,ld=refine(p,dy,cfg);diag['stage2_dual']=dict(dual=dd,final_local=ld)
         y=dy if p.score(dy)>p.score(by) else by
@@ -251,6 +269,7 @@ def solve(resource, query, cfg=None, *, features=None, keep_problem=False):
     del e,p;gc.collect()
     if torch.cuda.is_available():torch.cuda.empty_cache()
     if cfg.shared_pose and len(q.anchors)>=4:
+        report("pose", .58)
         raw=dict(xyz=xyz,physical_xyz=physical,anchor_rows=np.array(list(q.anchors)),
                  anchor_names=np.array(list(q.anchors.values())))
         try:
@@ -259,7 +278,8 @@ def solve(resource, query, cfg=None, *, features=None, keep_problem=False):
                 reflection_cost=cfg.reflection_cost)
         except ValueError:poses=[dict(name='baseline',xyz=xyz,prior_cost=0.)]
         candidates=[]
-        for pose in poses:
+        for index,pose in enumerate(poses):
+            report("pose", .58+.05*index/len(poses), current=index, total=len(poses))
             e,_=build_engine(resource,pose['xyz'],q.anchors,observed,act,q.condition,cfg)
             p=problem_from_engine(e)
             if pose['name']=='baseline':z=y.copy();d=None
@@ -277,6 +297,7 @@ def solve(resource, query, cfg=None, *, features=None, keep_problem=False):
     # Sparse geometry is an alternative branch, as in the historical experiments.
     geometry_selected=False
     if cfg.triangle_weight or cfg.tetrahedron_weight:
+        report("geometry_cliques", .64)
         from .higher_order import ShapeTemplate, restricted_domains, geometry_tables, refine_cliques
         cloud=arrays(resource['folder']/'training_clouds.npz')
         template=ShapeTemplate(cloud['clouds'],orientation_valid=cloud['orientation_valid'])
@@ -291,18 +312,22 @@ def solve(resource, query, cfg=None, *, features=None, keep_problem=False):
         if torch.cuda.is_available():torch.cuda.empty_cache()
     if geometry_selected:
         e,_=build_engine(resource,xyz,q.anchors,observed,act,q.condition,cfg)
-        _,_,_,beliefs=bp(e,cfg);p=problem_from_engine(e);del e
+        _,_,_,beliefs=bp(e,cfg,progress=progress,stage="final_bp",span=(.68,.84))
+        p=problem_from_engine(e);del e
         weighted=dict(enabled=False,reason='alternative geometry-clique branch selected')
     else:
-        y,beliefs,p,weighted=weighted_stage(resource,xyz,q.anchors,observed,act,q.condition,cfg,y)
+        y,beliefs,p,weighted=weighted_stage(resource,xyz,q.anchors,observed,act,q.condition,cfg,y,
+                                          progress=progress)
     diag['learned_weights']=weighted
     if cfg.transport and not geometry_selected:
+        report("transport", .90)
         from .entropic_matching import entropic_graph_matching
         y,soft,td=entropic_graph_matching(p,y,epsilon_ratio=cfg.epsilon_ratio,
             iterations=cfg.transport_iterations,device=('cuda' if cfg.device=='auto' and torch.cuda.is_available() else 'cpu')
             if cfg.device=='auto' else cfg.device)
         diag['transport']=td
     if cfg.activity_clique_weight and not geometry_selected:
+        report("activity_cliques", .95)
         from .activity_cliques import ActivityGroupTemplate,activity_group_tables
         from .higher_order import restricted_domains,refine_cliques
         path=resource['folder']/'activity_group_training.npz'
@@ -318,6 +343,7 @@ def solve(resource, query, cfg=None, *, features=None, keep_problem=False):
         y,ad=refine_cliques(p,cliques,domains,y,dict(activity_triangle=cfg.activity_clique_weight))
         diag['activity_cliques']=ad
         diag['final_augmented_score']=ad['final_score']
+    report("candidate_scores", .97)
     p.validate(y)
     fields=p.fields(y);prediction=np.asarray(p.names(y),str)
     # Assigned identity first; remaining identities ordered by final conditional field.
@@ -330,6 +356,7 @@ def solve(resource, query, cfg=None, *, features=None, keep_problem=False):
     mahal[good]=np.einsum('ni,nij,nj->n',residual,resource['positions']['position_precision'][y[good]],residual)
     from .structured_confidence import full_score_confidence_features
     confidence=full_score_confidence_features(p,y,position_mahalanobis=mahal,baseline_assignment=base)
+    report("finalize", .99)
     diag.update(final_score_parts=p.score_parts(y),seconds=time.perf_counter()-started,
         global_optimality_proved=False,ranking='assigned first, then final conditional-field scores',
         confidence_score_is_CRF_probability=False,

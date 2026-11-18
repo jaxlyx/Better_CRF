@@ -179,7 +179,7 @@ class GeometricPriorBP:
     @torch.no_grad()
     def infer(self, *, max_iter=180, damping=.8, average_after=120,
               check_every=15, stable_checks=3, tolerance=1e-3, edge_chunk=128,
-              inference="max_product", return_beliefs=True):
+              inference="max_product", return_beliefs=True, progress_callback=None):
         if not 0 <= damping < 1 or not 0 <= average_after < max_iter:
             raise ValueError("Invalid BP damping or averaging budget.")
         if inference not in {"max_product", "sum_product"}:
@@ -236,6 +236,8 @@ class GeometricPriorBP:
                                   assignment_changes=changes, stable_checks=unchanged))
                 old = assigned
                 converged = rms < tolerance and unchanged >= stable_checks
+                if progress_callback is not None:
+                    progress_callback(iteration, max_iter)
             messages = new
             if converged:
                 break

@@ -45,7 +45,23 @@ button:disabled,select:disabled{opacity:.45;cursor:wait}select{max-width:100%;fl
 table{border-collapse:collapse;width:100%;font-size:12px}td,th{padding:5px 4px;border-bottom:1px solid #e6ebf1;text-align:left}
 tr.selected{background:#eef4ff}tr.clickable{cursor:pointer}
 pre{font-size:12px;white-space:pre-wrap;word-break:break-all;margin:6px 0}
-#candidate-list button{font-size:13px;padding:4px 8px}.wide{width:100%}
+#candidate-list{display:grid;gap:6px}
+#candidate-list button{position:relative;overflow:hidden;display:flex;justify-content:space-between;
+  align-items:center;gap:12px;width:100%;font-size:13px;padding:8px 10px;text-align:left}
+.candidate-name{font-weight:600}.candidate-support{font-variant-numeric:tabular-nums}
+.candidate-meter{position:absolute;left:0;bottom:0;height:3px;background:currentColor;opacity:.5}
+.support-legend{display:inline-block;width:90px;height:9px;border-radius:3px;
+  background:linear-gradient(to right,#f5f8ff,#1e40af);vertical-align:middle;margin:0 6px}
+.wide{width:100%}
+#inference-feedback{padding:10px 12px;margin-bottom:8px;background:#f0f6ff;border:1px solid #c7dbfc;
+  border-radius:6px}
+#inference-feedback[hidden]{display:none}
+#inference-feedback[data-status="failed"]{background:#fff3f1;border-color:#f0b6ae}
+#inference-feedback[data-status="completed"]{background:#edf8f1;border-color:#b4dfc4}
+#inference-progress{display:block;width:100%;height:16px;accent-color:#2563eb;margin:4px 0}
+#inference-feedback[data-status="failed"] #inference-progress{accent-color:#b42318}
+#inference-feedback[data-status="completed"] #inference-progress{accent-color:#218253}
+#inference-stage{font-weight:600}#inference-percent{font-variant-numeric:tabular-nums;margin-left:auto}
 #activity-panel{background:white;border-radius:8px;margin-top:10px;padding:10px 14px}
 #activity-panel h2{margin:0}#activity-plot{height:340px;width:100%}
 #activity-panel select{flex:none;max-width:300px}
@@ -58,6 +74,12 @@ pre{font-size:12px;white-space:pre-wrap;word-break:break-all;margin:6px 0}
 <header><h1>CRF 2.1 · 神经元身份校正</h1><span class="hint" style="color:#c3d5e9">选择 ROI → 指定身份 → 硬约束推理</span></header>
 <div id="layout"><main id="main">
   <div id="status" role="status">正在载入初始推断…</div>
+  <section id="inference-feedback" hidden aria-label="重新推理进度">
+    <div class="row" aria-live="polite"><span id="inference-stage"></span><span id="inference-percent"></span></div>
+    <progress id="inference-progress" max="100" aria-label="CRF 计算阶段进度"></progress>
+    <div id="inference-detail" class="hint"></div>
+    <div class="hint">按已完成计算阶段与 BP 迭代显示；百分比不代表预计剩余时间。</div>
+  </section>
   <div class="row">
     <label><input id="show-labels" type="checkbox" checked> 显示身份文字</label>
     <label><input id="show-rois" type="checkbox"> 显示 ROI 编号</label>
@@ -93,7 +115,12 @@ pre{font-size:12px;white-space:pre-wrap;word-break:break-all;margin:6px 0}
   <input id="roi-search" class="wide" placeholder="按原始 ROI ID 或预测身份搜索">
   <select id="roi-select" class="wide" size="5"></select>
   <pre id="details">点击三维点或在列表中选择。</pre>
-  <div id="candidate-list" class="row"></div>
+  <h2>Top5 · 相对支持度</h2>
+  <div class="hint">低 <span class="support-legend" aria-hidden="true"></span> 高</div>
+  <div id="candidate-list" class="row" aria-label="Top5 候选身份与相对支持度"></div>
+  <div id="candidate-other" class="hint"></div>
+  <p class="hint">百分比由全部可选身份（含未分配）的局部条件得分归一化，非校准正确率。
+    当前全局分配仍排第一，支持度未必最高。点击候选可选择身份。</p>
   <h2>人工硬约束</h2>
   <input id="identity-search" class="wide" placeholder="筛选神经元身份，例如 AVA">
   <select id="identity" class="wide" aria-label="人工指定身份"></select>
@@ -110,6 +137,7 @@ pre{font-size:12px;white-space:pre-wrap;word-break:break-all;margin:6px 0}
 </aside></div>
 <script>__PLOTLY_JS__</script>
 <script id="crf21-activity-app">__ACTIVITY_UI_JS__</script>
+<script id="crf21-feedback-app">__FEEDBACK_UI_JS__</script>
 <script id="crf21-editor-app">
 "use strict";
 (() => {
@@ -149,6 +177,8 @@ pre{font-size:12px;white-space:pre-wrap;word-break:break-all;margin:6px 0}
   }
   const activityPanel = window.createActivityPanel({el, api, selectedRoi,
     getSessionId:()=>state?.session_id});
+  const inferenceFeedback = window.createInferenceFeedback({el, api});
+  const supportDisplay = window.crfCandidateSupport;
   function summary() {
     return "ROI：" + state.n_rois + "   人工约束：" +
       state.constraints.filter(c => c.source === "manual").length +
@@ -184,6 +214,7 @@ pre{font-size:12px;white-space:pre-wrap;word-break:break-all;margin:6px 0}
   function fillDetails() {
     const r=selectedRoi(), candidates=el("candidate-list");
     candidates.replaceChildren();
+    el("candidate-other").textContent="";
     if (!r) {el("details").textContent="未选择 ROI"; return;}
     el("row").value=r.row;
     el("details").textContent="原始 ROI ID："+r.roi_id+"\n当前身份："+r.prediction+
@@ -192,12 +223,32 @@ pre{font-size:12px;white-space:pre-wrap;word-break:break-all;margin:6px 0}
       "\n"+(r.lock==="manual"?"人工硬约束":r.lock==="pose_anchor"?"原姿势锚点":"未锁定");
     r.topk.forEach((name,i)=>{
       const button=document.createElement("button");
-      button.textContent=(i+1)+". "+name; button.title="选择此候选（点击锁定后应用）";
+      const support=r.topk_support?.[i], valid=supportDisplay.valid(support);
+      const label=document.createElement("span"), value=document.createElement("span");
+      label.className="candidate-name";label.textContent=(i+1)+". "+name;
+      value.className="candidate-support";
+      value.textContent=r.lock ? (r.lock==="pose_anchor"?"姿势锚点":"人工锁定") :
+        supportDisplay.percent(support);
+      Object.assign(button.style,supportDisplay.colors(support));
+      button.title=(valid ? "相对支持度 "+supportDisplay.percent(support)+
+        "；对全部未被硬约束占用的身份（含未分配）做 softmax，不单独归一化 Top5。" :
+        r.lock ? "硬约束固定身份，未将人工指定显示为 100% 模型把握。" : "无有效候选得分。")+
+        " 选择此候选后，点击“锁定并重新推理”应用。";
+      button.setAttribute("aria-label",label.textContent+"，"+value.textContent);
+      button.appendChild(label);button.appendChild(value);
+      if(valid){
+        const meter=document.createElement("span");meter.className="candidate-meter";
+        meter.style.width=(100*support)+"%";meter.setAttribute("aria-hidden","true");
+        button.appendChild(meter);
+      }
       button.dataset.identity=name;
+      if(valid)button.dataset.support=String(support);
       button.disabled=busy || name==="__unassigned__" || state.constraints.some(c=>c.identity===name&&c.row!==selected);
       button.onclick=()=>{el("identity-search").value="";fillIdentities(name);setBusy(false)};
       candidates.appendChild(button);
     });
+    el("candidate-other").textContent=r.lock ? "此身份由硬约束固定，未计算模型支持度。" :
+      supportDisplay.valid(r.other_support) ? "其余候选身份合计："+supportDisplay.percent(r.other_support) : "";
   }
   function fillConstraints() {
     const body=el("constraints");body.replaceChildren();
@@ -282,9 +333,10 @@ pre{font-size:12px;white-space:pre-wrap;word-break:break-all;margin:6px 0}
   }
   async function action(path,body,success) {
     if(busy)return;
-    setBusy(true);message("正在推理或保存，请稍候…");
+    setBusy(true);message(path==="/save"?"正在保存标注…":"正在重新推理，请稍候…");
     try{
-      const response=await api(path,body);
+      const response=await (["/constraints","/infer","/load"].includes(path) ?
+        inferenceFeedback.run(path,body) : api(path,body));
       if(path==="/save"){
         message("已保存："+response.path+"\n"+response.csv+"\n"+response.query);
       }else{
@@ -328,7 +380,10 @@ def make_html(plotly_js):
     if not isinstance(plotly_js, str):
         raise TypeError("Plotly JavaScript must be text.")
     activity_js = (ROOT / "annotation_activity_ui.js").read_text(encoding="utf-8")
-    return HTML.replace("__PLOTLY_JS__", plotly_js).replace("__ACTIVITY_UI_JS__", activity_js)
+    feedback_js = (ROOT / "annotation_feedback_ui.js").read_text(encoding="utf-8")
+    return (HTML.replace("__PLOTLY_JS__", plotly_js)
+            .replace("__ACTIVITY_UI_JS__", activity_js)
+            .replace("__FEEDBACK_UI_JS__", feedback_js))
 
 
 def _plotly_js():
@@ -375,6 +430,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, dict(ok=True, version="2.1"))
             elif path == "/state":
                 self._send(200, self.session.state())
+            elif path == "/progress":
+                self._send(200, self.session.progress())
             elif path == "/activity/meta":
                 self._send(200, self.server.activity_view.metadata())
             elif path == "/activity":
@@ -407,22 +464,23 @@ class Handler(BaseHTTPRequestHandler):
             body = self._body()
             if path == "/constraints":
                 action = body.get("action", "add")
+                progress = dict(progress_id=body.get("progress_id"))
                 if action == "add":
-                    payload = self.session.add_constraint(body["row"], body["identity"])
+                    payload = self.session.add_constraint(body["row"], body["identity"], **progress)
                 elif action == "remove":
-                    payload = self.session.remove_constraint(body["row"])
+                    payload = self.session.remove_constraint(body["row"], **progress)
                 elif action == "clear":
-                    payload = self.session.clear_constraints()
+                    payload = self.session.clear_constraints(**progress)
                 else:
                     raise ConstraintError("action must be add, remove, or clear.")
             elif path == "/infer":
-                payload = self.session.infer()
+                payload = self.session.infer(progress_id=body.get("progress_id"))
             elif path == "/select":
                 payload = self.session.set_selected(body.get("row"))
             elif path == "/save":
                 payload = self.session.save(body.get("path"))
             elif path == "/load":
-                payload = self.session.restore(body.get("path"))
+                payload = self.session.restore(body.get("path"), progress_id=body.get("progress_id"))
             else:
                 self._send(404, dict(error="Unknown endpoint."))
                 return

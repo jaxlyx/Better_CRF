@@ -67,6 +67,12 @@ Open `http://127.0.0.1:8765/`. Select a point, inspect Top5, lock an identity
 and re-infer; save or restore JSON/CSV/Query-NPZ. The aligned XYZ stays fixed
 after initialization. Predictions remain proposals, including after editing.
 
+Re-inference displays real computation stages, BP iteration counts and elapsed
+time. Sidebar Top5 candidates show color-coded relative support, normalized
+over the full available identity set including unassigned. This support is not
+a calibrated probability of correctness. Saved CSV files include each
+candidate's support; hard-locked identities are labeled as constraints.
+
 The editor includes the selected ROI's ratio, ΔR/R₀, behavior/stimulus bands,
 finite-segment smoothing and CSV export. Supply a display-only recording when
 the Query does not carry the original ratio:

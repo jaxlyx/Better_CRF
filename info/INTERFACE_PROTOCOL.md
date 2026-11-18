@@ -94,6 +94,29 @@ returns a running local HTTP server. `server.session` is the transactional
 `InteractiveSession`. Later manual edits reuse cached observed activity and
 fixed XYZ. Invalid edits or failed inference do not commit state.
 
+The editor shows real inference stages, BP iteration counts and elapsed time
+for locking, unlocking, clearing, re-inference and session restoration. Its
+percentage measures stage/iteration completion, not estimated wall time.
+`GET /progress` is independent of the inference lock. The optional POST
+`progress_id` (1–128 printable ASCII characters) is echoed as `operation_id`;
+clients should ignore snapshots for other operations. Snapshots include
+`status` (`idle`, `running`, `completed`, `failed`), `stage`, `fraction`,
+`current`, `total`, `elapsed_seconds`, and `error`. Failures never report
+100% completion.
+
+Each `/state` ROI retains its string `topk` and adds aligned `topk_support`
+values and `other_support`. These are a stable softmax of final pairwise
+conditional-field scores at temperature 1 across **all** identities not
+reserved by hard constraints, including `__unassigned__`. Top5 is not
+renormalized separately. Other ROI assignments remain fixed while evaluating
+these fields; the values do not marginalize unique-identity reallocations or
+optional higher-order factors. They are relative support, not calibrated
+correctness probabilities or full CRF marginals. The assigned identity stays
+first even if another identity has greater local support. Hard-locked ROIs
+display their constraint source with null support, never artificial 100%
+model confidence. CSV exports add `candidate_1_support` … `candidate_5_support`
+(fractions from 0 to 1) alongside the existing identity columns.
+
 `--display-activity` does not replace the model's inference activity.
 
 - Session-H5: `/aligned/ratio/<native_id>` and/or
@@ -116,6 +139,7 @@ ROI IDs, regardless of the current predicted or manually locked identity.
 |---|---|---|
 | GET | `/health` | — |
 | GET | `/state` | — |
+| GET | `/progress` | Inference operation ID, stage/iteration completion and elapsed time |
 | GET | `/activity/meta` | Shared axis, provenance and behavior intervals |
 | GET | `/activity?row=0` | Cached native-ROI ratio/activity and ΔR/R₀ |
 | GET | `/artifacts/<name>` | Download only `annotations.csv`, `annotations.json`, `annotations.query.npz`, `annotation_editor.html` or `annotation_run.json` from the declared output folder |

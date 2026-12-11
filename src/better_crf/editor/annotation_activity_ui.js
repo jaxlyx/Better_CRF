@@ -6,7 +6,9 @@ window.createActivityPanel = function ({el, api, selectedRoi, getSessionId}) {
   const cache = new Map();
   const finite = value => typeof value === "number" && Number.isFinite(value);
   const nameOf = name => meta.names[name] || name;
-  const colorOf = name => meta.colors[name] || "#7c8799";
+  const strongColors = {forward:"#087f5b",reversal:"#c92a2a",omegaturn:"#6741d9",
+    pause:"#495057",unknown:"#868e96",pushback:"#b65c00",circle:"#086f9b",laser:"#c44900"};
+  const colorOf = name => strongColors[name] || meta.colors[name] || "#52657d";
   const channel = () => meta?.channels.find(c => c.key === el("activity-channel").value);
 
   function smooth(values, width) {
@@ -74,6 +76,8 @@ window.createActivityPanel = function ({el, api, selectedRoi, getSessionId}) {
     const metric=el("activity-metric").value, width=Number(el("activity-smooth").value);
     const isDrr=metric==="drr" && c?.is_ratio;
     const data=[], shapes=[], names=[...new Set(meta.events.map(e=>e.name))];
+    const plotHeight=el("activity-plot").clientHeight || 260;
+    const behaviorFraction=Math.min(.60,Math.max(.22,names.length*16/Math.max(80,plotHeight-43)));
     const ytitle=isDrr ? "ΔR/R₀" : c?.is_ratio ? "ratio" : "activity";
     if (series) {
       const values=isDrr ? series.drr : series.raw;
@@ -95,21 +99,22 @@ window.createActivityPanel = function ({el, api, selectedRoi, getSessionId}) {
         customdata.push(tip,tip,null);
         if (el("activity-shading").checked && name!=="unknown" && event.kind!=="stimulus") {
           shapes.push({type:"rect",xref:"x",yref:"y domain",x0:left,x1:right,y0:0,y1:1,
-            fillcolor:colorOf(name),opacity:.11,line:{width:0},layer:"below"});
+            fillcolor:colorOf(name),opacity:.22,line:{width:0},layer:"below"});
         }
       }
       data.push({type:"scatter",mode:"lines",x,y,yaxis:"y2",
-        customdata,line:{color:colorOf(name),width:8},showlegend:false,connectgaps:false,
+        customdata,line:{color:colorOf(name),width:11},showlegend:false,connectgaps:false,
         hovertemplate:"%{customdata}<extra></extra>",name:nameOf(name)});
     });
-    const layout={margin:{l:75,r:22,b:45,t:12},paper_bgcolor:"#fff",plot_bgcolor:"#fff",
+    const layout={margin:{l:65,r:16,b:36,t:7},paper_bgcolor:"#fff",plot_bgcolor:"#fff",
       uirevision:getSessionId()+":"+meta.source,showlegend:false,hovermode:"closest",
       xaxis:{title:{text:meta.x_label},anchor:"y2",showgrid:true,zeroline:false},
-      yaxis:{title:{text:ytitle},domain:names.length?[.32,1]:[0,1],zeroline:false,
+      yaxis:{title:{text:ytitle},domain:names.length?[behaviorFraction+.10,1]:[0,1],zeroline:false,
         uirevision:(c?.key||"")+":"+metric},
-      yaxis2:{domain:[0,.19],tickmode:"array",tickvals:names.map((_,i)=>i),
+      yaxis2:{domain:[0,behaviorFraction],tickmode:"array",tickvals:names.map((_,i)=>i),
         ticktext:names.map(nameOf),range:[-.6,Math.max(names.length-.4,.6)],fixedrange:true,
-        showgrid:false,zeroline:false,visible:!!names.length},
+        tickfont:{size:12,color:"#1e293b",family:"Microsoft YaHei, sans-serif"},
+        showgrid:true,gridcolor:"#e2e8f0",zeroline:false,visible:!!names.length},
       shapes,annotations:[]};
     if (!series || !series.finite_count) layout.annotations.push({
       x:.5,y:.7,xref:"paper",yref:"paper",showarrow:false,

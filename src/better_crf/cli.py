@@ -20,6 +20,8 @@ def main(argv=None):
     parser.add_argument("--type", default="auto", choices=["auto","npz","h5","hdf5","csv","tsv","json"])
     parser.add_argument("--coordinate-frame", choices=["native","AP_DV_LR"])
     parser.add_argument("--registration", default="auto", choices=["auto","anchors","blind"])
+    parser.add_argument("--scale-normalization", default="rms", choices=["rms", "none"],
+                        help="Match centered RMS spread to the training mean; none retains supplied scale.")
     parser.add_argument("--device", choices=["cpu","cuda","auto"])
     parser.add_argument("--threads", type=int, default=1)
     args = parser.parse_args(argv)
@@ -36,7 +38,7 @@ def main(argv=None):
     frame,_=model.predict_file(args.input,args.output,file_type=args.type,
         anchors=read_json(args.anchors) if args.anchors else None,
         activity_file=args.activity,coordinate_frame=args.coordinate_frame,
-        registration=args.registration)
+        registration=args.registration,scale_normalization=args.scale_normalization)
     print(frame[["roi_id","prediction","score"]].to_string(index=False))
     print("Saved:",args.output.resolve())
 

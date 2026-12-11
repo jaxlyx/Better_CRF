@@ -30,7 +30,7 @@ def full_score_confidence_features(problem, assignment, *, position_mahalanobis=
     singles[np.arange(problem.n), y] = -np.inf
     best_gain[free] = singles[free].max(axis=1)
     for size in [2, 3]:
-        rows = np.asarray(list(itertools.combinations(free, size)), int).reshape(-1, size)
+        rows = problem.candidate_rows(size)
         if not len(rows):
             continue
         permutations = [(1, 0)] if size == 2 else [(1, 2, 0), (2, 0, 1)]

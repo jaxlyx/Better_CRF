@@ -362,6 +362,13 @@ def solve(resource, query, cfg=None, *, features=None, keep_problem=False, progr
         confidence_score_is_CRF_probability=False,
         confidence_features_scope='base pairwise objective; clique terms are not included in these confidence contrasts'
             if geometry_selected or cfg.activity_clique_weight else 'complete pairwise objective')
+    acceleration = getattr(p, "_move_cuda", None)
+    diag["runtime_acceleration"] = dict(
+        move_backend=str(p.move_backend),
+        cuda_move_calls=acceleration.calls if acceleration is not None else 0,
+        cuda_move_seconds=acceleration.seconds if acceleration is not None else 0.,
+        cpu_fallback=getattr(p, "_move_cuda_fallback", None),
+        all_candidates_and_stages_retained=True, move_arithmetic="float64")
     if geometry_selected:
         diag['final_augmented_score']=gd['final_score']
     out=dict(prediction=prediction,states=y,ranking=ranking,labels=np.asarray(p.labels,str),beliefs=beliefs,fields=fields,xyz=xyz,

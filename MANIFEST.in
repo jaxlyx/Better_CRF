@@ -1,0 +1,11 @@
+include README.md NOTICE.md CHANGELOG.md RELEASE.md .gitattributes
+recursive-include info *.md
+recursive-include demo *.py *.ipynb
+recursive-include scripts *.py
+recursive-include tests *.py *.js
+prune outputs
+prune output
+prune build
+prune dist
+prune demo/.ipynb_checkpoints
+global-exclude __pycache__ *.py[cod] .ipynb_checkpoints

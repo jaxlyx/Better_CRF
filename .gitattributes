@@ -1,0 +1,3 @@
+# Fitted resources include checksummed JSON manifests. Preserve exact bytes
+# when Windows checkouts use core.autocrlf=true.
+src/better_crf/_model/** -text

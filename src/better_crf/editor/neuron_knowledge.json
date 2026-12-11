@@ -1,0 +1,6943 @@
+{
+  "schema": "better_crf_neuron_knowledge_v1",
+  "version": "2026-11-18",
+  "language": "zh-CN",
+  "identity_count": 191,
+  "method": {
+    "short_explanation": "上/下：Cook成体雌雄同体化学连接中权重最高的两个神经元；排除自连接，保留左右细胞名。权重为电镜切片连接规模，非突触数、活动耦合或兴奋/抑制性。未记表示该参考未记录。",
+    "reference": "Cook2019; corrected July2020; composite of multiple animals and extrapolated gaps",
+    "selection": "positive chemical EM-section weights; exclude self and non-neurons; top2; ties by identity",
+    "partner_pool": "full reference nervous system, including cells outside bundled head identities",
+    "function_scope": "class-level except explicit ASEL/ASER response differences; no AWCL/R ON/OFF assignment",
+    "unknown": "功能未明 means no adequate functional description in this curated source set, not proof that no study exists",
+    "display_only": true
+  },
+  "sources": {
+    "Cook2019": {
+      "title": "Cook等2019：成体雌雄同体连接组（2020年7月修订）",
+      "url": "https://wormwiring.org/pages/adjacency.html",
+      "doi": "10.1038/s41586-019-1352-7",
+      "local_sha256": "1f4fdbf84746b69b49a8da0816f52787860ce349b638dce37924ba80f90c70c9",
+      "weight": "EM serial sections of connectivity",
+      "direction": "row=presynaptic; column=postsynaptic"
+    },
+    "NemaNode": {
+      "title": "NemaNode：细胞命名与类型元数据",
+      "url": "https://github.com/zhenlab-ltri/NemaNode/blob/6b7ca03f6d68c4ea1af3c120d1a47681edc74a90/src/server/populate-db/raw-data/neurons.json",
+      "local_sha256": "c780e0b7cab28b311a7e0916a7b8e37b9cf72de152712bd4a5eb29fd9d595492"
+    },
+    "WA_ADA": {
+      "title": "WormAtlas · ADA",
+      "url": "https://wormatlas.org/neurons/Individual%20Neurons/ADAmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "a29512884427a585c40923189237490d580296e65c970b57ade6889cc9f4a506",
+      "transport_certificate_verified": false
+    },
+    "WA_ADE": {
+      "title": "WormAtlas · ADE",
+      "url": "https://wormatlas.org/neurons/Individual%20Neurons/ADEmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "5567fa9d61cd4b9ae0bb96dd5571853a27df37d85ab65debde07a5995a6dcadd",
+      "transport_certificate_verified": false
+    },
+    "WA_ADF": {
+      "title": "WormAtlas · ADF",
+      "url": "https://wormatlas.org/neurons/Individual%20Neurons/ADFmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "a233e9f96eda3f571676b4c72dc318a49aceefb08fa509438365b87f5fad45de",
+      "transport_certificate_verified": false
+    },
+    "WA_ADL": {
+      "title": "WormAtlas · ADL",
+      "url": "https://wormatlas.org/neurons/Individual%20Neurons/ADLmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "e6bd80607a05893af778e1c03f917f825dbaf2a794e82837e130eeb4483c23ca",
+      "transport_certificate_verified": false
+    },
+    "WA_AFD": {
+      "title": "WormAtlas · AFD",
+      "url": "https://wormatlas.org/neurons/Individual%20Neurons/AFDmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "e2888ab85545da878d8d458ed4f83fdd8a2a6699ffd672f425dac460e2a6a53c",
+      "transport_certificate_verified": false
+    },
+    "WA_AIA": {
+      "title": "WormAtlas · AIA",
+      "url": "https://wormatlas.org/neurons/Individual%20Neurons/AIAmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "a4ac69e77768a3e6fdc20c9e6de1ded4810e5800442d33b8fe60df233b6d44a9",
+      "transport_certificate_verified": false
+    },
+    "WA_AIB": {
+      "title": "WormAtlas · AIB",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/AIBmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "7f0b7613c32a61c4eca8a385ddb88e61ad91b133afffcd894608d2143bda884e",
+      "transport_certificate_verified": false
+    },
+    "WA_AIM": {
+      "title": "WormAtlas · AIM",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/AIMmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "4432020a8dd9fd1cd5b6eff52dc0bb3d0aa92ae9f8b2a3971dc417c8de08a83e",
+      "transport_certificate_verified": false
+    },
+    "WA_AIN": {
+      "title": "WormAtlas · AIN",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/AINmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "922473ee80cedb038435f7a48083179f4c5af75afaf0070cd19aa84def0bd0a0",
+      "transport_certificate_verified": false
+    },
+    "WA_AIY": {
+      "title": "WormAtlas · AIY",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/AIYmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "92ee8db536f3088905fb106c0c1e066b5eaf691ec6792734c5a8b8757b9a9197",
+      "transport_certificate_verified": false
+    },
+    "WA_AIZ": {
+      "title": "WormAtlas · AIZ",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/AIZmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "ab44583e3b2f93ce4a2fc721a8c9fd4c6604d49ec53dccae9d20f0b726628db2",
+      "transport_certificate_verified": false
+    },
+    "WA_ALA": {
+      "title": "WormAtlas · ALA",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/ALAmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "e9b8c3587a8dcd300886175e4fa7969fddfb898a8e233f17b2751bb412173d78",
+      "transport_certificate_verified": false
+    },
+    "WA_AQR": {
+      "title": "WormAtlas · AQR",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/AQRmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "e9b399510c2c6ac09ce7eb4eda6d4a6a894c2f4c70feb168e7440f5786eb0136",
+      "transport_certificate_verified": false
+    },
+    "WA_ASE": {
+      "title": "WormAtlas · ASE",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/ASEmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "e15394486dc3035ba31c9c3ed5b49d40718879698974dacf61b2de3f5d7321e6",
+      "transport_certificate_verified": false
+    },
+    "WA_ASG": {
+      "title": "WormAtlas · ASG",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/ASGmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "b96cdea89c23052940757d4f4ee0434ddb7becd0e1824bc090f4e003af985b5c",
+      "transport_certificate_verified": false
+    },
+    "WA_ASH": {
+      "title": "WormAtlas · ASH",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/ASHmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "85d1c39eefe4688538d8e24b7f8cdd25894a218c1e8464f79971ff93eeb08ce0",
+      "transport_certificate_verified": false
+    },
+    "WA_ASI": {
+      "title": "WormAtlas · ASI",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/ASImainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "08d281fdb3dafbfad4b17322df3981f07b0030ac4986d3a36d119b04d9640043",
+      "transport_certificate_verified": false
+    },
+    "WA_ASJ": {
+      "title": "WormAtlas · ASJ",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/ASJmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "8ac8f7490e579236f08630f84e0aea203069cdcd5a2aaff042d5a5f736796f2a",
+      "transport_certificate_verified": false
+    },
+    "WA_ASK": {
+      "title": "WormAtlas · ASK",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/ASKmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "0b72fb42314258c365599ab9562ddc3cd93fa15560c012c54ffc4db2104ce38d",
+      "transport_certificate_verified": false
+    },
+    "WA_ASn": {
+      "title": "WormAtlas · AS",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/ASNmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "81903fe60e0db36a4e1b5f6087950f621c400abc7704c45311b6042d07ae9515",
+      "transport_certificate_verified": false
+    },
+    "WA_AUA": {
+      "title": "WormAtlas · AUA",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/AUAmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "0e02f5dba1c9bc5b77032a753dbebfd5f9b9c4e44ba6bbe0c8e8afabcc4929eb",
+      "transport_certificate_verified": false
+    },
+    "WA_AVA": {
+      "title": "WormAtlas · AVA",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/AVAmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "7af23b474731bc7ccbf39e2b7b53cd450fc49304ec514438c1812bb425954200",
+      "transport_certificate_verified": false
+    },
+    "WA_AVB": {
+      "title": "WormAtlas · AVB",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/AVBmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "615278ea00c1a31fb219245b5a18ec2bf30a792971b4eead5505f83ce33edd9f",
+      "transport_certificate_verified": false
+    },
+    "WA_AVD": {
+      "title": "WormAtlas · AVD",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/AVDmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "5800d278bdae2659232fb15c7d27c704fa3bd259c6e6602a665d1f1b43233d30",
+      "transport_certificate_verified": false
+    },
+    "WA_AVE": {
+      "title": "WormAtlas · AVE",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/AVEmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "9666bd7f8834bb2d7ae5535a9f367e2978718720ea4aa41950cf798094e5bc30",
+      "transport_certificate_verified": false
+    },
+    "WA_AVF": {
+      "title": "WormAtlas · AVF",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/AVFmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "f4cd30365b01d3e3a5d5e1a54596ec24c7123b75e6ff6cea3b2c880922ab8fce",
+      "transport_certificate_verified": false
+    },
+    "WA_AVG": {
+      "title": "WormAtlas · AVG",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/AVGmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "0efd14c8496a01dd3ea8b4759f80a27161ca54b0a59100ca8ac192b3d3eda97b",
+      "transport_certificate_verified": false
+    },
+    "WA_AVH": {
+      "title": "WormAtlas · AVH",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/AVHmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "7b20f9c4fc95ab633d0075be91cbf73a5281c36c4290499d02e9d27acbe167a3",
+      "transport_certificate_verified": false
+    },
+    "WA_AVJ": {
+      "title": "WormAtlas · AVJ",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/AVJmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "43527e6ff2f4dca0e50f55e87b65a278dff2a1143de09298f3485f2e36c50a40",
+      "transport_certificate_verified": false
+    },
+    "WA_AVK": {
+      "title": "WormAtlas · AVK",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/AVKmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "4b7345cace55bca95dbf8576c356c08a33b5924489875b4cf058ca5e160c4aaa",
+      "transport_certificate_verified": false
+    },
+    "WA_AVL": {
+      "title": "WormAtlas · AVL",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/AVLmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "3332412465cab42b60c6674e0d88410c2b452cda0f9ef99eef27ac47b211c61c",
+      "transport_certificate_verified": false
+    },
+    "WA_AWA": {
+      "title": "WormAtlas · AWA",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/AWAmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "b7213efacd700421cafc9d3591c786224ff628f40c7526bf4d99c0606d2d04d8",
+      "transport_certificate_verified": false
+    },
+    "WA_AWB": {
+      "title": "WormAtlas · AWB",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/AWBmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "e26e8a558ea693f86f910b8d672e1b65b6347cbe65dd34c1fb4885c80caed329",
+      "transport_certificate_verified": false
+    },
+    "WA_AWC": {
+      "title": "WormAtlas · AWC",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/AWCmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "44b041f46f6878b8b586c2f956b70c01645d4bdd809e581044fcf83bd120a9e1",
+      "transport_certificate_verified": false
+    },
+    "WA_BAG": {
+      "title": "WormAtlas · BAG",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/BAGmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "22a589e395d518e5ad8caff2feb223e21ef32ee6dd97a63308f7530b3163f5a4",
+      "transport_certificate_verified": false
+    },
+    "WA_CEP": {
+      "title": "WormAtlas · CEP",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/CEPmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "741734a9695c7ba8ea56af6951aceddb149a311998c0bc8e905b773de51322dc",
+      "transport_certificate_verified": false
+    },
+    "WA_DAn": {
+      "title": "WormAtlas · DA",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/DANmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "b9173d7143c0421a5c9e1ba97a20a38c3112f477d420ee2c43abd4de2ff32aa8",
+      "transport_certificate_verified": false
+    },
+    "WA_DBn": {
+      "title": "WormAtlas · DB",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/DBNmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "04a11ce8ca1ad0e0a607b1976e9d161c970908521d0a1596709c64fafb96f2de",
+      "transport_certificate_verified": false
+    },
+    "WA_DDn": {
+      "title": "WormAtlas · DD",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/DDNmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "6c055d46cc7e8511348b84c3b7937a282215e5f94d5c202a34882d9d63a7415d",
+      "transport_certificate_verified": false
+    },
+    "WA_FLP": {
+      "title": "WormAtlas · FLP",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/FLPmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "901f5b1f6b1ec2c5e840e438d8a91c20027d173c4bd7485695f6c31b652d8f94",
+      "transport_certificate_verified": false
+    },
+    "WA_I1": {
+      "title": "WormAtlas · I1",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/I1mainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "b6c6018da731a7f73a01613851169a8198da1228c010141fb90416c9810ad801",
+      "transport_certificate_verified": false
+    },
+    "WA_I2": {
+      "title": "WormAtlas · I2",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/I2mainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "57f128d314dbafc4f4c58b627e77b33813d2e30896fb06d0829f4a8807e9d298",
+      "transport_certificate_verified": false
+    },
+    "WA_I3": {
+      "title": "WormAtlas · I3",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/I3mainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "9895bf82beaf57c66da320a42776cbd553ceef135838e71f879948b2918b2337",
+      "transport_certificate_verified": false
+    },
+    "WA_I4": {
+      "title": "WormAtlas · I4",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/I4mainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "8e2ec2ef0f1fa990bb0a9819cb3e0289c45f6bf5b25b3ebbeb102325064bacd6",
+      "transport_certificate_verified": false
+    },
+    "WA_I5": {
+      "title": "WormAtlas · I5",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/I5mainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "a216f016299722409012353070f6d73893ce4538a000643bf599de3552b480a8",
+      "transport_certificate_verified": false
+    },
+    "WA_I6": {
+      "title": "WormAtlas · I6",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/I6mainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "741cc7b54d880d6e2bbbba3e0f319212c69a78968876bec9e6d1509a6d2c9de3",
+      "transport_certificate_verified": false
+    },
+    "WA_IL1": {
+      "title": "WormAtlas · IL1",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/IL1mainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "2ce8ed4ffc6030e625d0fca8b2b21d53a03b7e4558fb0458e8ca5abf31e2dfa0",
+      "transport_certificate_verified": false
+    },
+    "WA_IL2": {
+      "title": "WormAtlas · IL2",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/IL2mainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "7c50c8c1ba8e6e88f71d290865d25bc63273869a29a8a4635a65e3bc98a28fc2",
+      "transport_certificate_verified": false
+    },
+    "WA_M1": {
+      "title": "WormAtlas · M1",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/M1mainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "1ddbc06d83dcd54f0b2cae12c0f93a61a521f26c31426088e9113ab2acc1ce88",
+      "transport_certificate_verified": false
+    },
+    "WA_M2": {
+      "title": "WormAtlas · M2",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/M2mainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "1e23dcc30077b2cfee62c0c294bcb5c8264505824dabac23748e92a4988ee77c",
+      "transport_certificate_verified": false
+    },
+    "WA_M3": {
+      "title": "WormAtlas · M3",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/M3mainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "7f73d38c5e62a8374992d03d23185d553201d8f72b3e60178864877ac47f80f5",
+      "transport_certificate_verified": false
+    },
+    "WA_M4": {
+      "title": "WormAtlas · M4",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/M4mainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "e60e1382453864ea26edf59dabdaf797c534f6a91daaea037feeea8f482d5f00",
+      "transport_certificate_verified": false
+    },
+    "WA_M5": {
+      "title": "WormAtlas · M5",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/M5mainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "3e1247db7bf67286acd37d139210c14b1af11481e1e6f200805e42919421cb7f",
+      "transport_certificate_verified": false
+    },
+    "WA_MC": {
+      "title": "WormAtlas · MC",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/MCmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "22593e949771c2eae46d6314244cb97ee0fe225f7690721fe6d46cc889933ce9",
+      "transport_certificate_verified": false
+    },
+    "WA_MI": {
+      "title": "WormAtlas · MI",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/MImainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "26dcf7f35bd5e23a738f0f3129cfd8a6fbd5bb1c59efe4ba15643b484011c73d",
+      "transport_certificate_verified": false
+    },
+    "WA_NSM": {
+      "title": "WormAtlas · NSM",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/NSMmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "0843d50f9888a032220b8360011a9c9ef2f0abf15264034a9d52f90a56a15423",
+      "transport_certificate_verified": false
+    },
+    "WA_OLL": {
+      "title": "WormAtlas · OLL",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/OLLmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "a609b326fa08fe7d7c842b1aa0033eae3e8ad520018b540ca4172026ca41f1a3",
+      "transport_certificate_verified": false
+    },
+    "WA_OLQ": {
+      "title": "WormAtlas · OLQ",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/OLQmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "3c5d5b358a6563d011e1e64e403c040f4af4f31772e56bde92925c17ad34153b",
+      "transport_certificate_verified": false
+    },
+    "WA_RIA": {
+      "title": "WormAtlas · RIA",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/RIAmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "84210e6b0081fe56a659bfb827dffe83f3a287ce2fe69f53c1e1d5a0c33fdfc9",
+      "transport_certificate_verified": false
+    },
+    "WA_RIB": {
+      "title": "WormAtlas · RIB",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/RIBmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "a919bd6791927f27bd3bd47459d703b28a82a2425962fef3a15fc208db5536d9",
+      "transport_certificate_verified": false
+    },
+    "WA_RID": {
+      "title": "WormAtlas · RID",
+      "url": "https://wormatlas.org/neurons/Individual%20Neurons/RIDmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "cf30699c9566b91cea92fa8467c2a036afb14664ba096f3fa5e5d7aca40271a3",
+      "transport_certificate_verified": false
+    },
+    "WA_RIF": {
+      "title": "WormAtlas · RIF",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/RIFmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "3e969262ac5b5d1c50d2dbcbbe02bb932fcf49649bff8bba53752512c7a620f1",
+      "transport_certificate_verified": false
+    },
+    "WA_RIG": {
+      "title": "WormAtlas · RIG",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/RIGmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "b7c1ff5e64d8c1e73edc00756396cb647c0258f1b658534b42c88dc5082368bb",
+      "transport_certificate_verified": false
+    },
+    "WA_RIH": {
+      "title": "WormAtlas · RIH",
+      "url": "https://wormatlas.org/neurons/Individual%20Neurons/RIHmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "ad11e2b6c07d27e330df876189616f6c7e0cb3748463ed33d243a5528a3da0e1",
+      "transport_certificate_verified": false
+    },
+    "WA_RIM": {
+      "title": "WormAtlas · RIM",
+      "url": "https://wormatlas.org/neurons/Individual%20Neurons/RIMmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "58ff12f409cf1c723ea29776eb507fc1b0144856a4941829df3c1d7e8e41907c",
+      "transport_certificate_verified": false
+    },
+    "WA_RIP": {
+      "title": "WormAtlas · RIP",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/RIPmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "1c9bcfad6946d48ad29ae0e6f1adbed95f8a2a0a2aa3d9737bca5fe382efe4b2",
+      "transport_certificate_verified": false
+    },
+    "WA_RIR": {
+      "title": "WormAtlas · RIR",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/RIRmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "81ada6257c86f7cf0a5b20cd56a1c76b7791d8b12aed1c52c7dbddb8d1ea7258",
+      "transport_certificate_verified": false
+    },
+    "WA_RIS": {
+      "title": "WormAtlas · RIS",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/RISmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "0752865609cad418e6639c0ce78e588fe40b8dc79560e546207000358644de04",
+      "transport_certificate_verified": false
+    },
+    "WA_RIV": {
+      "title": "WormAtlas · RIV",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/RIVmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "e9669564a6ddbcd9f36dbc1a04f2c61f776215de5d4c9910ac3df6ca46dbfab1",
+      "transport_certificate_verified": false
+    },
+    "WA_RMD": {
+      "title": "WormAtlas · RMD",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/RMDmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "fcc2102a7f33f58607ccc1d0a2404d37667270cae9f551d9e00dbf389ebf280c",
+      "transport_certificate_verified": false
+    },
+    "WA_RME": {
+      "title": "WormAtlas · RME",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/RMEmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "ce766eeddbbf8281b51050ee766a2d1024bbd5444eafe3da4d41751a74511610",
+      "transport_certificate_verified": false
+    },
+    "WA_RMF": {
+      "title": "WormAtlas · RMF",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/RMFmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "cc1bafbad5588488ebe5e954901aad07b67e6fe1539689db471321fe0e4b06eb",
+      "transport_certificate_verified": false
+    },
+    "WA_RMG": {
+      "title": "WormAtlas · RMG",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/RMGmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "8f57d0f6e9f94ee6fd9e341ca743eaf901f64db7201bbc6f77a21a0416775228",
+      "transport_certificate_verified": false
+    },
+    "WA_RMH": {
+      "title": "WormAtlas · RMH",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/RMHmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "d529b4e388eefb9a59e6322e65283335c5e0b7d6578b7217023b4aa28c58afc7",
+      "transport_certificate_verified": false
+    },
+    "WA_SAA": {
+      "title": "WormAtlas · SAA",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/SAAmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "f0b79a5bced652310bcd9fdafd2c3135a4d93cf678cfd39fd52126e535fddf83",
+      "transport_certificate_verified": false
+    },
+    "WA_SAB": {
+      "title": "WormAtlas · SAB",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/SABmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "025f24a0f3b87b77061f8184a01766a327f40c44b574c0f528bad6039c9f7d59",
+      "transport_certificate_verified": false
+    },
+    "WA_SIA": {
+      "title": "WormAtlas · SIA",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/SIAmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "7fe18d9846f6cb38c14fcd23868b08b37d50ec15dc7318664cffd3107754f093",
+      "transport_certificate_verified": false
+    },
+    "WA_SIB": {
+      "title": "WormAtlas · SIB",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/SIBmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "175fe859857f1e3a23c86c06858797cce35571c0b2345c649a91407cccd0cdc6",
+      "transport_certificate_verified": false
+    },
+    "WA_SMB": {
+      "title": "WormAtlas · SMB",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/SMBmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "f01b96813ac9c9ab60edc8afd7b6626ed8cd169bcf2fcf7be3c3c657e9fb2476",
+      "transport_certificate_verified": false
+    },
+    "WA_SMD": {
+      "title": "WormAtlas · SMD",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/SMDmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "a396edf046739e244755f8a1249f424c8fdc94f5c0ba8dc65ce84d856c888c15",
+      "transport_certificate_verified": false
+    },
+    "WA_URA": {
+      "title": "WormAtlas · URA",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/URAmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "1c51c1426c1b8c4e75c6ddac5a51967e532393219aea2eba87766a7d96ff67bd",
+      "transport_certificate_verified": false
+    },
+    "WA_URB": {
+      "title": "WormAtlas · URB",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/URBmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "4d76ff11b538f9cb6a1c306dd122bdfa58133e741d0fd3d22e33dd7d903d637d",
+      "transport_certificate_verified": false
+    },
+    "WA_URX": {
+      "title": "WormAtlas · URX",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/URXmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "618af2d811e330867aeedc920cc7326de9fda3ec35535ef2e0447aa69157b18d",
+      "transport_certificate_verified": false
+    },
+    "WA_URY": {
+      "title": "WormAtlas · URY",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/URYmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "ebea14345f557652430721516c91c947224d8052726d627197bac6d65884777a",
+      "transport_certificate_verified": false
+    },
+    "WA_VAn": {
+      "title": "WormAtlas · VA",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/VANmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "5341f9225568fce9b7beacb0420297d0612b25121d3f3398c94ed2f3c9ea2bda",
+      "transport_certificate_verified": false
+    },
+    "WA_VBn": {
+      "title": "WormAtlas · VB",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/VBNmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "899410f17b4058810a78c9af4dc48060ee37d62ab373798f1c0227930ed1265a",
+      "transport_certificate_verified": false
+    },
+    "WA_VDn": {
+      "title": "WormAtlas · VD",
+      "url": "https://www.wormatlas.org/neurons/Individual%20Neurons/VDNmainframe.htm",
+      "accessed": "2026-11-18",
+      "local_sha256": "9d9cfa8dc5a27107ff4328e4be0667b2d03c211a0729bdaad5fcdebaf6a2a8cf",
+      "transport_certificate_verified": false
+    },
+    "RIS2016": {
+      "title": "Turek等2016：RIS/FLP-11诱导睡眠",
+      "url": "https://elifesciences.org/articles/12499",
+      "doi": "10.7554/eLife.12499",
+      "accessed": "2026-11-18"
+    },
+    "RID2016": {
+      "title": "Lim等2016：RID维持前进状态",
+      "url": "https://elifesciences.org/articles/19887",
+      "doi": "10.7554/eLife.19887",
+      "accessed": "2026-11-18"
+    },
+    "RME2016": {
+      "title": "Shen等2016：RME调节头部摆动幅度",
+      "url": "https://elifesciences.org/articles/14197",
+      "doi": "10.7554/eLife.14197",
+      "accessed": "2026-11-18"
+    },
+    "Bhatla2015": {
+      "title": "Bhatla等2015：光诱咽泵抑制与吐食",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4546535/",
+      "doi": "10.1016/j.cub.2015.06.052",
+      "accessed": "2026-11-18"
+    },
+    "RIC2026": {
+      "title": "Zhao等2026：RIC章鱼胺与饥饿增强学习",
+      "url": "https://doi.org/10.1002/advs.202513842",
+      "doi": "10.1002/advs.202513842",
+      "accessed": "2026-11-18"
+    }
+  },
+  "neurons": {
+    "ADAL": {
+      "identity": "ADAL",
+      "neuron_class": "ADA",
+      "type": "中间",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "中间·功能未明；上URXL/VB1；下AVBR/AVJR",
+      "summary_characters": 28,
+      "upstream": [
+        {
+          "identity": "URXL",
+          "em_section_weight": 6.0
+        },
+        {
+          "identity": "VB1",
+          "em_section_weight": 5.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVBR",
+          "em_section_weight": 21.0
+        },
+        {
+          "identity": "AVJR",
+          "em_section_weight": 11.0
+        }
+      ],
+      "sources": [
+        "WA_ADA",
+        "Cook2019"
+      ]
+    },
+    "ADAR": {
+      "identity": "ADAR",
+      "neuron_class": "ADA",
+      "type": "中间",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "中间·功能未明；上RIMR/RICL；下AVBR/RIMR",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "RIMR",
+          "em_section_weight": 9.0
+        },
+        {
+          "identity": "RICL",
+          "em_section_weight": 7.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVBR",
+          "em_section_weight": 15.0
+        },
+        {
+          "identity": "RIMR",
+          "em_section_weight": 15.0
+        }
+      ],
+      "sources": [
+        "WA_ADA",
+        "Cook2019"
+      ]
+    },
+    "ADEL": {
+      "identity": "ADEL",
+      "neuron_class": "ADE",
+      "type": "感觉",
+      "function": "触食减速",
+      "function_status": "supported",
+      "summary": "感觉·触食减速；上FLPL/BDUL；下RIGL/RIGR",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "FLPL",
+          "em_section_weight": 22.0
+        },
+        {
+          "identity": "BDUL",
+          "em_section_weight": 6.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIGL",
+          "em_section_weight": 18.0
+        },
+        {
+          "identity": "RIGR",
+          "em_section_weight": 15.0
+        }
+      ],
+      "sources": [
+        "WA_ADE",
+        "Cook2019"
+      ]
+    },
+    "ADER": {
+      "identity": "ADER",
+      "neuron_class": "ADE",
+      "type": "感觉",
+      "function": "触食减速",
+      "function_status": "supported",
+      "summary": "感觉·触食减速；上FLPR/ADEL；下RIGL/RIGR",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "FLPR",
+          "em_section_weight": 6.0
+        },
+        {
+          "identity": "ADEL",
+          "em_section_weight": 5.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIGL",
+          "em_section_weight": 12.0
+        },
+        {
+          "identity": "RIGR",
+          "em_section_weight": 11.0
+        }
+      ],
+      "sources": [
+        "WA_ADE",
+        "Cook2019"
+      ]
+    },
+    "ADFL": {
+      "identity": "ADFL",
+      "neuron_class": "ADF",
+      "type": "感觉",
+      "function": "化学感觉",
+      "function_status": "supported",
+      "summary": "感觉·化学感觉；上AWBL/ASHL；下RIAL/AIZL",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "AWBL",
+          "em_section_weight": 25.0
+        },
+        {
+          "identity": "ASHL",
+          "em_section_weight": 6.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIAL",
+          "em_section_weight": 46.0
+        },
+        {
+          "identity": "AIZL",
+          "em_section_weight": 39.0
+        }
+      ],
+      "sources": [
+        "WA_ADF",
+        "Cook2019"
+      ]
+    },
+    "ADFR": {
+      "identity": "ADFR",
+      "neuron_class": "ADF",
+      "type": "感觉",
+      "function": "化学感觉",
+      "function_status": "supported",
+      "summary": "感觉·化学感觉；上AWAR/AWBR；下RIAR/AIZR",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "AWAR",
+          "em_section_weight": 9.0
+        },
+        {
+          "identity": "AWBR",
+          "em_section_weight": 7.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIAR",
+          "em_section_weight": 61.0
+        },
+        {
+          "identity": "AIZR",
+          "em_section_weight": 37.0
+        }
+      ],
+      "sources": [
+        "WA_ADF",
+        "Cook2019"
+      ]
+    },
+    "ADLL": {
+      "identity": "ADLL",
+      "neuron_class": "ADL",
+      "type": "感觉",
+      "function": "厌恶化学刺激",
+      "function_status": "supported",
+      "summary": "感觉·厌恶化学刺激；上ASHL/ASER；下AIBL/AIAL",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "ASHL",
+          "em_section_weight": 6.0
+        },
+        {
+          "identity": "ASER",
+          "em_section_weight": 4.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIBL",
+          "em_section_weight": 26.0
+        },
+        {
+          "identity": "AIAL",
+          "em_section_weight": 19.0
+        }
+      ],
+      "sources": [
+        "WA_ADL",
+        "Cook2019"
+      ]
+    },
+    "ADLR": {
+      "identity": "ADLR",
+      "neuron_class": "ADL",
+      "type": "感觉",
+      "function": "厌恶化学刺激",
+      "function_status": "supported",
+      "summary": "感觉·厌恶化学刺激；上ASHR/AIAR；下AIBR/AVDL",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "ASHR",
+          "em_section_weight": 13.0
+        },
+        {
+          "identity": "AIAR",
+          "em_section_weight": 10.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIBR",
+          "em_section_weight": 27.0
+        },
+        {
+          "identity": "AVDL",
+          "em_section_weight": 26.0
+        }
+      ],
+      "sources": [
+        "WA_ADL",
+        "Cook2019"
+      ]
+    },
+    "AFDL": {
+      "identity": "AFDL",
+      "neuron_class": "AFD",
+      "type": "感觉",
+      "function": "温度感知",
+      "function_status": "supported",
+      "summary": "感觉·温度感知；上AINR/AWAL；下AIYL/AWBL",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "AINR",
+          "em_section_weight": 9.0
+        },
+        {
+          "identity": "AWAL",
+          "em_section_weight": 7.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIYL",
+          "em_section_weight": 25.0
+        },
+        {
+          "identity": "AWBL",
+          "em_section_weight": 4.0
+        }
+      ],
+      "sources": [
+        "WA_AFD",
+        "Cook2019"
+      ]
+    },
+    "AFDR": {
+      "identity": "AFDR",
+      "neuron_class": "AFD",
+      "type": "感觉",
+      "function": "温度感知",
+      "function_status": "supported",
+      "summary": "感觉·温度感知；上AWAR/AINL；下AIYR/ASER",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "AWAR",
+          "em_section_weight": 23.0
+        },
+        {
+          "identity": "AINL",
+          "em_section_weight": 10.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIYR",
+          "em_section_weight": 29.0
+        },
+        {
+          "identity": "ASER",
+          "em_section_weight": 4.0
+        }
+      ],
+      "sources": [
+        "WA_AFD",
+        "Cook2019"
+      ]
+    },
+    "AIAL": {
+      "identity": "AIAL",
+      "neuron_class": "AIA",
+      "type": "中间",
+      "function": "感觉整合",
+      "function_status": "supported",
+      "summary": "中间·感觉整合；上ASGL/ASKL；下AIBL/ASER",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "ASGL",
+          "em_section_weight": 46.0
+        },
+        {
+          "identity": "ASKL",
+          "em_section_weight": 29.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIBL",
+          "em_section_weight": 35.0
+        },
+        {
+          "identity": "ASER",
+          "em_section_weight": 10.0
+        }
+      ],
+      "sources": [
+        "WA_AIA",
+        "Cook2019"
+      ]
+    },
+    "AIAR": {
+      "identity": "AIAR",
+      "neuron_class": "AIA",
+      "type": "中间",
+      "function": "感觉整合",
+      "function_status": "supported",
+      "summary": "中间·感觉整合；上ASGR/ASKR；下AIBR/ADLR",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "ASGR",
+          "em_section_weight": 51.0
+        },
+        {
+          "identity": "ASKR",
+          "em_section_weight": 35.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIBR",
+          "em_section_weight": 33.0
+        },
+        {
+          "identity": "ADLR",
+          "em_section_weight": 10.0
+        }
+      ],
+      "sources": [
+        "WA_AIA",
+        "Cook2019"
+      ]
+    },
+    "AIBL": {
+      "identity": "AIBL",
+      "neuron_class": "AIB",
+      "type": "中间",
+      "function": "局部觅食调节",
+      "function_status": "supported",
+      "summary": "中间·局部觅食调节；上AIZR/AIAL；下RIMR/AVBL",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "AIZR",
+          "em_section_weight": 50.0
+        },
+        {
+          "identity": "AIAL",
+          "em_section_weight": 35.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIMR",
+          "em_section_weight": 56.0
+        },
+        {
+          "identity": "AVBL",
+          "em_section_weight": 21.0
+        }
+      ],
+      "sources": [
+        "WA_AIB",
+        "Cook2019"
+      ]
+    },
+    "AIBR": {
+      "identity": "AIBR",
+      "neuron_class": "AIB",
+      "type": "中间",
+      "function": "局部觅食调节",
+      "function_status": "supported",
+      "summary": "中间·局部觅食调节；上AIZL/AIAR；下RIML/SMDDL",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "AIZL",
+          "em_section_weight": 53.0
+        },
+        {
+          "identity": "AIAR",
+          "em_section_weight": 33.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIML",
+          "em_section_weight": 47.0
+        },
+        {
+          "identity": "SMDDL",
+          "em_section_weight": 17.0
+        }
+      ],
+      "sources": [
+        "WA_AIB",
+        "Cook2019"
+      ]
+    },
+    "AIML": {
+      "identity": "AIML",
+      "neuron_class": "AIM",
+      "type": "中间",
+      "function": "回收血清素",
+      "function_status": "supported",
+      "summary": "中间·回收血清素；上AIAL/ASKL；下AIAL/ASGL",
+      "summary_characters": 30,
+      "upstream": [
+        {
+          "identity": "AIAL",
+          "em_section_weight": 6.0
+        },
+        {
+          "identity": "ASKL",
+          "em_section_weight": 5.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIAL",
+          "em_section_weight": 11.0
+        },
+        {
+          "identity": "ASGL",
+          "em_section_weight": 8.0
+        }
+      ],
+      "sources": [
+        "WA_AIM",
+        "Cook2019"
+      ]
+    },
+    "AIMR": {
+      "identity": "AIMR",
+      "neuron_class": "AIM",
+      "type": "中间",
+      "function": "回收血清素",
+      "function_status": "supported",
+      "summary": "中间·回收血清素；上ASKR/URXR；下AIAR/ASGR",
+      "summary_characters": 30,
+      "upstream": [
+        {
+          "identity": "ASKR",
+          "em_section_weight": 5.0
+        },
+        {
+          "identity": "URXR",
+          "em_section_weight": 3.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIAR",
+          "em_section_weight": 10.0
+        },
+        {
+          "identity": "ASGR",
+          "em_section_weight": 6.0
+        }
+      ],
+      "sources": [
+        "WA_AIM",
+        "Cook2019"
+      ]
+    },
+    "AINL": {
+      "identity": "AINL",
+      "neuron_class": "AIN",
+      "type": "中间",
+      "function": "低温耐受",
+      "function_status": "supported",
+      "summary": "中间·低温耐受；上CEPDL/AINR；下ASIL/AFDR",
+      "summary_characters": 30,
+      "upstream": [
+        {
+          "identity": "CEPDL",
+          "em_section_weight": 2.0
+        },
+        {
+          "identity": "AINR",
+          "em_section_weight": 1.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "ASIL",
+          "em_section_weight": 11.0
+        },
+        {
+          "identity": "AFDR",
+          "em_section_weight": 10.0
+        }
+      ],
+      "sources": [
+        "WA_AIN",
+        "Cook2019"
+      ]
+    },
+    "AINR": {
+      "identity": "AINR",
+      "neuron_class": "AIN",
+      "type": "中间",
+      "function": "低温耐受",
+      "function_status": "supported",
+      "summary": "中间·低温耐受；上AFDL/ASGL；下AFDL/BAGR",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "AFDL",
+          "em_section_weight": 3.0
+        },
+        {
+          "identity": "ASGL",
+          "em_section_weight": 2.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AFDL",
+          "em_section_weight": 9.0
+        },
+        {
+          "identity": "BAGR",
+          "em_section_weight": 9.0
+        }
+      ],
+      "sources": [
+        "WA_AIN",
+        "Cook2019"
+      ]
+    },
+    "AIYL": {
+      "identity": "AIYL",
+      "neuron_class": "AIY",
+      "type": "中间",
+      "function": "趋温与感觉整合",
+      "function_status": "supported",
+      "summary": "中间·趋温与感觉整合；上ASEL/AFDL；下AIZL/RIAL",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "ASEL",
+          "em_section_weight": 32.0
+        },
+        {
+          "identity": "AFDL",
+          "em_section_weight": 25.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIZL",
+          "em_section_weight": 67.0
+        },
+        {
+          "identity": "RIAL",
+          "em_section_weight": 51.0
+        }
+      ],
+      "sources": [
+        "WA_AIY",
+        "Cook2019"
+      ]
+    },
+    "AIYR": {
+      "identity": "AIYR",
+      "neuron_class": "AIY",
+      "type": "中间",
+      "function": "趋温与感觉整合",
+      "function_status": "supported",
+      "summary": "中间·趋温与感觉整合；上ASER/AFDR；下AIZR/RIBR",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "ASER",
+          "em_section_weight": 38.0
+        },
+        {
+          "identity": "AFDR",
+          "em_section_weight": 29.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIZR",
+          "em_section_weight": 70.0
+        },
+        {
+          "identity": "RIBR",
+          "em_section_weight": 60.0
+        }
+      ],
+      "sources": [
+        "WA_AIY",
+        "Cook2019"
+      ]
+    },
+    "AIZL": {
+      "identity": "AIZL",
+      "neuron_class": "AIZ",
+      "type": "中间",
+      "function": "趋温与感觉整合",
+      "function_status": "supported",
+      "summary": "中间·趋温与感觉整合；上AIYL/ADFL；下AIBR/RIML",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "AIYL",
+          "em_section_weight": 67.0
+        },
+        {
+          "identity": "ADFL",
+          "em_section_weight": 39.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIBR",
+          "em_section_weight": 53.0
+        },
+        {
+          "identity": "RIML",
+          "em_section_weight": 35.0
+        }
+      ],
+      "sources": [
+        "WA_AIZ",
+        "Cook2019"
+      ]
+    },
+    "AIZR": {
+      "identity": "AIZR",
+      "neuron_class": "AIZ",
+      "type": "中间",
+      "function": "趋温与感觉整合",
+      "function_status": "supported",
+      "summary": "中间·趋温与感觉整合；上AIYR/ADFR；下AIBL/RIMR",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "AIYR",
+          "em_section_weight": 70.0
+        },
+        {
+          "identity": "ADFR",
+          "em_section_weight": 37.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIBL",
+          "em_section_weight": 50.0
+        },
+        {
+          "identity": "RIMR",
+          "em_section_weight": 34.0
+        }
+      ],
+      "sources": [
+        "WA_AIZ",
+        "Cook2019"
+      ]
+    },
+    "ALA": {
+      "identity": "ALA",
+      "neuron_class": "ALA",
+      "type": "中间/感觉",
+      "function": "促睡眠",
+      "function_status": "supported",
+      "summary": "中间/感觉·促睡眠；上ADLL/ASJL；下PVDL/PVDR",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "ADLL",
+          "em_section_weight": 5.0
+        },
+        {
+          "identity": "ASJL",
+          "em_section_weight": 3.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "PVDL",
+          "em_section_weight": 75.0
+        },
+        {
+          "identity": "PVDR",
+          "em_section_weight": 75.0
+        }
+      ],
+      "sources": [
+        "WA_ALA",
+        "Cook2019"
+      ]
+    },
+    "AQR": {
+      "identity": "AQR",
+      "neuron_class": "AQR",
+      "type": "感觉",
+      "function": "氧气感知",
+      "function_status": "supported",
+      "summary": "感觉·氧气感知；上PVPL/DVA；下AVBR/BAGL",
+      "summary_characters": 28,
+      "upstream": [
+        {
+          "identity": "PVPL",
+          "em_section_weight": 8.0
+        },
+        {
+          "identity": "DVA",
+          "em_section_weight": 6.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVBR",
+          "em_section_weight": 12.0
+        },
+        {
+          "identity": "BAGL",
+          "em_section_weight": 8.0
+        }
+      ],
+      "sources": [
+        "WA_AQR",
+        "Cook2019"
+      ]
+    },
+    "AS1": {
+      "identity": "AS1",
+      "neuron_class": "AS",
+      "type": "运动",
+      "function": "协调体波传播",
+      "function_status": "supported",
+      "summary": "运动·协调体波传播；上DB1/DA1；下VD1/DA1",
+      "summary_characters": 27,
+      "upstream": [
+        {
+          "identity": "DB1",
+          "em_section_weight": 28.0
+        },
+        {
+          "identity": "DA1",
+          "em_section_weight": 13.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "VD1",
+          "em_section_weight": 20.0
+        },
+        {
+          "identity": "DA1",
+          "em_section_weight": 8.0
+        }
+      ],
+      "sources": [
+        "WA_ASn",
+        "Cook2019"
+      ]
+    },
+    "ASEL": {
+      "identity": "ASEL",
+      "neuron_class": "ASE",
+      "type": "感觉",
+      "function": "盐浓度升高响应",
+      "function_status": "supported",
+      "summary": "感觉·盐浓度升高响应；上AWCR/AWAL；下AIYL/AIYR",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "AWCR",
+          "em_section_weight": 8.0
+        },
+        {
+          "identity": "AWAL",
+          "em_section_weight": 7.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIYL",
+          "em_section_weight": 32.0
+        },
+        {
+          "identity": "AIYR",
+          "em_section_weight": 21.0
+        }
+      ],
+      "sources": [
+        "WA_ASE",
+        "Cook2019"
+      ]
+    },
+    "ASER": {
+      "identity": "ASER",
+      "neuron_class": "ASE",
+      "type": "感觉",
+      "function": "盐浓度降低响应",
+      "function_status": "supported",
+      "summary": "感觉·盐浓度降低响应；上ADLL/AIAL；下AIYR/AIBR",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "ADLL",
+          "em_section_weight": 12.0
+        },
+        {
+          "identity": "AIAL",
+          "em_section_weight": 10.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIYR",
+          "em_section_weight": 38.0
+        },
+        {
+          "identity": "AIBR",
+          "em_section_weight": 32.0
+        }
+      ],
+      "sources": [
+        "WA_ASE",
+        "Cook2019"
+      ]
+    },
+    "ASGL": {
+      "identity": "ASGL",
+      "neuron_class": "ASG",
+      "type": "感觉",
+      "function": "化学感觉",
+      "function_status": "supported",
+      "summary": "感觉·化学感觉；上AIML/ASIL；下AIAL/AIBL",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "AIML",
+          "em_section_weight": 8.0
+        },
+        {
+          "identity": "ASIL",
+          "em_section_weight": 3.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIAL",
+          "em_section_weight": 46.0
+        },
+        {
+          "identity": "AIBL",
+          "em_section_weight": 17.0
+        }
+      ],
+      "sources": [
+        "WA_ASG",
+        "Cook2019"
+      ]
+    },
+    "ASGR": {
+      "identity": "ASGR",
+      "neuron_class": "ASG",
+      "type": "感觉",
+      "function": "化学感觉",
+      "function_status": "supported",
+      "summary": "感觉·化学感觉；上AIMR/AIAR；下AIAR/AIBR",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "AIMR",
+          "em_section_weight": 6.0
+        },
+        {
+          "identity": "AIAR",
+          "em_section_weight": 5.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIAR",
+          "em_section_weight": 51.0
+        },
+        {
+          "identity": "AIBR",
+          "em_section_weight": 20.0
+        }
+      ],
+      "sources": [
+        "WA_ASG",
+        "Cook2019"
+      ]
+    },
+    "ASHL": {
+      "identity": "ASHL",
+      "neuron_class": "ASH",
+      "type": "感觉",
+      "function": "伤害刺激回避",
+      "function_status": "supported",
+      "summary": "感觉·伤害刺激回避；上ADLL/HSNR；下AIAL/AVDR",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "ADLL",
+          "em_section_weight": 6.0
+        },
+        {
+          "identity": "HSNR",
+          "em_section_weight": 4.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIAL",
+          "em_section_weight": 24.0
+        },
+        {
+          "identity": "AVDR",
+          "em_section_weight": 20.0
+        }
+      ],
+      "sources": [
+        "WA_ASH",
+        "Cook2019"
+      ]
+    },
+    "ASHR": {
+      "identity": "ASHR",
+      "neuron_class": "ASH",
+      "type": "感觉",
+      "function": "伤害刺激回避",
+      "function_status": "supported",
+      "summary": "感觉·伤害刺激回避；上ADFR/RIFR；下AIAR/AVDL",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "ADFR",
+          "em_section_weight": 6.0
+        },
+        {
+          "identity": "RIFR",
+          "em_section_weight": 6.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIAR",
+          "em_section_weight": 28.0
+        },
+        {
+          "identity": "AVDL",
+          "em_section_weight": 27.0
+        }
+      ],
+      "sources": [
+        "WA_ASH",
+        "Cook2019"
+      ]
+    },
+    "ASIL": {
+      "identity": "ASIL",
+      "neuron_class": "ASI",
+      "type": "感觉",
+      "function": "食物与休眠调节",
+      "function_status": "supported",
+      "summary": "感觉·食物与休眠调节；上AINL/AWAR；下ASER/AWCR",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "AINL",
+          "em_section_weight": 11.0
+        },
+        {
+          "identity": "AWAR",
+          "em_section_weight": 2.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "ASER",
+          "em_section_weight": 8.0
+        },
+        {
+          "identity": "AWCR",
+          "em_section_weight": 4.0
+        }
+      ],
+      "sources": [
+        "WA_ASI",
+        "Cook2019"
+      ]
+    },
+    "ASIR": {
+      "identity": "ASIR",
+      "neuron_class": "ASI",
+      "type": "感觉",
+      "function": "食物与休眠调节",
+      "function_status": "supported",
+      "summary": "感觉·食物与休眠调节；上AIAR/AWCR；下AWCR/AIAR",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "AIAR",
+          "em_section_weight": 2.0
+        },
+        {
+          "identity": "AWCR",
+          "em_section_weight": 2.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AWCR",
+          "em_section_weight": 5.0
+        },
+        {
+          "identity": "AIAR",
+          "em_section_weight": 4.0
+        }
+      ],
+      "sources": [
+        "WA_ASI",
+        "Cook2019"
+      ]
+    },
+    "ASJL": {
+      "identity": "ASJL",
+      "neuron_class": "ASJ",
+      "type": "感觉",
+      "function": "光感与休眠调节",
+      "function_status": "supported",
+      "summary": "感觉·光感与休眠调节；上AIAL/PVQL；下PVQL/ASKL",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "AIAL",
+          "em_section_weight": 4.0
+        },
+        {
+          "identity": "PVQL",
+          "em_section_weight": 3.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "PVQL",
+          "em_section_weight": 34.0
+        },
+        {
+          "identity": "ASKL",
+          "em_section_weight": 12.0
+        }
+      ],
+      "sources": [
+        "WA_ASJ",
+        "Cook2019"
+      ]
+    },
+    "ASJR": {
+      "identity": "ASJR",
+      "neuron_class": "ASJ",
+      "type": "感觉",
+      "function": "光感与休眠调节",
+      "function_status": "supported",
+      "summary": "感觉·光感与休眠调节；上AIMR/ALA；下PVQR/ASKR",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "AIMR",
+          "em_section_weight": 4.0
+        },
+        {
+          "identity": "ALA",
+          "em_section_weight": 4.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "PVQR",
+          "em_section_weight": 19.0
+        },
+        {
+          "identity": "ASKR",
+          "em_section_weight": 12.0
+        }
+      ],
+      "sources": [
+        "WA_ASJ",
+        "Cook2019"
+      ]
+    },
+    "ASKL": {
+      "identity": "ASKL",
+      "neuron_class": "ASK",
+      "type": "感觉",
+      "function": "化学及信息素感知",
+      "function_status": "supported",
+      "summary": "感觉·化学及信息素感知；上ASJL/PVQL；下AIAL/AIBL",
+      "summary_characters": 33,
+      "upstream": [
+        {
+          "identity": "ASJL",
+          "em_section_weight": 12.0
+        },
+        {
+          "identity": "PVQL",
+          "em_section_weight": 12.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIAL",
+          "em_section_weight": 29.0
+        },
+        {
+          "identity": "AIBL",
+          "em_section_weight": 9.0
+        }
+      ],
+      "sources": [
+        "WA_ASK",
+        "Cook2019"
+      ]
+    },
+    "ASKR": {
+      "identity": "ASKR",
+      "neuron_class": "ASK",
+      "type": "感觉",
+      "function": "化学及信息素感知",
+      "function_status": "supported",
+      "summary": "感觉·化学及信息素感知；上ASJR/PVQR；下AIAR/AIMR",
+      "summary_characters": 33,
+      "upstream": [
+        {
+          "identity": "ASJR",
+          "em_section_weight": 12.0
+        },
+        {
+          "identity": "PVQR",
+          "em_section_weight": 6.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIAR",
+          "em_section_weight": 35.0
+        },
+        {
+          "identity": "AIMR",
+          "em_section_weight": 5.0
+        }
+      ],
+      "sources": [
+        "WA_ASK",
+        "Cook2019"
+      ]
+    },
+    "AUAL": {
+      "identity": "AUAL",
+      "neuron_class": "AUA",
+      "type": "中间",
+      "function": "聚食行为调节",
+      "function_status": "supported",
+      "summary": "中间·聚食行为调节；上URXL/ADFL；下RIBL/RIAL",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "URXL",
+          "em_section_weight": 14.0
+        },
+        {
+          "identity": "ADFL",
+          "em_section_weight": 12.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIBL",
+          "em_section_weight": 35.0
+        },
+        {
+          "identity": "RIAL",
+          "em_section_weight": 21.0
+        }
+      ],
+      "sources": [
+        "WA_AUA",
+        "Cook2019"
+      ]
+    },
+    "AUAR": {
+      "identity": "AUAR",
+      "neuron_class": "AUA",
+      "type": "中间",
+      "function": "聚食行为调节",
+      "function_status": "supported",
+      "summary": "中间·聚食行为调节；上URXR/ADFR；下RIBR/RIAR",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "URXR",
+          "em_section_weight": 21.0
+        },
+        {
+          "identity": "ADFR",
+          "em_section_weight": 9.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIBR",
+          "em_section_weight": 31.0
+        },
+        {
+          "identity": "RIAR",
+          "em_section_weight": 22.0
+        }
+      ],
+      "sources": [
+        "WA_AUA",
+        "Cook2019"
+      ]
+    },
+    "AVAL": {
+      "identity": "AVAL",
+      "neuron_class": "AVA",
+      "type": "中间",
+      "function": "促后退",
+      "function_status": "supported",
+      "summary": "中间·促后退；上SAAVL/PHBL；下PVCL/PVCR",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "SAAVL",
+          "em_section_weight": 56.0
+        },
+        {
+          "identity": "PHBL",
+          "em_section_weight": 48.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "PVCL",
+          "em_section_weight": 21.0
+        },
+        {
+          "identity": "PVCR",
+          "em_section_weight": 16.0
+        }
+      ],
+      "sources": [
+        "WA_AVA",
+        "Cook2019"
+      ]
+    },
+    "AVAR": {
+      "identity": "AVAR",
+      "neuron_class": "AVA",
+      "type": "中间",
+      "function": "促后退",
+      "function_status": "supported",
+      "summary": "中间·促后退；上AVDR/FLPL；下DA8/PVCL",
+      "summary_characters": 27,
+      "upstream": [
+        {
+          "identity": "AVDR",
+          "em_section_weight": 52.0
+        },
+        {
+          "identity": "FLPL",
+          "em_section_weight": 48.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "DA8",
+          "em_section_weight": 20.0
+        },
+        {
+          "identity": "PVCL",
+          "em_section_weight": 20.0
+        }
+      ],
+      "sources": [
+        "WA_AVA",
+        "Cook2019"
+      ]
+    },
+    "AVBL": {
+      "identity": "AVBL",
+      "neuron_class": "AVB",
+      "type": "中间",
+      "function": "促前进",
+      "function_status": "supported",
+      "summary": "中间·促前进；上FLPR/RIFL；下AVAR/AVAL",
+      "summary_characters": 28,
+      "upstream": [
+        {
+          "identity": "FLPR",
+          "em_section_weight": 30.0
+        },
+        {
+          "identity": "RIFL",
+          "em_section_weight": 26.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVAR",
+          "em_section_weight": 14.0
+        },
+        {
+          "identity": "AVAL",
+          "em_section_weight": 9.0
+        }
+      ],
+      "sources": [
+        "WA_AVB",
+        "Cook2019"
+      ]
+    },
+    "AVBR": {
+      "identity": "AVBR",
+      "neuron_class": "AVB",
+      "type": "中间",
+      "function": "促前进",
+      "function_status": "supported",
+      "summary": "中间·促前进；上RIFR/PVCL；下AVAR/AVAL",
+      "summary_characters": 28,
+      "upstream": [
+        {
+          "identity": "RIFR",
+          "em_section_weight": 35.0
+        },
+        {
+          "identity": "PVCL",
+          "em_section_weight": 27.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVAR",
+          "em_section_weight": 14.0
+        },
+        {
+          "identity": "AVAL",
+          "em_section_weight": 10.0
+        }
+      ],
+      "sources": [
+        "WA_AVB",
+        "Cook2019"
+      ]
+    },
+    "AVDL": {
+      "identity": "AVDL",
+      "neuron_class": "AVD",
+      "type": "中间",
+      "function": "头触后退",
+      "function_status": "supported",
+      "summary": "中间·头触后退；上FLPL/ASHR；下AVAL/AVAR",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "FLPL",
+          "em_section_weight": 30.0
+        },
+        {
+          "identity": "ASHR",
+          "em_section_weight": 27.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVAL",
+          "em_section_weight": 37.0
+        },
+        {
+          "identity": "AVAR",
+          "em_section_weight": 37.0
+        }
+      ],
+      "sources": [
+        "WA_AVD",
+        "Cook2019"
+      ]
+    },
+    "AVDR": {
+      "identity": "AVDR",
+      "neuron_class": "AVD",
+      "type": "中间",
+      "function": "头触后退",
+      "function_status": "supported",
+      "summary": "中间·头触后退；上FLPL/ASHL；下AVAR/AVAL",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "FLPL",
+          "em_section_weight": 34.0
+        },
+        {
+          "identity": "ASHL",
+          "em_section_weight": 20.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVAR",
+          "em_section_weight": 52.0
+        },
+        {
+          "identity": "AVAL",
+          "em_section_weight": 41.0
+        }
+      ],
+      "sources": [
+        "WA_AVD",
+        "Cook2019"
+      ]
+    },
+    "AVEL": {
+      "identity": "AVEL",
+      "neuron_class": "AVE",
+      "type": "中间",
+      "function": "促后退",
+      "function_status": "supported",
+      "summary": "中间·促后退；上OLLR/AIZR；下SABD/AVAL",
+      "summary_characters": 28,
+      "upstream": [
+        {
+          "identity": "OLLR",
+          "em_section_weight": 39.0
+        },
+        {
+          "identity": "AIZR",
+          "em_section_weight": 28.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "SABD",
+          "em_section_weight": 18.0
+        },
+        {
+          "identity": "AVAL",
+          "em_section_weight": 17.0
+        }
+      ],
+      "sources": [
+        "WA_AVE",
+        "Cook2019"
+      ]
+    },
+    "AVER": {
+      "identity": "AVER",
+      "neuron_class": "AVE",
+      "type": "中间",
+      "function": "促后退",
+      "function_status": "supported",
+      "summary": "中间·促后退；上OLLL/AIZL；下AVAR/AVAL",
+      "summary_characters": 28,
+      "upstream": [
+        {
+          "identity": "OLLL",
+          "em_section_weight": 53.0
+        },
+        {
+          "identity": "AIZL",
+          "em_section_weight": 26.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVAR",
+          "em_section_weight": 33.0
+        },
+        {
+          "identity": "AVAL",
+          "em_section_weight": 14.0
+        }
+      ],
+      "sources": [
+        "WA_AVE",
+        "Cook2019"
+      ]
+    },
+    "AVFL": {
+      "identity": "AVFL",
+      "neuron_class": "AVF",
+      "type": "中间",
+      "function": "产卵前加速",
+      "function_status": "supported",
+      "summary": "中间·产卵前加速；上HSNL/AVFR；下AVFR/AVG",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "HSNL",
+          "em_section_weight": 11.0
+        },
+        {
+          "identity": "AVFR",
+          "em_section_weight": 7.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVFR",
+          "em_section_weight": 12.0
+        },
+        {
+          "identity": "AVG",
+          "em_section_weight": 5.0
+        }
+      ],
+      "sources": [
+        "WA_AVF",
+        "Cook2019"
+      ]
+    },
+    "AVFR": {
+      "identity": "AVFR",
+      "neuron_class": "AVF",
+      "type": "中间",
+      "function": "产卵前加速",
+      "function_status": "supported",
+      "summary": "中间·产卵前加速；上AVFL/AVHL；下AVFL/AVBL",
+      "summary_characters": 30,
+      "upstream": [
+        {
+          "identity": "AVFL",
+          "em_section_weight": 12.0
+        },
+        {
+          "identity": "AVHL",
+          "em_section_weight": 5.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVFL",
+          "em_section_weight": 7.0
+        },
+        {
+          "identity": "AVBL",
+          "em_section_weight": 6.0
+        }
+      ],
+      "sources": [
+        "WA_AVF",
+        "Cook2019"
+      ]
+    },
+    "AVG": {
+      "identity": "AVG",
+      "neuron_class": "AVG",
+      "type": "中间",
+      "function": "轴突导向",
+      "function_status": "supported",
+      "summary": "中间·轴突导向；上PHAL/PHAR；下AVJL/AVBL",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "PHAL",
+          "em_section_weight": 11.0
+        },
+        {
+          "identity": "PHAR",
+          "em_section_weight": 9.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVJL",
+          "em_section_weight": 7.0
+        },
+        {
+          "identity": "AVBL",
+          "em_section_weight": 5.0
+        }
+      ],
+      "sources": [
+        "WA_AVG",
+        "Cook2019"
+      ]
+    },
+    "AVHL": {
+      "identity": "AVHL",
+      "neuron_class": "AVH",
+      "type": "中间",
+      "function": "触诱逃避调节",
+      "function_status": "supported",
+      "summary": "中间·触诱逃避调节；上AVFL/PHAL；下ADFR/AVFR",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "AVFL",
+          "em_section_weight": 4.0
+        },
+        {
+          "identity": "PHAL",
+          "em_section_weight": 4.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "ADFR",
+          "em_section_weight": 5.0
+        },
+        {
+          "identity": "AVFR",
+          "em_section_weight": 5.0
+        }
+      ],
+      "sources": [
+        "WA_AVH",
+        "Cook2019"
+      ]
+    },
+    "AVHR": {
+      "identity": "AVHR",
+      "neuron_class": "AVH",
+      "type": "中间",
+      "function": "触诱逃避调节",
+      "function_status": "supported",
+      "summary": "中间·触诱逃避调节；上AVFR/PVPL；下PVPL/RIR",
+      "summary_characters": 30,
+      "upstream": [
+        {
+          "identity": "AVFR",
+          "em_section_weight": 3.0
+        },
+        {
+          "identity": "PVPL",
+          "em_section_weight": 3.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "PVPL",
+          "em_section_weight": 9.0
+        },
+        {
+          "identity": "RIR",
+          "em_section_weight": 8.0
+        }
+      ],
+      "sources": [
+        "WA_AVH",
+        "Cook2019"
+      ]
+    },
+    "AVJL": {
+      "identity": "AVJL",
+      "neuron_class": "AVJ",
+      "type": "中间",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "中间·功能未明；上ADAR/PVR；下AVBR/AVBL",
+      "summary_characters": 28,
+      "upstream": [
+        {
+          "identity": "ADAR",
+          "em_section_weight": 13.0
+        },
+        {
+          "identity": "PVR",
+          "em_section_weight": 11.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVBR",
+          "em_section_weight": 6.0
+        },
+        {
+          "identity": "AVBL",
+          "em_section_weight": 5.0
+        }
+      ],
+      "sources": [
+        "WA_AVJ",
+        "Cook2019"
+      ]
+    },
+    "AVJR": {
+      "identity": "AVJR",
+      "neuron_class": "AVJ",
+      "type": "中间",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "中间·功能未明；上ADAL/ADLL；下AVBL/AVDR",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "ADAL",
+          "em_section_weight": 11.0
+        },
+        {
+          "identity": "ADLL",
+          "em_section_weight": 9.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVBL",
+          "em_section_weight": 10.0
+        },
+        {
+          "identity": "AVDR",
+          "em_section_weight": 7.0
+        }
+      ],
+      "sources": [
+        "WA_AVJ",
+        "Cook2019"
+      ]
+    },
+    "AVKL": {
+      "identity": "AVKL",
+      "neuron_class": "AVK",
+      "type": "中间",
+      "function": "头部弯曲调节",
+      "function_status": "supported",
+      "summary": "中间·头部弯曲调节；上RIGR/PDER；下RIVL/AVEL",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "RIGR",
+          "em_section_weight": 21.0
+        },
+        {
+          "identity": "PDER",
+          "em_section_weight": 16.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIVL",
+          "em_section_weight": 5.0
+        },
+        {
+          "identity": "AVEL",
+          "em_section_weight": 4.0
+        }
+      ],
+      "sources": [
+        "WA_AVK",
+        "Cook2019"
+      ]
+    },
+    "AVKR": {
+      "identity": "AVKR",
+      "neuron_class": "AVK",
+      "type": "中间",
+      "function": "头部弯曲调节",
+      "function_status": "supported",
+      "summary": "中间·头部弯曲调节；上RIGL/RMFL；下RIML/AVKL",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "RIGL",
+          "em_section_weight": 17.0
+        },
+        {
+          "identity": "RMFL",
+          "em_section_weight": 14.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIML",
+          "em_section_weight": 5.0
+        },
+        {
+          "identity": "AVKL",
+          "em_section_weight": 3.0
+        }
+      ],
+      "sources": [
+        "WA_AVK",
+        "Cook2019"
+      ]
+    },
+    "AVL": {
+      "identity": "AVL",
+      "neuron_class": "AVL",
+      "type": "中间/运动",
+      "function": "排便运动",
+      "function_status": "supported",
+      "summary": "中间/运动·排便运动；上DVB/RIS；下SABD/SABVL",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "DVB",
+          "em_section_weight": 21.0
+        },
+        {
+          "identity": "RIS",
+          "em_section_weight": 9.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "SABD",
+          "em_section_weight": 9.0
+        },
+        {
+          "identity": "SABVL",
+          "em_section_weight": 9.0
+        }
+      ],
+      "sources": [
+        "WA_AVL",
+        "Cook2019"
+      ]
+    },
+    "AWAL": {
+      "identity": "AWAL",
+      "neuron_class": "AWA",
+      "type": "感觉",
+      "function": "吸引性气味感知",
+      "function_status": "supported",
+      "summary": "感觉·吸引性气味感知；上AIYL/AWBL；下AIZL/AWBL",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "AIYL",
+          "em_section_weight": 14.0
+        },
+        {
+          "identity": "AWBL",
+          "em_section_weight": 2.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIZL",
+          "em_section_weight": 23.0
+        },
+        {
+          "identity": "AWBL",
+          "em_section_weight": 9.0
+        }
+      ],
+      "sources": [
+        "WA_AWA",
+        "Cook2019"
+      ]
+    },
+    "AWAR": {
+      "identity": "AWAR",
+      "neuron_class": "AWA",
+      "type": "感觉",
+      "function": "吸引性气味感知",
+      "function_status": "supported",
+      "summary": "感觉·吸引性气味感知；上AIAR/PVQR；下AIZR/AFDR",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "AIAR",
+          "em_section_weight": 4.0
+        },
+        {
+          "identity": "PVQR",
+          "em_section_weight": 4.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIZR",
+          "em_section_weight": 25.0
+        },
+        {
+          "identity": "AFDR",
+          "em_section_weight": 23.0
+        }
+      ],
+      "sources": [
+        "WA_AWA",
+        "Cook2019"
+      ]
+    },
+    "AWBL": {
+      "identity": "AWBL",
+      "neuron_class": "AWB",
+      "type": "感觉",
+      "function": "厌恶气味感知",
+      "function_status": "supported",
+      "summary": "感觉·厌恶气味感知；上AWAL/HSNL；下ADFL/AIZL",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "AWAL",
+          "em_section_weight": 9.0
+        },
+        {
+          "identity": "HSNL",
+          "em_section_weight": 5.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "ADFL",
+          "em_section_weight": 25.0
+        },
+        {
+          "identity": "AIZL",
+          "em_section_weight": 15.0
+        }
+      ],
+      "sources": [
+        "WA_AWB",
+        "Cook2019"
+      ]
+    },
+    "AWBR": {
+      "identity": "AWBR",
+      "neuron_class": "AWB",
+      "type": "感觉",
+      "function": "厌恶气味感知",
+      "function_status": "supported",
+      "summary": "感觉·厌恶气味感知；上ADFR/AVHL；下AIZR/ADFR",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "ADFR",
+          "em_section_weight": 4.0
+        },
+        {
+          "identity": "AVHL",
+          "em_section_weight": 3.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIZR",
+          "em_section_weight": 8.0
+        },
+        {
+          "identity": "ADFR",
+          "em_section_weight": 7.0
+        }
+      ],
+      "sources": [
+        "WA_AWB",
+        "Cook2019"
+      ]
+    },
+    "AWCL": {
+      "identity": "AWCL",
+      "neuron_class": "AWC",
+      "type": "感觉",
+      "function": "气味感知与觅食",
+      "function_status": "supported",
+      "summary": "感觉·气味感知与觅食；上AWCR/ASEL；下AIYL/AIBL",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "AWCR",
+          "em_section_weight": 17.0
+        },
+        {
+          "identity": "ASEL",
+          "em_section_weight": 16.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIYL",
+          "em_section_weight": 22.0
+        },
+        {
+          "identity": "AIBL",
+          "em_section_weight": 12.0
+        }
+      ],
+      "sources": [
+        "WA_AWC",
+        "Cook2019"
+      ]
+    },
+    "AWCR": {
+      "identity": "AWCR",
+      "neuron_class": "AWC",
+      "type": "感觉",
+      "function": "气味感知与觅食",
+      "function_status": "supported",
+      "summary": "感觉·气味感知与觅食；上ASEL/AWCL；下AIYR/AIBR",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "ASEL",
+          "em_section_weight": 11.0
+        },
+        {
+          "identity": "AWCL",
+          "em_section_weight": 11.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIYR",
+          "em_section_weight": 22.0
+        },
+        {
+          "identity": "AIBR",
+          "em_section_weight": 18.0
+        }
+      ],
+      "sources": [
+        "WA_AWC",
+        "Cook2019"
+      ]
+    },
+    "BAGL": {
+      "identity": "BAGL",
+      "neuron_class": "BAG",
+      "type": "感觉",
+      "function": "氧及二氧化碳感知",
+      "function_status": "supported",
+      "summary": "感觉·氧及二氧化碳感知；上AQR/RIBR；下RIBR/RIAR",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "AQR",
+          "em_section_weight": 8.0
+        },
+        {
+          "identity": "RIBR",
+          "em_section_weight": 8.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIBR",
+          "em_section_weight": 19.0
+        },
+        {
+          "identity": "RIAR",
+          "em_section_weight": 18.0
+        }
+      ],
+      "sources": [
+        "WA_BAG",
+        "Cook2019"
+      ]
+    },
+    "BAGR": {
+      "identity": "BAGR",
+      "neuron_class": "BAG",
+      "type": "感觉",
+      "function": "氧及二氧化碳感知",
+      "function_status": "supported",
+      "summary": "感觉·氧及二氧化碳感知；上AINR/AQR；下RIBL/RIAL",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "AINR",
+          "em_section_weight": 9.0
+        },
+        {
+          "identity": "AQR",
+          "em_section_weight": 5.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIBL",
+          "em_section_weight": 22.0
+        },
+        {
+          "identity": "RIAL",
+          "em_section_weight": 18.0
+        }
+      ],
+      "sources": [
+        "WA_BAG",
+        "Cook2019"
+      ]
+    },
+    "CEPDL": {
+      "identity": "CEPDL",
+      "neuron_class": "CEP",
+      "type": "感觉",
+      "function": "头触感知与触食减速",
+      "function_status": "supported",
+      "summary": "感觉·头触感知与触食减速；上RIH/OLLL；下OLQDL/IL1DL",
+      "summary_characters": 35,
+      "upstream": [
+        {
+          "identity": "RIH",
+          "em_section_weight": 6.0
+        },
+        {
+          "identity": "OLLL",
+          "em_section_weight": 5.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "OLQDL",
+          "em_section_weight": 27.0
+        },
+        {
+          "identity": "IL1DL",
+          "em_section_weight": 18.0
+        }
+      ],
+      "sources": [
+        "WA_CEP",
+        "Cook2019"
+      ]
+    },
+    "CEPDR": {
+      "identity": "CEPDR",
+      "neuron_class": "CEP",
+      "type": "感觉",
+      "function": "头触感知与触食减速",
+      "function_status": "supported",
+      "summary": "感觉·头触感知与触食减速；上ADER/OLLR；下OLQDR/RICR",
+      "summary_characters": 35,
+      "upstream": [
+        {
+          "identity": "ADER",
+          "em_section_weight": 5.0
+        },
+        {
+          "identity": "OLLR",
+          "em_section_weight": 4.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "OLQDR",
+          "em_section_weight": 20.0
+        },
+        {
+          "identity": "RICR",
+          "em_section_weight": 19.0
+        }
+      ],
+      "sources": [
+        "WA_CEP",
+        "Cook2019"
+      ]
+    },
+    "CEPVL": {
+      "identity": "CEPVL",
+      "neuron_class": "CEP",
+      "type": "感觉",
+      "function": "头触感知与触食减速",
+      "function_status": "supported",
+      "summary": "感觉·头触感知与触食减速；上OLLL/RIS；下RICL/OLQVL",
+      "summary_characters": 34,
+      "upstream": [
+        {
+          "identity": "OLLL",
+          "em_section_weight": 14.0
+        },
+        {
+          "identity": "RIS",
+          "em_section_weight": 7.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RICL",
+          "em_section_weight": 20.0
+        },
+        {
+          "identity": "OLQVL",
+          "em_section_weight": 19.0
+        }
+      ],
+      "sources": [
+        "WA_CEP",
+        "Cook2019"
+      ]
+    },
+    "CEPVR": {
+      "identity": "CEPVR",
+      "neuron_class": "CEP",
+      "type": "感觉",
+      "function": "头触感知与触食减速",
+      "function_status": "supported",
+      "summary": "感觉·头触感知与触食减速；上OLLR/SMBVR；下RMHR/OLLR",
+      "summary_characters": 35,
+      "upstream": [
+        {
+          "identity": "OLLR",
+          "em_section_weight": 16.0
+        },
+        {
+          "identity": "SMBVR",
+          "em_section_weight": 8.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMHR",
+          "em_section_weight": 15.0
+        },
+        {
+          "identity": "OLLR",
+          "em_section_weight": 14.0
+        }
+      ],
+      "sources": [
+        "WA_CEP",
+        "Cook2019"
+      ]
+    },
+    "DA1": {
+      "identity": "DA1",
+      "neuron_class": "DA",
+      "type": "运动",
+      "function": "后退运动",
+      "function_status": "supported",
+      "summary": "运动·后退运动；上DB1/AVEL；下AS1/VD1",
+      "summary_characters": 26,
+      "upstream": [
+        {
+          "identity": "DB1",
+          "em_section_weight": 16.0
+        },
+        {
+          "identity": "AVEL",
+          "em_section_weight": 11.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AS1",
+          "em_section_weight": 13.0
+        },
+        {
+          "identity": "VD1",
+          "em_section_weight": 13.0
+        }
+      ],
+      "sources": [
+        "WA_DAn",
+        "Cook2019"
+      ]
+    },
+    "DB1": {
+      "identity": "DB1",
+      "neuron_class": "DB",
+      "type": "运动/感觉",
+      "function": "前进及本体感觉",
+      "function_status": "supported",
+      "summary": "运动/感觉·前进及本体感觉；上AS1/AS2；下DD1/AS1",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "AS1",
+          "em_section_weight": 3.0
+        },
+        {
+          "identity": "AS2",
+          "em_section_weight": 1.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "DD1",
+          "em_section_weight": 31.0
+        },
+        {
+          "identity": "AS1",
+          "em_section_weight": 28.0
+        }
+      ],
+      "sources": [
+        "WA_DBn",
+        "Cook2019"
+      ]
+    },
+    "DB2": {
+      "identity": "DB2",
+      "neuron_class": "DB",
+      "type": "运动/感觉",
+      "function": "前进及本体感觉",
+      "function_status": "supported",
+      "summary": "运动/感觉·前进及本体感觉；上PVCL/PVCR；下VD3/DD2",
+      "summary_characters": 33,
+      "upstream": [
+        {
+          "identity": "PVCL",
+          "em_section_weight": 4.0
+        },
+        {
+          "identity": "PVCR",
+          "em_section_weight": 4.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "VD3",
+          "em_section_weight": 33.0
+        },
+        {
+          "identity": "DD2",
+          "em_section_weight": 16.0
+        }
+      ],
+      "sources": [
+        "WA_DBn",
+        "Cook2019"
+      ]
+    },
+    "DD1": {
+      "identity": "DD1",
+      "neuron_class": "DD",
+      "type": "运动",
+      "function": "协调体部运动",
+      "function_status": "supported",
+      "summary": "运动·协调体部运动；上DB1/VB2；下DA2/VD2",
+      "summary_characters": 27,
+      "upstream": [
+        {
+          "identity": "DB1",
+          "em_section_weight": 31.0
+        },
+        {
+          "identity": "VB2",
+          "em_section_weight": 30.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "DA2",
+          "em_section_weight": 3.0
+        },
+        {
+          "identity": "VD2",
+          "em_section_weight": 1.0
+        }
+      ],
+      "sources": [
+        "WA_DDn",
+        "Cook2019"
+      ]
+    },
+    "FLPL": {
+      "identity": "FLPL",
+      "neuron_class": "FLP",
+      "type": "感觉",
+      "function": "强触与高温回避",
+      "function_status": "supported",
+      "summary": "感觉·强触与高温回避；上FLPR/ADEL；下AVAR/AVDR",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "FLPR",
+          "em_section_weight": 14.0
+        },
+        {
+          "identity": "ADEL",
+          "em_section_weight": 4.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVAR",
+          "em_section_weight": 48.0
+        },
+        {
+          "identity": "AVDR",
+          "em_section_weight": 34.0
+        }
+      ],
+      "sources": [
+        "WA_FLP",
+        "Cook2019"
+      ]
+    },
+    "FLPR": {
+      "identity": "FLPR",
+      "neuron_class": "FLP",
+      "type": "感觉",
+      "function": "强触与高温回避",
+      "function_status": "supported",
+      "summary": "感觉·强触与高温回避；上ADER/AVJR；下AVBL/AVDL",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "ADER",
+          "em_section_weight": 4.0
+        },
+        {
+          "identity": "AVJR",
+          "em_section_weight": 2.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVBL",
+          "em_section_weight": 30.0
+        },
+        {
+          "identity": "AVDL",
+          "em_section_weight": 25.0
+        }
+      ],
+      "sources": [
+        "WA_FLP",
+        "Cook2019"
+      ]
+    },
+    "I1L": {
+      "identity": "I1L",
+      "neuron_class": "I1",
+      "type": "咽中间",
+      "function": "调节咽泵",
+      "function_status": "supported",
+      "summary": "咽中间·调节咽泵；上I2L/I5；下I2L/M3L",
+      "summary_characters": 25,
+      "upstream": [
+        {
+          "identity": "I2L",
+          "em_section_weight": 2.0
+        },
+        {
+          "identity": "I5",
+          "em_section_weight": 2.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "I2L",
+          "em_section_weight": 10.0
+        },
+        {
+          "identity": "M3L",
+          "em_section_weight": 8.0
+        }
+      ],
+      "sources": [
+        "WA_I1",
+        "Cook2019"
+      ]
+    },
+    "I1R": {
+      "identity": "I1R",
+      "neuron_class": "I1",
+      "type": "咽中间",
+      "function": "调节咽泵",
+      "function_status": "supported",
+      "summary": "咽中间·调节咽泵；上I2R/I3；下I2R/M3R",
+      "summary_characters": 25,
+      "upstream": [
+        {
+          "identity": "I2R",
+          "em_section_weight": 1.0
+        },
+        {
+          "identity": "I3",
+          "em_section_weight": 1.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "I2R",
+          "em_section_weight": 6.0
+        },
+        {
+          "identity": "M3R",
+          "em_section_weight": 6.0
+        }
+      ],
+      "sources": [
+        "WA_I1",
+        "Cook2019"
+      ]
+    },
+    "I2L": {
+      "identity": "I2L",
+      "neuron_class": "I2",
+      "type": "咽感觉/运动",
+      "function": "光诱咽泵抑制",
+      "function_status": "supported",
+      "summary": "咽感觉/运动·光诱咽泵抑制；上I1L/I2R；下NSMR/NSML",
+      "summary_characters": 33,
+      "upstream": [
+        {
+          "identity": "I1L",
+          "em_section_weight": 10.0
+        },
+        {
+          "identity": "I2R",
+          "em_section_weight": 3.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "NSMR",
+          "em_section_weight": 24.0
+        },
+        {
+          "identity": "NSML",
+          "em_section_weight": 14.0
+        }
+      ],
+      "sources": [
+        "WA_I2",
+        "Bhatla2015",
+        "Cook2019"
+      ]
+    },
+    "I2R": {
+      "identity": "I2R",
+      "neuron_class": "I2",
+      "type": "咽感觉/运动",
+      "function": "光诱咽泵抑制",
+      "function_status": "supported",
+      "summary": "咽感觉/运动·光诱咽泵抑制；上I4/I1R；下NSML/I4",
+      "summary_characters": 30,
+      "upstream": [
+        {
+          "identity": "I4",
+          "em_section_weight": 7.0
+        },
+        {
+          "identity": "I1R",
+          "em_section_weight": 6.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "NSML",
+          "em_section_weight": 34.0
+        },
+        {
+          "identity": "I4",
+          "em_section_weight": 20.0
+        }
+      ],
+      "sources": [
+        "WA_I2",
+        "Bhatla2015",
+        "Cook2019"
+      ]
+    },
+    "I3": {
+      "identity": "I3",
+      "neuron_class": "I3",
+      "type": "咽中间",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "咽中间·功能未明；上I6/M1；下I5/M1",
+      "summary_characters": 22,
+      "upstream": [
+        {
+          "identity": "I6",
+          "em_section_weight": 12.0
+        },
+        {
+          "identity": "M1",
+          "em_section_weight": 8.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "I5",
+          "em_section_weight": 2.0
+        },
+        {
+          "identity": "M1",
+          "em_section_weight": 2.0
+        }
+      ],
+      "sources": [
+        "WA_I3",
+        "Cook2019"
+      ]
+    },
+    "I4": {
+      "identity": "I4",
+      "neuron_class": "I4",
+      "type": "咽中间",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "咽中间·功能未明；上I2R/I2L；下M3R/NSMR",
+      "summary_characters": 27,
+      "upstream": [
+        {
+          "identity": "I2R",
+          "em_section_weight": 20.0
+        },
+        {
+          "identity": "I2L",
+          "em_section_weight": 13.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "M3R",
+          "em_section_weight": 22.0
+        },
+        {
+          "identity": "NSMR",
+          "em_section_weight": 15.0
+        }
+      ],
+      "sources": [
+        "WA_I4",
+        "Cook2019"
+      ]
+    },
+    "I5": {
+      "identity": "I5",
+      "neuron_class": "I5",
+      "type": "咽中间",
+      "function": "咽肌舒张调节",
+      "function_status": "supported",
+      "summary": "咽中间·咽肌舒张调节；上M2R/I1L；下M4/I4",
+      "summary_characters": 26,
+      "upstream": [
+        {
+          "identity": "M2R",
+          "em_section_weight": 3.0
+        },
+        {
+          "identity": "I1L",
+          "em_section_weight": 2.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "M4",
+          "em_section_weight": 19.0
+        },
+        {
+          "identity": "I4",
+          "em_section_weight": 7.0
+        }
+      ],
+      "sources": [
+        "WA_I5",
+        "Cook2019"
+      ]
+    },
+    "I6": {
+      "identity": "I6",
+      "neuron_class": "I6",
+      "type": "咽中间",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "咽中间·功能未明；上NSMR/I2R；下NSML/NSMR",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "NSMR",
+          "em_section_weight": 4.0
+        },
+        {
+          "identity": "I2R",
+          "em_section_weight": 3.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "NSML",
+          "em_section_weight": 24.0
+        },
+        {
+          "identity": "NSMR",
+          "em_section_weight": 23.0
+        }
+      ],
+      "sources": [
+        "WA_I6",
+        "Cook2019"
+      ]
+    },
+    "IL1DL": {
+      "identity": "IL1DL",
+      "neuron_class": "IL1",
+      "type": "感觉/运动/中间",
+      "function": "头缩回反射",
+      "function_status": "supported",
+      "summary": "感觉/运动/中间·头缩回反射；上CEPDL/IL2DL；下RIPL/URADL",
+      "summary_characters": 39,
+      "upstream": [
+        {
+          "identity": "CEPDL",
+          "em_section_weight": 18.0
+        },
+        {
+          "identity": "IL2DL",
+          "em_section_weight": 17.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIPL",
+          "em_section_weight": 11.0
+        },
+        {
+          "identity": "URADL",
+          "em_section_weight": 10.0
+        }
+      ],
+      "sources": [
+        "WA_IL1",
+        "Cook2019"
+      ]
+    },
+    "IL1DR": {
+      "identity": "IL1DR",
+      "neuron_class": "IL1",
+      "type": "感觉/运动/中间",
+      "function": "头缩回反射",
+      "function_status": "supported",
+      "summary": "感觉/运动/中间·头缩回反射；上IL2DR/CEPDR；下RMDVR/RIPR",
+      "summary_characters": 39,
+      "upstream": [
+        {
+          "identity": "IL2DR",
+          "em_section_weight": 28.0
+        },
+        {
+          "identity": "CEPDR",
+          "em_section_weight": 15.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMDVR",
+          "em_section_weight": 32.0
+        },
+        {
+          "identity": "RIPR",
+          "em_section_weight": 28.0
+        }
+      ],
+      "sources": [
+        "WA_IL1",
+        "Cook2019"
+      ]
+    },
+    "IL1L": {
+      "identity": "IL1L",
+      "neuron_class": "IL1",
+      "type": "感觉/运动/中间",
+      "function": "头缩回反射",
+      "function_status": "supported",
+      "summary": "感觉/运动/中间·头缩回反射；上URBL/IL2L；下RMDVL/RMDDL",
+      "summary_characters": 38,
+      "upstream": [
+        {
+          "identity": "URBL",
+          "em_section_weight": 10.0
+        },
+        {
+          "identity": "IL2L",
+          "em_section_weight": 6.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMDVL",
+          "em_section_weight": 22.0
+        },
+        {
+          "identity": "RMDDL",
+          "em_section_weight": 20.0
+        }
+      ],
+      "sources": [
+        "WA_IL1",
+        "Cook2019"
+      ]
+    },
+    "IL1R": {
+      "identity": "IL1R",
+      "neuron_class": "IL1",
+      "type": "感觉/运动/中间",
+      "function": "头缩回反射",
+      "function_status": "supported",
+      "summary": "感觉/运动/中间·头缩回反射；上RMDDL/URBR；下RMDVR/RMDDR",
+      "summary_characters": 39,
+      "upstream": [
+        {
+          "identity": "RMDDL",
+          "em_section_weight": 9.0
+        },
+        {
+          "identity": "URBR",
+          "em_section_weight": 5.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMDVR",
+          "em_section_weight": 17.0
+        },
+        {
+          "identity": "RMDDR",
+          "em_section_weight": 12.0
+        }
+      ],
+      "sources": [
+        "WA_IL1",
+        "Cook2019"
+      ]
+    },
+    "IL1VL": {
+      "identity": "IL1VL",
+      "neuron_class": "IL1",
+      "type": "感觉/运动/中间",
+      "function": "头缩回反射",
+      "function_status": "supported",
+      "summary": "感觉/运动/中间·头缩回反射；上IL2VL/CEPVL；下RMDDL/RIPL",
+      "summary_characters": 39,
+      "upstream": [
+        {
+          "identity": "IL2VL",
+          "em_section_weight": 27.0
+        },
+        {
+          "identity": "CEPVL",
+          "em_section_weight": 9.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMDDL",
+          "em_section_weight": 30.0
+        },
+        {
+          "identity": "RIPL",
+          "em_section_weight": 13.0
+        }
+      ],
+      "sources": [
+        "WA_IL1",
+        "Cook2019"
+      ]
+    },
+    "IL1VR": {
+      "identity": "IL1VR",
+      "neuron_class": "IL1",
+      "type": "感觉/运动/中间",
+      "function": "头缩回反射",
+      "function_status": "supported",
+      "summary": "感觉/运动/中间·头缩回反射；上IL2VR/PVR；下RMDDR/RIPR",
+      "summary_characters": 37,
+      "upstream": [
+        {
+          "identity": "IL2VR",
+          "em_section_weight": 29.0
+        },
+        {
+          "identity": "PVR",
+          "em_section_weight": 9.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMDDR",
+          "em_section_weight": 40.0
+        },
+        {
+          "identity": "RIPR",
+          "em_section_weight": 16.0
+        }
+      ],
+      "sources": [
+        "WA_IL1",
+        "Cook2019"
+      ]
+    },
+    "IL2DL": {
+      "identity": "IL2DL",
+      "neuron_class": "IL2",
+      "type": "感觉",
+      "function": "休眠幼虫摆立",
+      "function_status": "supported",
+      "summary": "感觉·休眠幼虫摆立；上CEPDL/IL1DL；下RIPL/IL1DL",
+      "summary_characters": 34,
+      "upstream": [
+        {
+          "identity": "CEPDL",
+          "em_section_weight": 1.0
+        },
+        {
+          "identity": "IL1DL",
+          "em_section_weight": 1.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIPL",
+          "em_section_weight": 28.0
+        },
+        {
+          "identity": "IL1DL",
+          "em_section_weight": 17.0
+        }
+      ],
+      "sources": [
+        "WA_IL2",
+        "Cook2019"
+      ]
+    },
+    "IL2DR": {
+      "identity": "IL2DR",
+      "neuron_class": "IL2",
+      "type": "感觉",
+      "function": "休眠幼虫摆立",
+      "function_status": "supported",
+      "summary": "感觉·休眠幼虫摆立；上IL1DR；下RIPR/IL1DR",
+      "summary_characters": 28,
+      "upstream": [
+        {
+          "identity": "IL1DR",
+          "em_section_weight": 5.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIPR",
+          "em_section_weight": 43.0
+        },
+        {
+          "identity": "IL1DR",
+          "em_section_weight": 28.0
+        }
+      ],
+      "sources": [
+        "WA_IL2",
+        "Cook2019"
+      ]
+    },
+    "IL2L": {
+      "identity": "IL2L",
+      "neuron_class": "IL2",
+      "type": "感觉",
+      "function": "休眠幼虫摆立",
+      "function_status": "supported",
+      "summary": "感觉·休眠幼虫摆立；上ADEL/AWCR；下RIH/OLQDL",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "ADEL",
+          "em_section_weight": 5.0
+        },
+        {
+          "identity": "AWCR",
+          "em_section_weight": 2.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIH",
+          "em_section_weight": 25.0
+        },
+        {
+          "identity": "OLQDL",
+          "em_section_weight": 20.0
+        }
+      ],
+      "sources": [
+        "WA_IL2",
+        "Cook2019"
+      ]
+    },
+    "IL2R": {
+      "identity": "IL2R",
+      "neuron_class": "IL2",
+      "type": "感觉",
+      "function": "休眠幼虫摆立",
+      "function_status": "supported",
+      "summary": "感觉·休眠幼虫摆立；上RIH/URBR；下OLQVR/RIH",
+      "summary_characters": 30,
+      "upstream": [
+        {
+          "identity": "RIH",
+          "em_section_weight": 3.0
+        },
+        {
+          "identity": "URBR",
+          "em_section_weight": 3.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "OLQVR",
+          "em_section_weight": 26.0
+        },
+        {
+          "identity": "RIH",
+          "em_section_weight": 19.0
+        }
+      ],
+      "sources": [
+        "WA_IL2",
+        "Cook2019"
+      ]
+    },
+    "IL2VL": {
+      "identity": "IL2VL",
+      "neuron_class": "IL2",
+      "type": "感觉",
+      "function": "休眠幼虫摆立",
+      "function_status": "supported",
+      "summary": "感觉·休眠幼虫摆立；上RIH；下RIPL/IL1VL",
+      "summary_characters": 26,
+      "upstream": [
+        {
+          "identity": "RIH",
+          "em_section_weight": 4.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIPL",
+          "em_section_weight": 36.0
+        },
+        {
+          "identity": "IL1VL",
+          "em_section_weight": 27.0
+        }
+      ],
+      "sources": [
+        "WA_IL2",
+        "Cook2019"
+      ]
+    },
+    "IL2VR": {
+      "identity": "IL2VR",
+      "neuron_class": "IL2",
+      "type": "感觉",
+      "function": "休眠幼虫摆立",
+      "function_status": "supported",
+      "summary": "感觉·休眠幼虫摆立；上RIH/CEPVR；下RIPR/IL1VR",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "RIH",
+          "em_section_weight": 5.0
+        },
+        {
+          "identity": "CEPVR",
+          "em_section_weight": 3.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIPR",
+          "em_section_weight": 43.0
+        },
+        {
+          "identity": "IL1VR",
+          "em_section_weight": 29.0
+        }
+      ],
+      "sources": [
+        "WA_IL2",
+        "Cook2019"
+      ]
+    },
+    "M1": {
+      "identity": "M1",
+      "neuron_class": "M1",
+      "type": "咽运动",
+      "function": "光诱吐食",
+      "function_status": "supported",
+      "summary": "咽运动·光诱吐食；上MI/I2R；下I3/MI",
+      "summary_characters": 23,
+      "upstream": [
+        {
+          "identity": "MI",
+          "em_section_weight": 7.0
+        },
+        {
+          "identity": "I2R",
+          "em_section_weight": 3.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "I3",
+          "em_section_weight": 8.0
+        },
+        {
+          "identity": "MI",
+          "em_section_weight": 6.0
+        }
+      ],
+      "sources": [
+        "WA_M1",
+        "Bhatla2015",
+        "Cook2019"
+      ]
+    },
+    "M2L": {
+      "identity": "M2L",
+      "neuron_class": "M2",
+      "type": "咽运动",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "咽运动·功能未明；上I4/I5；下I4/M3L",
+      "summary_characters": 23,
+      "upstream": [
+        {
+          "identity": "I4",
+          "em_section_weight": 5.0
+        },
+        {
+          "identity": "I5",
+          "em_section_weight": 4.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "I4",
+          "em_section_weight": 8.0
+        },
+        {
+          "identity": "M3L",
+          "em_section_weight": 3.0
+        }
+      ],
+      "sources": [
+        "WA_M2",
+        "Cook2019"
+      ]
+    },
+    "M2R": {
+      "identity": "M2R",
+      "neuron_class": "M2",
+      "type": "咽运动",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "咽运动·功能未明；上I1R/I2R；下I5/M3L",
+      "summary_characters": 25,
+      "upstream": [
+        {
+          "identity": "I1R",
+          "em_section_weight": 3.0
+        },
+        {
+          "identity": "I2R",
+          "em_section_weight": 2.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "I5",
+          "em_section_weight": 3.0
+        },
+        {
+          "identity": "M3L",
+          "em_section_weight": 2.0
+        }
+      ],
+      "sources": [
+        "WA_M2",
+        "Cook2019"
+      ]
+    },
+    "M3L": {
+      "identity": "M3L",
+      "neuron_class": "M3",
+      "type": "咽运动",
+      "function": "促进咽肌舒张",
+      "function_status": "supported",
+      "summary": "咽运动·促进咽肌舒张；上NSML/I6；下NSML",
+      "summary_characters": 25,
+      "upstream": [
+        {
+          "identity": "NSML",
+          "em_section_weight": 21.0
+        },
+        {
+          "identity": "I6",
+          "em_section_weight": 10.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "NSML",
+          "em_section_weight": 1.0
+        }
+      ],
+      "sources": [
+        "WA_M3",
+        "Cook2019"
+      ]
+    },
+    "M3R": {
+      "identity": "M3R",
+      "neuron_class": "M3",
+      "type": "咽运动",
+      "function": "促进咽肌舒张",
+      "function_status": "supported",
+      "summary": "咽运动·促进咽肌舒张；上NSMR/I4；下M4",
+      "summary_characters": 23,
+      "upstream": [
+        {
+          "identity": "NSMR",
+          "em_section_weight": 24.0
+        },
+        {
+          "identity": "I4",
+          "em_section_weight": 22.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "M4",
+          "em_section_weight": 2.0
+        }
+      ],
+      "sources": [
+        "WA_M3",
+        "Cook2019"
+      ]
+    },
+    "M4": {
+      "identity": "M4",
+      "neuron_class": "M4",
+      "type": "咽运动",
+      "function": "驱动咽峡蠕动",
+      "function_status": "supported",
+      "summary": "咽运动·驱动咽峡蠕动；上I5/I6；下I4/I5",
+      "summary_characters": 24,
+      "upstream": [
+        {
+          "identity": "I5",
+          "em_section_weight": 19.0
+        },
+        {
+          "identity": "I6",
+          "em_section_weight": 15.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "I4",
+          "em_section_weight": 5.0
+        },
+        {
+          "identity": "I5",
+          "em_section_weight": 1.0
+        }
+      ],
+      "sources": [
+        "WA_M4",
+        "Cook2019"
+      ]
+    },
+    "M5": {
+      "identity": "M5",
+      "neuron_class": "M5",
+      "type": "咽运动",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "咽运动·功能未明；上I5/M1；下I5/M1",
+      "summary_characters": 22,
+      "upstream": [
+        {
+          "identity": "I5",
+          "em_section_weight": 2.0
+        },
+        {
+          "identity": "M1",
+          "em_section_weight": 1.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "I5",
+          "em_section_weight": 1.0
+        },
+        {
+          "identity": "M1",
+          "em_section_weight": 1.0
+        }
+      ],
+      "sources": [
+        "WA_M5",
+        "Cook2019"
+      ]
+    },
+    "MCL": {
+      "identity": "MCL",
+      "neuron_class": "MC",
+      "type": "咽运动",
+      "function": "咽泵起搏",
+      "function_status": "supported",
+      "summary": "咽运动·咽泵起搏；上I1R/MI；下未记",
+      "summary_characters": 20,
+      "upstream": [
+        {
+          "identity": "I1R",
+          "em_section_weight": 3.0
+        },
+        {
+          "identity": "MI",
+          "em_section_weight": 3.0
+        }
+      ],
+      "downstream": [],
+      "sources": [
+        "WA_MC",
+        "Cook2019"
+      ]
+    },
+    "MCR": {
+      "identity": "MCR",
+      "neuron_class": "MC",
+      "type": "咽运动",
+      "function": "咽泵起搏",
+      "function_status": "supported",
+      "summary": "咽运动·咽泵起搏；上I1R/I1L；下未记",
+      "summary_characters": 21,
+      "upstream": [
+        {
+          "identity": "I1R",
+          "em_section_weight": 4.0
+        },
+        {
+          "identity": "I1L",
+          "em_section_weight": 2.0
+        }
+      ],
+      "downstream": [],
+      "sources": [
+        "WA_MC",
+        "Cook2019"
+      ]
+    },
+    "MI": {
+      "identity": "MI",
+      "neuron_class": "MI",
+      "type": "咽运动/中间",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "咽运动/中间·功能未明；上M1/I5；下M1/M2L",
+      "summary_characters": 26,
+      "upstream": [
+        {
+          "identity": "M1",
+          "em_section_weight": 6.0
+        },
+        {
+          "identity": "I5",
+          "em_section_weight": 4.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "M1",
+          "em_section_weight": 7.0
+        },
+        {
+          "identity": "M2L",
+          "em_section_weight": 3.0
+        }
+      ],
+      "sources": [
+        "WA_MI",
+        "Cook2019"
+      ]
+    },
+    "NSML": {
+      "identity": "NSML",
+      "neuron_class": "NSM",
+      "type": "咽感觉/运动/调节",
+      "function": "食物信号调节",
+      "function_status": "supported",
+      "summary": "咽感觉/运动/调节·食物信号调节；上I2R/I6；下M3L/M4",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "I2R",
+          "em_section_weight": 34.0
+        },
+        {
+          "identity": "I6",
+          "em_section_weight": 24.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "M3L",
+          "em_section_weight": 21.0
+        },
+        {
+          "identity": "M4",
+          "em_section_weight": 13.0
+        }
+      ],
+      "sources": [
+        "WA_NSM",
+        "Cook2019"
+      ]
+    },
+    "NSMR": {
+      "identity": "NSMR",
+      "neuron_class": "NSM",
+      "type": "咽感觉/运动/调节",
+      "function": "食物信号调节",
+      "function_status": "supported",
+      "summary": "咽感觉/运动/调节·食物信号调节；上I2L/I6；下M3R/I6",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "I2L",
+          "em_section_weight": 24.0
+        },
+        {
+          "identity": "I6",
+          "em_section_weight": 23.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "M3R",
+          "em_section_weight": 24.0
+        },
+        {
+          "identity": "I6",
+          "em_section_weight": 4.0
+        }
+      ],
+      "sources": [
+        "WA_NSM",
+        "Cook2019"
+      ]
+    },
+    "OLLL": {
+      "identity": "OLLL",
+      "neuron_class": "OLL",
+      "type": "感觉",
+      "function": "机械感觉",
+      "function_status": "supported",
+      "summary": "感觉·机械感觉；上URYVL/CEPDL；下AVER/RIBL",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "URYVL",
+          "em_section_weight": 9.0
+        },
+        {
+          "identity": "CEPDL",
+          "em_section_weight": 8.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVER",
+          "em_section_weight": 53.0
+        },
+        {
+          "identity": "RIBL",
+          "em_section_weight": 24.0
+        }
+      ],
+      "sources": [
+        "WA_OLL",
+        "Cook2019"
+      ]
+    },
+    "OLLR": {
+      "identity": "OLLR",
+      "neuron_class": "OLL",
+      "type": "感觉",
+      "function": "机械感觉",
+      "function_status": "supported",
+      "summary": "感觉·机械感觉；上CEPVR/CEPDR；下AVEL/RMDDR",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "CEPVR",
+          "em_section_weight": 14.0
+        },
+        {
+          "identity": "CEPDR",
+          "em_section_weight": 13.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVEL",
+          "em_section_weight": 39.0
+        },
+        {
+          "identity": "RMDDR",
+          "em_section_weight": 26.0
+        }
+      ],
+      "sources": [
+        "WA_OLL",
+        "Cook2019"
+      ]
+    },
+    "OLQDL": {
+      "identity": "OLQDL",
+      "neuron_class": "OLQ",
+      "type": "感觉/中间",
+      "function": "头缩回反射",
+      "function_status": "supported",
+      "summary": "感觉/中间·头缩回反射；上CEPDL/IL2L；下RMDDR/SIBVL",
+      "summary_characters": 36,
+      "upstream": [
+        {
+          "identity": "CEPDL",
+          "em_section_weight": 27.0
+        },
+        {
+          "identity": "IL2L",
+          "em_section_weight": 20.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMDDR",
+          "em_section_weight": 10.0
+        },
+        {
+          "identity": "SIBVL",
+          "em_section_weight": 10.0
+        }
+      ],
+      "sources": [
+        "WA_OLQ",
+        "WA_IL1",
+        "Cook2019"
+      ]
+    },
+    "OLQDR": {
+      "identity": "OLQDR",
+      "neuron_class": "OLQ",
+      "type": "感觉/中间",
+      "function": "头缩回反射",
+      "function_status": "supported",
+      "summary": "感觉/中间·头缩回反射；上CEPDR/IL2R；下RMDDL/SIBVR",
+      "summary_characters": 36,
+      "upstream": [
+        {
+          "identity": "CEPDR",
+          "em_section_weight": 20.0
+        },
+        {
+          "identity": "IL2R",
+          "em_section_weight": 10.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMDDL",
+          "em_section_weight": 11.0
+        },
+        {
+          "identity": "SIBVR",
+          "em_section_weight": 6.0
+        }
+      ],
+      "sources": [
+        "WA_OLQ",
+        "WA_IL1",
+        "Cook2019"
+      ]
+    },
+    "OLQVL": {
+      "identity": "OLQVL",
+      "neuron_class": "OLQ",
+      "type": "感觉/中间",
+      "function": "头缩回反射",
+      "function_status": "supported",
+      "summary": "感觉/中间·头缩回反射；上CEPVL/IL2L；下RMDVR/SIBDL",
+      "summary_characters": 36,
+      "upstream": [
+        {
+          "identity": "CEPVL",
+          "em_section_weight": 19.0
+        },
+        {
+          "identity": "IL2L",
+          "em_section_weight": 19.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMDVR",
+          "em_section_weight": 14.0
+        },
+        {
+          "identity": "SIBDL",
+          "em_section_weight": 13.0
+        }
+      ],
+      "sources": [
+        "WA_OLQ",
+        "WA_IL1",
+        "Cook2019"
+      ]
+    },
+    "OLQVR": {
+      "identity": "OLQVR",
+      "neuron_class": "OLQ",
+      "type": "感觉/中间",
+      "function": "头缩回反射",
+      "function_status": "supported",
+      "summary": "感觉/中间·头缩回反射；上IL2R/CEPVR；下RIH/RIPR",
+      "summary_characters": 33,
+      "upstream": [
+        {
+          "identity": "IL2R",
+          "em_section_weight": 26.0
+        },
+        {
+          "identity": "CEPVR",
+          "em_section_weight": 11.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIH",
+          "em_section_weight": 18.0
+        },
+        {
+          "identity": "RIPR",
+          "em_section_weight": 18.0
+        }
+      ],
+      "sources": [
+        "WA_OLQ",
+        "WA_IL1",
+        "Cook2019"
+      ]
+    },
+    "RIAL": {
+      "identity": "RIAL",
+      "neuron_class": "RIA",
+      "type": "中间",
+      "function": "趋温与感觉整合",
+      "function_status": "supported",
+      "summary": "中间·趋温与感觉整合；上AIYL/ADFL；下RMDDL/RMDVL",
+      "summary_characters": 34,
+      "upstream": [
+        {
+          "identity": "AIYL",
+          "em_section_weight": 51.0
+        },
+        {
+          "identity": "ADFL",
+          "em_section_weight": 46.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMDDL",
+          "em_section_weight": 48.0
+        },
+        {
+          "identity": "RMDVL",
+          "em_section_weight": 48.0
+        }
+      ],
+      "sources": [
+        "WA_RIA",
+        "Cook2019"
+      ]
+    },
+    "RIAR": {
+      "identity": "RIAR",
+      "neuron_class": "RIA",
+      "type": "中间",
+      "function": "趋温与感觉整合",
+      "function_status": "supported",
+      "summary": "中间·趋温与感觉整合；上ADFR/AIYR；下RMDVL/RMDDR",
+      "summary_characters": 34,
+      "upstream": [
+        {
+          "identity": "ADFR",
+          "em_section_weight": 61.0
+        },
+        {
+          "identity": "AIYR",
+          "em_section_weight": 50.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMDVL",
+          "em_section_weight": 57.0
+        },
+        {
+          "identity": "RMDDR",
+          "em_section_weight": 53.0
+        }
+      ],
+      "sources": [
+        "WA_RIA",
+        "Cook2019"
+      ]
+    },
+    "RIBL": {
+      "identity": "RIBL",
+      "neuron_class": "RIB",
+      "type": "中间",
+      "function": "感觉信息整合",
+      "function_status": "supported",
+      "summary": "中间·感觉信息整合；上AIYL/AUAL；下AVER/AUAL",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "AIYL",
+          "em_section_weight": 42.0
+        },
+        {
+          "identity": "AUAL",
+          "em_section_weight": 35.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVER",
+          "em_section_weight": 14.0
+        },
+        {
+          "identity": "AUAL",
+          "em_section_weight": 9.0
+        }
+      ],
+      "sources": [
+        "WA_RIB",
+        "Cook2019"
+      ]
+    },
+    "RIBR": {
+      "identity": "RIBR",
+      "neuron_class": "RIB",
+      "type": "中间",
+      "function": "感觉信息整合",
+      "function_status": "supported",
+      "summary": "中间·感觉信息整合；上AIYR/AUAR；下BAGL/RIAR",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "AIYR",
+          "em_section_weight": 60.0
+        },
+        {
+          "identity": "AUAR",
+          "em_section_weight": 31.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "BAGL",
+          "em_section_weight": 8.0
+        },
+        {
+          "identity": "RIAR",
+          "em_section_weight": 8.0
+        }
+      ],
+      "sources": [
+        "WA_RIB",
+        "Cook2019"
+      ]
+    },
+    "RICL": {
+      "identity": "RICL",
+      "neuron_class": "RIC",
+      "type": "中间/调节",
+      "function": "饥饿学习调节",
+      "function_status": "supported",
+      "summary": "中间/调节·饥饿学习调节；上CEPVL/CEPDR；下AVAR/AVAL",
+      "summary_characters": 36,
+      "upstream": [
+        {
+          "identity": "CEPVL",
+          "em_section_weight": 20.0
+        },
+        {
+          "identity": "CEPDR",
+          "em_section_weight": 13.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVAR",
+          "em_section_weight": 18.0
+        },
+        {
+          "identity": "AVAL",
+          "em_section_weight": 15.0
+        }
+      ],
+      "sources": [
+        "RIC2026",
+        "NemaNode",
+        "Cook2019"
+      ]
+    },
+    "RICR": {
+      "identity": "RICR",
+      "neuron_class": "RIC",
+      "type": "中间/调节",
+      "function": "饥饿学习调节",
+      "function_status": "supported",
+      "summary": "中间/调节·饥饿学习调节；上CEPDR/CEPVL；下AVAL/AVAR",
+      "summary_characters": 36,
+      "upstream": [
+        {
+          "identity": "CEPDR",
+          "em_section_weight": 19.0
+        },
+        {
+          "identity": "CEPVL",
+          "em_section_weight": 17.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVAL",
+          "em_section_weight": 15.0
+        },
+        {
+          "identity": "AVAR",
+          "em_section_weight": 13.0
+        }
+      ],
+      "sources": [
+        "RIC2026",
+        "NemaNode",
+        "Cook2019"
+      ]
+    },
+    "RID": {
+      "identity": "RID",
+      "neuron_class": "RID",
+      "type": "调节",
+      "function": "维持前进",
+      "function_status": "supported",
+      "summary": "调节·维持前进；上PVCR/PVCL；下RMED/DD1",
+      "summary_characters": 28,
+      "upstream": [
+        {
+          "identity": "PVCR",
+          "em_section_weight": 19.0
+        },
+        {
+          "identity": "PVCL",
+          "em_section_weight": 12.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMED",
+          "em_section_weight": 5.0
+        },
+        {
+          "identity": "DD1",
+          "em_section_weight": 3.0
+        }
+      ],
+      "sources": [
+        "WA_RID",
+        "RID2016",
+        "Cook2019"
+      ]
+    },
+    "RIFL": {
+      "identity": "RIFL",
+      "neuron_class": "RIF",
+      "type": "中间",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "中间·功能未明；上AIAL/HSNL；下AVBL/AVJR",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "AIAL",
+          "em_section_weight": 10.0
+        },
+        {
+          "identity": "HSNL",
+          "em_section_weight": 9.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVBL",
+          "em_section_weight": 26.0
+        },
+        {
+          "identity": "AVJR",
+          "em_section_weight": 8.0
+        }
+      ],
+      "sources": [
+        "WA_RIF",
+        "Cook2019"
+      ]
+    },
+    "RIFR": {
+      "identity": "RIFR",
+      "neuron_class": "RIF",
+      "type": "中间",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "中间·功能未明；上AIAR/HSNR；下AVBR/RIMR",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "AIAR",
+          "em_section_weight": 10.0
+        },
+        {
+          "identity": "HSNR",
+          "em_section_weight": 6.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVBR",
+          "em_section_weight": 35.0
+        },
+        {
+          "identity": "RIMR",
+          "em_section_weight": 10.0
+        }
+      ],
+      "sources": [
+        "WA_RIF",
+        "Cook2019"
+      ]
+    },
+    "RIGL": {
+      "identity": "RIGL",
+      "neuron_class": "RIG",
+      "type": "中间",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "中间·功能未明；上ADEL/DVC；下RMHR/AVKR",
+      "summary_characters": 28,
+      "upstream": [
+        {
+          "identity": "ADEL",
+          "em_section_weight": 18.0
+        },
+        {
+          "identity": "DVC",
+          "em_section_weight": 16.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMHR",
+          "em_section_weight": 23.0
+        },
+        {
+          "identity": "AVKR",
+          "em_section_weight": 17.0
+        }
+      ],
+      "sources": [
+        "WA_RIG",
+        "Cook2019"
+      ]
+    },
+    "RIGR": {
+      "identity": "RIGR",
+      "neuron_class": "RIG",
+      "type": "中间",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "中间·功能未明；上ADFR/ADEL；下AVKL/RMHL",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "ADFR",
+          "em_section_weight": 24.0
+        },
+        {
+          "identity": "ADEL",
+          "em_section_weight": 15.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVKL",
+          "em_section_weight": 21.0
+        },
+        {
+          "identity": "RMHL",
+          "em_section_weight": 17.0
+        }
+      ],
+      "sources": [
+        "WA_RIG",
+        "Cook2019"
+      ]
+    },
+    "RIH": {
+      "identity": "RIH",
+      "neuron_class": "RIH",
+      "type": "中间",
+      "function": "回收血清素",
+      "function_status": "supported",
+      "summary": "中间·回收血清素；上IL2L/IL2R；下RIAR/RIAL",
+      "summary_characters": 30,
+      "upstream": [
+        {
+          "identity": "IL2L",
+          "em_section_weight": 25.0
+        },
+        {
+          "identity": "IL2R",
+          "em_section_weight": 19.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIAR",
+          "em_section_weight": 36.0
+        },
+        {
+          "identity": "RIAL",
+          "em_section_weight": 34.0
+        }
+      ],
+      "sources": [
+        "WA_RIH",
+        "WA_AIM",
+        "Cook2019"
+      ]
+    },
+    "RIML": {
+      "identity": "RIML",
+      "neuron_class": "RIM",
+      "type": "中间/运动",
+      "function": "后退与头动调节",
+      "function_status": "supported",
+      "summary": "中间/运动·后退与头动调节；上AIBR/AIZL；下AIBR/RMDR",
+      "summary_characters": 35,
+      "upstream": [
+        {
+          "identity": "AIBR",
+          "em_section_weight": 47.0
+        },
+        {
+          "identity": "AIZL",
+          "em_section_weight": 35.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIBR",
+          "em_section_weight": 22.0
+        },
+        {
+          "identity": "RMDR",
+          "em_section_weight": 21.0
+        }
+      ],
+      "sources": [
+        "WA_RIM",
+        "Cook2019"
+      ]
+    },
+    "RIMR": {
+      "identity": "RIMR",
+      "neuron_class": "RIM",
+      "type": "中间/运动",
+      "function": "后退与头动调节",
+      "function_status": "supported",
+      "summary": "中间/运动·后退与头动调节；上AIBL/AIZR；下AIBL/RMDL",
+      "summary_characters": 35,
+      "upstream": [
+        {
+          "identity": "AIBL",
+          "em_section_weight": 56.0
+        },
+        {
+          "identity": "AIZR",
+          "em_section_weight": 34.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIBL",
+          "em_section_weight": 15.0
+        },
+        {
+          "identity": "RMDL",
+          "em_section_weight": 15.0
+        }
+      ],
+      "sources": [
+        "WA_RIM",
+        "Cook2019"
+      ]
+    },
+    "RIPL": {
+      "identity": "RIPL",
+      "neuron_class": "RIP",
+      "type": "中间",
+      "function": "触诱咽泵抑制",
+      "function_status": "supported",
+      "summary": "中间·触诱咽泵抑制；上IL2VL/IL2DL；下BAGL/OLLL",
+      "summary_characters": 33,
+      "upstream": [
+        {
+          "identity": "IL2VL",
+          "em_section_weight": 36.0
+        },
+        {
+          "identity": "IL2DL",
+          "em_section_weight": 28.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "BAGL",
+          "em_section_weight": 7.0
+        },
+        {
+          "identity": "OLLL",
+          "em_section_weight": 4.0
+        }
+      ],
+      "sources": [
+        "WA_RIP",
+        "Cook2019"
+      ]
+    },
+    "RIPR": {
+      "identity": "RIPR",
+      "neuron_class": "RIP",
+      "type": "中间",
+      "function": "触诱咽泵抑制",
+      "function_status": "supported",
+      "summary": "中间·触诱咽泵抑制；上IL2DR/IL2VR；下OLQDR/AVBR",
+      "summary_characters": 34,
+      "upstream": [
+        {
+          "identity": "IL2DR",
+          "em_section_weight": 43.0
+        },
+        {
+          "identity": "IL2VR",
+          "em_section_weight": 43.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "OLQDR",
+          "em_section_weight": 3.0
+        },
+        {
+          "identity": "AVBR",
+          "em_section_weight": 2.0
+        }
+      ],
+      "sources": [
+        "WA_RIP",
+        "Cook2019"
+      ]
+    },
+    "RIR": {
+      "identity": "RIR",
+      "neuron_class": "RIR",
+      "type": "中间",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "中间·功能未明；上AVHR/RIGL；下AIZR/AIZL",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "AVHR",
+          "em_section_weight": 8.0
+        },
+        {
+          "identity": "RIGL",
+          "em_section_weight": 8.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AIZR",
+          "em_section_weight": 15.0
+        },
+        {
+          "identity": "AIZL",
+          "em_section_weight": 12.0
+        }
+      ],
+      "sources": [
+        "WA_RIR",
+        "Cook2019"
+      ]
+    },
+    "RIS": {
+      "identity": "RIS",
+      "neuron_class": "RIS",
+      "type": "中间",
+      "function": "促睡眠",
+      "function_status": "supported",
+      "summary": "中间·促睡眠；上SDQL/RIBL；下AVER/RIBR",
+      "summary_characters": 28,
+      "upstream": [
+        {
+          "identity": "SDQL",
+          "em_section_weight": 8.0
+        },
+        {
+          "identity": "RIBL",
+          "em_section_weight": 5.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVER",
+          "em_section_weight": 18.0
+        },
+        {
+          "identity": "RIBR",
+          "em_section_weight": 18.0
+        }
+      ],
+      "sources": [
+        "WA_RIS",
+        "RIS2016",
+        "Cook2019"
+      ]
+    },
+    "RIVL": {
+      "identity": "RIVL",
+      "neuron_class": "RIV",
+      "type": "中间/运动",
+      "function": "转弯腹侧偏向",
+      "function_status": "supported",
+      "summary": "中间/运动·转弯腹侧偏向；上RIAL/RIVR；下SAADR/SMDDR",
+      "summary_characters": 36,
+      "upstream": [
+        {
+          "identity": "RIAL",
+          "em_section_weight": 8.0
+        },
+        {
+          "identity": "RIVR",
+          "em_section_weight": 8.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "SAADR",
+          "em_section_weight": 11.0
+        },
+        {
+          "identity": "SMDDR",
+          "em_section_weight": 8.0
+        }
+      ],
+      "sources": [
+        "WA_RIV",
+        "Cook2019"
+      ]
+    },
+    "RIVR": {
+      "identity": "RIVR",
+      "neuron_class": "RIV",
+      "type": "中间/运动",
+      "function": "转弯腹侧偏向",
+      "function_status": "supported",
+      "summary": "中间/运动·转弯腹侧偏向；上RIAL/ADAR；下SAADL/RIVL",
+      "summary_characters": 35,
+      "upstream": [
+        {
+          "identity": "RIAL",
+          "em_section_weight": 12.0
+        },
+        {
+          "identity": "ADAR",
+          "em_section_weight": 5.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "SAADL",
+          "em_section_weight": 12.0
+        },
+        {
+          "identity": "RIVL",
+          "em_section_weight": 8.0
+        }
+      ],
+      "sources": [
+        "WA_RIV",
+        "Cook2019"
+      ]
+    },
+    "RMDDL": {
+      "identity": "RMDDL",
+      "neuron_class": "RMD",
+      "type": "运动",
+      "function": "觅食头动及缩回",
+      "function_status": "supported",
+      "summary": "运动·觅食头动及缩回；上RIAL/RIAR；下RMDVR/IL1R",
+      "summary_characters": 33,
+      "upstream": [
+        {
+          "identity": "RIAL",
+          "em_section_weight": 48.0
+        },
+        {
+          "identity": "RIAR",
+          "em_section_weight": 48.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMDVR",
+          "em_section_weight": 22.0
+        },
+        {
+          "identity": "IL1R",
+          "em_section_weight": 9.0
+        }
+      ],
+      "sources": [
+        "WA_RMD",
+        "Cook2019"
+      ]
+    },
+    "RMDDR": {
+      "identity": "RMDDR",
+      "neuron_class": "RMD",
+      "type": "运动",
+      "function": "觅食头动及缩回",
+      "function_status": "supported",
+      "summary": "运动·觅食头动及缩回；上RIAR/RMDVL；下RMDVL/RMDVR",
+      "summary_characters": 35,
+      "upstream": [
+        {
+          "identity": "RIAR",
+          "em_section_weight": 53.0
+        },
+        {
+          "identity": "RMDVL",
+          "em_section_weight": 41.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMDVL",
+          "em_section_weight": 26.0
+        },
+        {
+          "identity": "RMDVR",
+          "em_section_weight": 3.0
+        }
+      ],
+      "sources": [
+        "WA_RMD",
+        "Cook2019"
+      ]
+    },
+    "RMDL": {
+      "identity": "RMDL",
+      "neuron_class": "RMD",
+      "type": "运动",
+      "function": "觅食头动及缩回",
+      "function_status": "supported",
+      "summary": "运动·觅食头动及缩回；上RIAL/RMGR；下RIAR/RIAL",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "RIAL",
+          "em_section_weight": 26.0
+        },
+        {
+          "identity": "RMGR",
+          "em_section_weight": 20.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIAR",
+          "em_section_weight": 22.0
+        },
+        {
+          "identity": "RIAL",
+          "em_section_weight": 20.0
+        }
+      ],
+      "sources": [
+        "WA_RMD",
+        "Cook2019"
+      ]
+    },
+    "RMDR": {
+      "identity": "RMDR",
+      "neuron_class": "RMD",
+      "type": "运动",
+      "function": "觅食头动及缩回",
+      "function_status": "supported",
+      "summary": "运动·觅食头动及缩回；上RIAR/RIML；下RIAR/RIAL",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "RIAR",
+          "em_section_weight": 35.0
+        },
+        {
+          "identity": "RIML",
+          "em_section_weight": 21.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIAR",
+          "em_section_weight": 21.0
+        },
+        {
+          "identity": "RIAL",
+          "em_section_weight": 14.0
+        }
+      ],
+      "sources": [
+        "WA_RMD",
+        "Cook2019"
+      ]
+    },
+    "RMDVL": {
+      "identity": "RMDVL",
+      "neuron_class": "RMD",
+      "type": "运动",
+      "function": "觅食头动及缩回",
+      "function_status": "supported",
+      "summary": "运动·觅食头动及缩回；上RIAR/RIAL；下RMDDR/OLQVR",
+      "summary_characters": 34,
+      "upstream": [
+        {
+          "identity": "RIAR",
+          "em_section_weight": 57.0
+        },
+        {
+          "identity": "RIAL",
+          "em_section_weight": 48.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMDDR",
+          "em_section_weight": 41.0
+        },
+        {
+          "identity": "OLQVR",
+          "em_section_weight": 3.0
+        }
+      ],
+      "sources": [
+        "WA_RMD",
+        "Cook2019"
+      ]
+    },
+    "RMDVR": {
+      "identity": "RMDVR",
+      "neuron_class": "RMD",
+      "type": "运动",
+      "function": "觅食头动及缩回",
+      "function_status": "supported",
+      "summary": "运动·觅食头动及缩回；上RIAL/RIAR；下RMDDL/URAVL",
+      "summary_characters": 34,
+      "upstream": [
+        {
+          "identity": "RIAL",
+          "em_section_weight": 48.0
+        },
+        {
+          "identity": "RIAR",
+          "em_section_weight": 47.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMDDL",
+          "em_section_weight": 43.0
+        },
+        {
+          "identity": "URAVL",
+          "em_section_weight": 8.0
+        }
+      ],
+      "sources": [
+        "WA_RMD",
+        "Cook2019"
+      ]
+    },
+    "RMED": {
+      "identity": "RMED",
+      "neuron_class": "RME",
+      "type": "运动",
+      "function": "限制头摆幅度",
+      "function_status": "supported",
+      "summary": "运动·限制头摆幅度；上SMBDR/SMDVR；下SMDDR/RIBL",
+      "summary_characters": 34,
+      "upstream": [
+        {
+          "identity": "SMBDR",
+          "em_section_weight": 25.0
+        },
+        {
+          "identity": "SMDVR",
+          "em_section_weight": 9.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "SMDDR",
+          "em_section_weight": 4.0
+        },
+        {
+          "identity": "RIBL",
+          "em_section_weight": 1.0
+        }
+      ],
+      "sources": [
+        "WA_RME",
+        "RME2016",
+        "Cook2019"
+      ]
+    },
+    "RMEL": {
+      "identity": "RMEL",
+      "neuron_class": "RME",
+      "type": "运动",
+      "function": "限制头摆幅度",
+      "function_status": "supported",
+      "summary": "运动·限制头摆幅度；上IL2DR/IL2DL；下IL1R/OLLR",
+      "summary_characters": 33,
+      "upstream": [
+        {
+          "identity": "IL2DR",
+          "em_section_weight": 12.0
+        },
+        {
+          "identity": "IL2DL",
+          "em_section_weight": 11.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "IL1R",
+          "em_section_weight": 2.0
+        },
+        {
+          "identity": "OLLR",
+          "em_section_weight": 1.0
+        }
+      ],
+      "sources": [
+        "WA_RME",
+        "RME2016",
+        "Cook2019"
+      ]
+    },
+    "RMER": {
+      "identity": "RMER",
+      "neuron_class": "RME",
+      "type": "运动",
+      "function": "限制头摆幅度",
+      "function_status": "supported",
+      "summary": "运动·限制头摆幅度；上IL2VR/IL2DR；下IL1L/RMHR",
+      "summary_characters": 33,
+      "upstream": [
+        {
+          "identity": "IL2VR",
+          "em_section_weight": 17.0
+        },
+        {
+          "identity": "IL2DR",
+          "em_section_weight": 11.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "IL1L",
+          "em_section_weight": 4.0
+        },
+        {
+          "identity": "RMHR",
+          "em_section_weight": 3.0
+        }
+      ],
+      "sources": [
+        "WA_RME",
+        "RME2016",
+        "Cook2019"
+      ]
+    },
+    "RMEV": {
+      "identity": "RMEV",
+      "neuron_class": "RME",
+      "type": "运动",
+      "function": "限制头摆幅度",
+      "function_status": "supported",
+      "summary": "运动·限制头摆幅度；上SMBVL/IL2VR；下RIBR/RIH",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "SMBVL",
+          "em_section_weight": 20.0
+        },
+        {
+          "identity": "IL2VR",
+          "em_section_weight": 15.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIBR",
+          "em_section_weight": 2.0
+        },
+        {
+          "identity": "RIH",
+          "em_section_weight": 2.0
+        }
+      ],
+      "sources": [
+        "WA_RME",
+        "RME2016",
+        "Cook2019"
+      ]
+    },
+    "RMFL": {
+      "identity": "RMFL",
+      "neuron_class": "RMF",
+      "type": "运动",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "运动·功能未明；上DVC/VB1；下AVKR/RMDR",
+      "summary_characters": 27,
+      "upstream": [
+        {
+          "identity": "DVC",
+          "em_section_weight": 14.0
+        },
+        {
+          "identity": "VB1",
+          "em_section_weight": 10.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVKR",
+          "em_section_weight": 14.0
+        },
+        {
+          "identity": "RMDR",
+          "em_section_weight": 13.0
+        }
+      ],
+      "sources": [
+        "WA_RMF",
+        "Cook2019"
+      ]
+    },
+    "RMFR": {
+      "identity": "RMFR",
+      "neuron_class": "RMF",
+      "type": "运动",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "运动·功能未明；上SAAVL/DVC；下AVKR/AVKL",
+      "summary_characters": 29,
+      "upstream": [
+        {
+          "identity": "SAAVL",
+          "em_section_weight": 11.0
+        },
+        {
+          "identity": "DVC",
+          "em_section_weight": 9.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVKR",
+          "em_section_weight": 9.0
+        },
+        {
+          "identity": "AVKL",
+          "em_section_weight": 7.0
+        }
+      ],
+      "sources": [
+        "WA_RMF",
+        "Cook2019"
+      ]
+    },
+    "RMGL": {
+      "identity": "RMGL",
+      "neuron_class": "RMG",
+      "type": "中间",
+      "function": "聚食与信息素整合",
+      "function_status": "supported",
+      "summary": "中间·聚食与信息素整合；上RMHR/ADEL；下RMDR/RMDVL",
+      "summary_characters": 34,
+      "upstream": [
+        {
+          "identity": "RMHR",
+          "em_section_weight": 8.0
+        },
+        {
+          "identity": "ADEL",
+          "em_section_weight": 7.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMDR",
+          "em_section_weight": 16.0
+        },
+        {
+          "identity": "RMDVL",
+          "em_section_weight": 15.0
+        }
+      ],
+      "sources": [
+        "WA_RMG",
+        "Cook2019"
+      ]
+    },
+    "RMGR": {
+      "identity": "RMGR",
+      "neuron_class": "RMG",
+      "type": "中间",
+      "function": "聚食与信息素整合",
+      "function_status": "supported",
+      "summary": "中间·聚食与信息素整合；上URBR/ASHR；下RMDVR/RMDL",
+      "summary_characters": 34,
+      "upstream": [
+        {
+          "identity": "URBR",
+          "em_section_weight": 8.0
+        },
+        {
+          "identity": "ASHR",
+          "em_section_weight": 6.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMDVR",
+          "em_section_weight": 23.0
+        },
+        {
+          "identity": "RMDL",
+          "em_section_weight": 20.0
+        }
+      ],
+      "sources": [
+        "WA_RMG",
+        "Cook2019"
+      ]
+    },
+    "RMHL": {
+      "identity": "RMHL",
+      "neuron_class": "RMH",
+      "type": "运动",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "运动·功能未明；上RIGR/SDQR；下IL1R/RMDDL",
+      "summary_characters": 30,
+      "upstream": [
+        {
+          "identity": "RIGR",
+          "em_section_weight": 17.0
+        },
+        {
+          "identity": "SDQR",
+          "em_section_weight": 15.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "IL1R",
+          "em_section_weight": 2.0
+        },
+        {
+          "identity": "RMDDL",
+          "em_section_weight": 2.0
+        }
+      ],
+      "sources": [
+        "WA_RMH",
+        "Cook2019"
+      ]
+    },
+    "RMHR": {
+      "identity": "RMHR",
+      "neuron_class": "RMH",
+      "type": "运动",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "运动·功能未明；上RIGL/CEPVR；下RMGL/RMDL",
+      "summary_characters": 30,
+      "upstream": [
+        {
+          "identity": "RIGL",
+          "em_section_weight": 23.0
+        },
+        {
+          "identity": "CEPVR",
+          "em_section_weight": 15.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMGL",
+          "em_section_weight": 8.0
+        },
+        {
+          "identity": "RMDL",
+          "em_section_weight": 4.0
+        }
+      ],
+      "sources": [
+        "WA_RMH",
+        "Cook2019"
+      ]
+    },
+    "SAADL": {
+      "identity": "SAADL",
+      "neuron_class": "SAA",
+      "type": "中间/运动",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "中间/运动·功能未明；上VB1/SMBVL；下AVAL/RIMR",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "VB1",
+          "em_section_weight": 18.0
+        },
+        {
+          "identity": "SMBVL",
+          "em_section_weight": 16.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVAL",
+          "em_section_weight": 17.0
+        },
+        {
+          "identity": "RIMR",
+          "em_section_weight": 16.0
+        }
+      ],
+      "sources": [
+        "WA_SAA",
+        "Cook2019"
+      ]
+    },
+    "SAADR": {
+      "identity": "SAADR",
+      "neuron_class": "SAA",
+      "type": "中间/运动",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "中间/运动·功能未明；上SMBVR/RIVL；下AVAR/RIMR",
+      "summary_characters": 33,
+      "upstream": [
+        {
+          "identity": "SMBVR",
+          "em_section_weight": 12.0
+        },
+        {
+          "identity": "RIVL",
+          "em_section_weight": 11.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVAR",
+          "em_section_weight": 26.0
+        },
+        {
+          "identity": "RIMR",
+          "em_section_weight": 23.0
+        }
+      ],
+      "sources": [
+        "WA_SAA",
+        "Cook2019"
+      ]
+    },
+    "SAAVL": {
+      "identity": "SAAVL",
+      "neuron_class": "SAA",
+      "type": "中间/运动",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "中间/运动·功能未明；上RIMR/RIML；下AVAL/RIMR",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "RIMR",
+          "em_section_weight": 11.0
+        },
+        {
+          "identity": "RIML",
+          "em_section_weight": 10.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVAL",
+          "em_section_weight": 56.0
+        },
+        {
+          "identity": "RIMR",
+          "em_section_weight": 33.0
+        }
+      ],
+      "sources": [
+        "WA_SAA",
+        "Cook2019"
+      ]
+    },
+    "SAAVR": {
+      "identity": "SAAVR",
+      "neuron_class": "SAA",
+      "type": "中间/运动",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "中间/运动·功能未明；上RIML/SMBDL；下AVAR/SMDDL",
+      "summary_characters": 34,
+      "upstream": [
+        {
+          "identity": "RIML",
+          "em_section_weight": 10.0
+        },
+        {
+          "identity": "SMBDL",
+          "em_section_weight": 9.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVAR",
+          "em_section_weight": 39.0
+        },
+        {
+          "identity": "SMDDL",
+          "em_section_weight": 17.0
+        }
+      ],
+      "sources": [
+        "WA_SAA",
+        "Cook2019"
+      ]
+    },
+    "SABD": {
+      "identity": "SABD",
+      "neuron_class": "SAB",
+      "type": "中间/运动",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "中间/运动·功能未明；上AVEL/AVL；下SAADL/SAADR",
+      "summary_characters": 33,
+      "upstream": [
+        {
+          "identity": "AVEL",
+          "em_section_weight": 18.0
+        },
+        {
+          "identity": "AVL",
+          "em_section_weight": 9.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "SAADL",
+          "em_section_weight": 4.0
+        },
+        {
+          "identity": "SAADR",
+          "em_section_weight": 4.0
+        }
+      ],
+      "sources": [
+        "WA_SAB",
+        "Cook2019"
+      ]
+    },
+    "SABVL": {
+      "identity": "SABVL",
+      "neuron_class": "SAB",
+      "type": "中间/运动",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "中间/运动·功能未明；上AVEL/AVER；下RIGR",
+      "summary_characters": 27,
+      "upstream": [
+        {
+          "identity": "AVEL",
+          "em_section_weight": 16.0
+        },
+        {
+          "identity": "AVER",
+          "em_section_weight": 12.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIGR",
+          "em_section_weight": 1.0
+        }
+      ],
+      "sources": [
+        "WA_SAB",
+        "Cook2019"
+      ]
+    },
+    "SABVR": {
+      "identity": "SABVR",
+      "neuron_class": "SAB",
+      "type": "中间/运动",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "中间/运动·功能未明；上AVEL/AVER；下未记",
+      "summary_characters": 25,
+      "upstream": [
+        {
+          "identity": "AVEL",
+          "em_section_weight": 12.0
+        },
+        {
+          "identity": "AVER",
+          "em_section_weight": 11.0
+        }
+      ],
+      "downstream": [],
+      "sources": [
+        "WA_SAB",
+        "Cook2019"
+      ]
+    },
+    "SIADL": {
+      "identity": "SIADL",
+      "neuron_class": "SIA",
+      "type": "中间/运动",
+      "function": "神经环定位",
+      "function_status": "supported",
+      "summary": "中间/运动·神经环定位；上SMBDL/SMDDL；下SMBDL/SMDDL",
+      "summary_characters": 37,
+      "upstream": [
+        {
+          "identity": "SMBDL",
+          "em_section_weight": 19.0
+        },
+        {
+          "identity": "SMDDL",
+          "em_section_weight": 14.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "SMBDL",
+          "em_section_weight": 18.0
+        },
+        {
+          "identity": "SMDDL",
+          "em_section_weight": 17.0
+        }
+      ],
+      "sources": [
+        "WA_SIA",
+        "WA_SIB",
+        "Cook2019"
+      ]
+    },
+    "SIADR": {
+      "identity": "SIADR",
+      "neuron_class": "SIA",
+      "type": "中间/运动",
+      "function": "神经环定位",
+      "function_status": "supported",
+      "summary": "中间/运动·神经环定位；上SMBDR/SMDDR；下SMBDR/SMDDR",
+      "summary_characters": 37,
+      "upstream": [
+        {
+          "identity": "SMBDR",
+          "em_section_weight": 20.0
+        },
+        {
+          "identity": "SMDDR",
+          "em_section_weight": 14.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "SMBDR",
+          "em_section_weight": 17.0
+        },
+        {
+          "identity": "SMDDR",
+          "em_section_weight": 17.0
+        }
+      ],
+      "sources": [
+        "WA_SIA",
+        "WA_SIB",
+        "Cook2019"
+      ]
+    },
+    "SIAVL": {
+      "identity": "SIAVL",
+      "neuron_class": "SIA",
+      "type": "中间/运动",
+      "function": "神经环定位",
+      "function_status": "supported",
+      "summary": "中间/运动·神经环定位；上SMDVR/PLNL；下PLNL/SMDVR",
+      "summary_characters": 35,
+      "upstream": [
+        {
+          "identity": "SMDVR",
+          "em_section_weight": 30.0
+        },
+        {
+          "identity": "PLNL",
+          "em_section_weight": 10.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "PLNL",
+          "em_section_weight": 10.0
+        },
+        {
+          "identity": "SMDVR",
+          "em_section_weight": 10.0
+        }
+      ],
+      "sources": [
+        "WA_SIA",
+        "WA_SIB",
+        "Cook2019"
+      ]
+    },
+    "SIAVR": {
+      "identity": "SIAVR",
+      "neuron_class": "SIA",
+      "type": "中间/运动",
+      "function": "神经环定位",
+      "function_status": "supported",
+      "summary": "中间/运动·神经环定位；上SMDVL/PLNR；下PLNR/SIBVL",
+      "summary_characters": 35,
+      "upstream": [
+        {
+          "identity": "SMDVL",
+          "em_section_weight": 30.0
+        },
+        {
+          "identity": "PLNR",
+          "em_section_weight": 10.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "PLNR",
+          "em_section_weight": 10.0
+        },
+        {
+          "identity": "SIBVL",
+          "em_section_weight": 2.0
+        }
+      ],
+      "sources": [
+        "WA_SIA",
+        "WA_SIB",
+        "Cook2019"
+      ]
+    },
+    "SIBDL": {
+      "identity": "SIBDL",
+      "neuron_class": "SIB",
+      "type": "中间/运动",
+      "function": "神经环定位",
+      "function_status": "supported",
+      "summary": "中间/运动·神经环定位；上SMDDL/OLQVL；下SIADL",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "SMDDL",
+          "em_section_weight": 14.0
+        },
+        {
+          "identity": "OLQVL",
+          "em_section_weight": 13.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "SIADL",
+          "em_section_weight": 2.0
+        }
+      ],
+      "sources": [
+        "WA_SIB",
+        "Cook2019"
+      ]
+    },
+    "SIBDR": {
+      "identity": "SIBDR",
+      "neuron_class": "SIB",
+      "type": "中间/运动",
+      "function": "神经环定位",
+      "function_status": "supported",
+      "summary": "中间/运动·神经环定位；上OLQVR/SMDDR；下SMDDR/SIADR",
+      "summary_characters": 37,
+      "upstream": [
+        {
+          "identity": "OLQVR",
+          "em_section_weight": 18.0
+        },
+        {
+          "identity": "SMDDR",
+          "em_section_weight": 14.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "SMDDR",
+          "em_section_weight": 10.0
+        },
+        {
+          "identity": "SIADR",
+          "em_section_weight": 2.0
+        }
+      ],
+      "sources": [
+        "WA_SIB",
+        "Cook2019"
+      ]
+    },
+    "SIBVL": {
+      "identity": "SIBVL",
+      "neuron_class": "SIB",
+      "type": "中间/运动",
+      "function": "神经环定位",
+      "function_status": "supported",
+      "summary": "中间/运动·神经环定位；上SMDVL/OLQDL；下SIAVR/ALNR",
+      "summary_characters": 36,
+      "upstream": [
+        {
+          "identity": "SMDVL",
+          "em_section_weight": 30.0
+        },
+        {
+          "identity": "OLQDL",
+          "em_section_weight": 10.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "SIAVR",
+          "em_section_weight": 5.0
+        },
+        {
+          "identity": "ALNR",
+          "em_section_weight": 1.0
+        }
+      ],
+      "sources": [
+        "WA_SIB",
+        "Cook2019"
+      ]
+    },
+    "SIBVR": {
+      "identity": "SIBVR",
+      "neuron_class": "SIB",
+      "type": "中间/运动",
+      "function": "神经环定位",
+      "function_status": "supported",
+      "summary": "中间/运动·神经环定位；上SMDVR/PVCR；下SIAVL/AVDR",
+      "summary_characters": 35,
+      "upstream": [
+        {
+          "identity": "SMDVR",
+          "em_section_weight": 30.0
+        },
+        {
+          "identity": "PVCR",
+          "em_section_weight": 10.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "SIAVL",
+          "em_section_weight": 5.0
+        },
+        {
+          "identity": "AVDR",
+          "em_section_weight": 1.0
+        }
+      ],
+      "sources": [
+        "WA_SIB",
+        "Cook2019"
+      ]
+    },
+    "SMBDL": {
+      "identity": "SMBDL",
+      "neuron_class": "SMB",
+      "type": "运动",
+      "function": "控制体波幅度",
+      "function_status": "supported",
+      "summary": "运动·控制体波幅度；上AIZL/SIADL；下SIADL/SDQR",
+      "summary_characters": 33,
+      "upstream": [
+        {
+          "identity": "AIZL",
+          "em_section_weight": 24.0
+        },
+        {
+          "identity": "SIADL",
+          "em_section_weight": 18.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "SIADL",
+          "em_section_weight": 19.0
+        },
+        {
+          "identity": "SDQR",
+          "em_section_weight": 18.0
+        }
+      ],
+      "sources": [
+        "WA_SMB",
+        "Cook2019"
+      ]
+    },
+    "SMBDR": {
+      "identity": "SMBDR",
+      "neuron_class": "SMB",
+      "type": "运动",
+      "function": "控制体波幅度",
+      "function_status": "supported",
+      "summary": "运动·控制体波幅度；上AIZR/SIADR；下RMED/SIADR",
+      "summary_characters": 33,
+      "upstream": [
+        {
+          "identity": "AIZR",
+          "em_section_weight": 17.0
+        },
+        {
+          "identity": "SIADR",
+          "em_section_weight": 17.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMED",
+          "em_section_weight": 25.0
+        },
+        {
+          "identity": "SIADR",
+          "em_section_weight": 20.0
+        }
+      ],
+      "sources": [
+        "WA_SMB",
+        "Cook2019"
+      ]
+    },
+    "SMBVL": {
+      "identity": "SMBVL",
+      "neuron_class": "SMB",
+      "type": "运动",
+      "function": "控制体波幅度",
+      "function_status": "supported",
+      "summary": "运动·控制体波幅度；上AIZL/PLNL；下RMEV/SAADL",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "AIZL",
+          "em_section_weight": 21.0
+        },
+        {
+          "identity": "PLNL",
+          "em_section_weight": 10.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMEV",
+          "em_section_weight": 20.0
+        },
+        {
+          "identity": "SAADL",
+          "em_section_weight": 16.0
+        }
+      ],
+      "sources": [
+        "WA_SMB",
+        "Cook2019"
+      ]
+    },
+    "SMBVR": {
+      "identity": "SMBVR",
+      "neuron_class": "SMB",
+      "type": "运动",
+      "function": "控制体波幅度",
+      "function_status": "supported",
+      "summary": "运动·控制体波幅度；上ADFR/AIZR；下SAADR/CEPVR",
+      "summary_characters": 33,
+      "upstream": [
+        {
+          "identity": "ADFR",
+          "em_section_weight": 19.0
+        },
+        {
+          "identity": "AIZR",
+          "em_section_weight": 10.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "SAADR",
+          "em_section_weight": 12.0
+        },
+        {
+          "identity": "CEPVR",
+          "em_section_weight": 8.0
+        }
+      ],
+      "sources": [
+        "WA_SMB",
+        "Cook2019"
+      ]
+    },
+    "SMDDL": {
+      "identity": "SMDDL",
+      "neuron_class": "SMD",
+      "type": "运动",
+      "function": "调节急转弯幅度",
+      "function_status": "supported",
+      "summary": "运动·调节急转弯幅度；上RIAR/RIAL；下SMDVR/RIAR",
+      "summary_characters": 33,
+      "upstream": [
+        {
+          "identity": "RIAR",
+          "em_section_weight": 32.0
+        },
+        {
+          "identity": "RIAL",
+          "em_section_weight": 22.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "SMDVR",
+          "em_section_weight": 17.0
+        },
+        {
+          "identity": "RIAR",
+          "em_section_weight": 14.0
+        }
+      ],
+      "sources": [
+        "WA_SMD",
+        "Cook2019"
+      ]
+    },
+    "SMDDR": {
+      "identity": "SMDDR",
+      "neuron_class": "SMD",
+      "type": "运动",
+      "function": "调节急转弯幅度",
+      "function_status": "supported",
+      "summary": "运动·调节急转弯幅度；上RIAL/RIAR；下SIADR/SIBDR",
+      "summary_characters": 34,
+      "upstream": [
+        {
+          "identity": "RIAL",
+          "em_section_weight": 33.0
+        },
+        {
+          "identity": "RIAR",
+          "em_section_weight": 26.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "SIADR",
+          "em_section_weight": 14.0
+        },
+        {
+          "identity": "SIBDR",
+          "em_section_weight": 14.0
+        }
+      ],
+      "sources": [
+        "WA_SMD",
+        "Cook2019"
+      ]
+    },
+    "SMDVL": {
+      "identity": "SMDVL",
+      "neuron_class": "SMD",
+      "type": "运动",
+      "function": "调节急转弯幅度",
+      "function_status": "supported",
+      "summary": "运动·调节急转弯幅度；上RIAR/RIAL；下RIAR/SIAVR",
+      "summary_characters": 33,
+      "upstream": [
+        {
+          "identity": "RIAR",
+          "em_section_weight": 43.0
+        },
+        {
+          "identity": "RIAL",
+          "em_section_weight": 14.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIAR",
+          "em_section_weight": 31.0
+        },
+        {
+          "identity": "SIAVR",
+          "em_section_weight": 30.0
+        }
+      ],
+      "sources": [
+        "WA_SMD",
+        "Cook2019"
+      ]
+    },
+    "SMDVR": {
+      "identity": "SMDVR",
+      "neuron_class": "SMD",
+      "type": "运动",
+      "function": "调节急转弯幅度",
+      "function_status": "supported",
+      "summary": "运动·调节急转弯幅度；上RIAL/RIAR；下SIAVL/SIBVR",
+      "summary_characters": 34,
+      "upstream": [
+        {
+          "identity": "RIAL",
+          "em_section_weight": 32.0
+        },
+        {
+          "identity": "RIAR",
+          "em_section_weight": 26.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "SIAVL",
+          "em_section_weight": 30.0
+        },
+        {
+          "identity": "SIBVR",
+          "em_section_weight": 30.0
+        }
+      ],
+      "sources": [
+        "WA_SMD",
+        "Cook2019"
+      ]
+    },
+    "URADL": {
+      "identity": "URADL",
+      "neuron_class": "URA",
+      "type": "运动",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "运动·功能未明；上IL1DL/CEPDL；下RIPL/RMEL",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "IL1DL",
+          "em_section_weight": 10.0
+        },
+        {
+          "identity": "CEPDL",
+          "em_section_weight": 8.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIPL",
+          "em_section_weight": 12.0
+        },
+        {
+          "identity": "RMEL",
+          "em_section_weight": 8.0
+        }
+      ],
+      "sources": [
+        "WA_URA",
+        "Cook2019"
+      ]
+    },
+    "URADR": {
+      "identity": "URADR",
+      "neuron_class": "URA",
+      "type": "运动",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "运动·功能未明；上IL1DR/IL2DR；下RIPR/IL1DR",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "IL1DR",
+          "em_section_weight": 8.0
+        },
+        {
+          "identity": "IL2DR",
+          "em_section_weight": 5.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIPR",
+          "em_section_weight": 16.0
+        },
+        {
+          "identity": "IL1DR",
+          "em_section_weight": 3.0
+        }
+      ],
+      "sources": [
+        "WA_URA",
+        "Cook2019"
+      ]
+    },
+    "URAVL": {
+      "identity": "URAVL",
+      "neuron_class": "URA",
+      "type": "运动",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "运动·功能未明；上RMDVR/IL2VL；下RIPL/RMEV",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "RMDVR",
+          "em_section_weight": 8.0
+        },
+        {
+          "identity": "IL2VL",
+          "em_section_weight": 7.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIPL",
+          "em_section_weight": 15.0
+        },
+        {
+          "identity": "RMEV",
+          "em_section_weight": 10.0
+        }
+      ],
+      "sources": [
+        "WA_URA",
+        "Cook2019"
+      ]
+    },
+    "URAVR": {
+      "identity": "URAVR",
+      "neuron_class": "URA",
+      "type": "运动",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "运动·功能未明；上IL2VR/IL1VR；下RIPR/IL1VR",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "IL2VR",
+          "em_section_weight": 16.0
+        },
+        {
+          "identity": "IL1VR",
+          "em_section_weight": 4.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIPR",
+          "em_section_weight": 13.0
+        },
+        {
+          "identity": "IL1VR",
+          "em_section_weight": 9.0
+        }
+      ],
+      "sources": [
+        "WA_URA",
+        "Cook2019"
+      ]
+    },
+    "URBL": {
+      "identity": "URBL",
+      "neuron_class": "URB",
+      "type": "中间",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "中间·功能未明；上CEPDL/ADEL；下URXL/IL1L",
+      "summary_characters": 30,
+      "upstream": [
+        {
+          "identity": "CEPDL",
+          "em_section_weight": 11.0
+        },
+        {
+          "identity": "ADEL",
+          "em_section_weight": 2.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "URXL",
+          "em_section_weight": 26.0
+        },
+        {
+          "identity": "IL1L",
+          "em_section_weight": 10.0
+        }
+      ],
+      "sources": [
+        "WA_URB",
+        "Cook2019"
+      ]
+    },
+    "URBR": {
+      "identity": "URBR",
+      "neuron_class": "URB",
+      "type": "中间",
+      "function": "功能未明",
+      "function_status": "unknown",
+      "summary": "中间·功能未明；上CEPDR/URXR；下URXR/RMGR",
+      "summary_characters": 30,
+      "upstream": [
+        {
+          "identity": "CEPDR",
+          "em_section_weight": 14.0
+        },
+        {
+          "identity": "URXR",
+          "em_section_weight": 8.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "URXR",
+          "em_section_weight": 16.0
+        },
+        {
+          "identity": "RMGR",
+          "em_section_weight": 8.0
+        }
+      ],
+      "sources": [
+        "WA_URB",
+        "Cook2019"
+      ]
+    },
+    "URXL": {
+      "identity": "URXL",
+      "neuron_class": "URX",
+      "type": "感觉/中间",
+      "function": "氧气感知",
+      "function_status": "supported",
+      "summary": "感觉/中间·氧气感知；上URBL/RIR；下RIAL/AUAL",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "URBL",
+          "em_section_weight": 26.0
+        },
+        {
+          "identity": "RIR",
+          "em_section_weight": 9.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RIAL",
+          "em_section_weight": 15.0
+        },
+        {
+          "identity": "AUAL",
+          "em_section_weight": 14.0
+        }
+      ],
+      "sources": [
+        "WA_URX",
+        "Cook2019"
+      ]
+    },
+    "URXR": {
+      "identity": "URXR",
+      "neuron_class": "URX",
+      "type": "感觉/中间",
+      "function": "氧气感知",
+      "function_status": "supported",
+      "summary": "感觉/中间·氧气感知；上URBR/ADFR；下AUAR/RIAR",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "URBR",
+          "em_section_weight": 16.0
+        },
+        {
+          "identity": "ADFR",
+          "em_section_weight": 10.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AUAR",
+          "em_section_weight": 21.0
+        },
+        {
+          "identity": "RIAR",
+          "em_section_weight": 20.0
+        }
+      ],
+      "sources": [
+        "WA_URX",
+        "Cook2019"
+      ]
+    },
+    "URYDL": {
+      "identity": "URYDL",
+      "neuron_class": "URY",
+      "type": "感觉",
+      "function": "或参与病原感知",
+      "function_status": "tentative",
+      "summary": "感觉·或参与病原感知；上CEPDL/AIZL；下RMDVL/RMDDR",
+      "summary_characters": 35,
+      "upstream": [
+        {
+          "identity": "CEPDL",
+          "em_section_weight": 7.0
+        },
+        {
+          "identity": "AIZL",
+          "em_section_weight": 3.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMDVL",
+          "em_section_weight": 18.0
+        },
+        {
+          "identity": "RMDDR",
+          "em_section_weight": 15.0
+        }
+      ],
+      "sources": [
+        "WA_URY",
+        "Cook2019"
+      ]
+    },
+    "URYDR": {
+      "identity": "URYDR",
+      "neuron_class": "URY",
+      "type": "感觉",
+      "function": "或参与病原感知",
+      "function_status": "tentative",
+      "summary": "感觉·或参与病原感知；上CEPDR/ADAR；下RMDVR/SMDDL",
+      "summary_characters": 35,
+      "upstream": [
+        {
+          "identity": "CEPDR",
+          "em_section_weight": 3.0
+        },
+        {
+          "identity": "ADAR",
+          "em_section_weight": 2.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMDVR",
+          "em_section_weight": 12.0
+        },
+        {
+          "identity": "SMDDL",
+          "em_section_weight": 11.0
+        }
+      ],
+      "sources": [
+        "WA_URY",
+        "Cook2019"
+      ]
+    },
+    "URYVL": {
+      "identity": "URYVL",
+      "neuron_class": "URY",
+      "type": "感觉",
+      "function": "或参与病原感知",
+      "function_status": "tentative",
+      "summary": "感觉·或参与病原感知；上CEPVL/IL1VL；下AVER/RMDDL",
+      "summary_characters": 35,
+      "upstream": [
+        {
+          "identity": "CEPVL",
+          "em_section_weight": 5.0
+        },
+        {
+          "identity": "IL1VL",
+          "em_section_weight": 4.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "AVER",
+          "em_section_weight": 23.0
+        },
+        {
+          "identity": "RMDDL",
+          "em_section_weight": 23.0
+        }
+      ],
+      "sources": [
+        "WA_URY",
+        "Cook2019"
+      ]
+    },
+    "URYVR": {
+      "identity": "URYVR",
+      "neuron_class": "URY",
+      "type": "感觉",
+      "function": "或参与病原感知",
+      "function_status": "tentative",
+      "summary": "感觉·或参与病原感知；上RIS/RIH；下RMDDR/AVEL",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "RIS",
+          "em_section_weight": 5.0
+        },
+        {
+          "identity": "RIH",
+          "em_section_weight": 4.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "RMDDR",
+          "em_section_weight": 32.0
+        },
+        {
+          "identity": "AVEL",
+          "em_section_weight": 26.0
+        }
+      ],
+      "sources": [
+        "WA_URY",
+        "Cook2019"
+      ]
+    },
+    "VA1": {
+      "identity": "VA1",
+      "neuron_class": "VA",
+      "type": "运动",
+      "function": "体部运动",
+      "function_status": "supported",
+      "summary": "运动·体部运动；上AVEL/VD1；下DD1/VD1",
+      "summary_characters": 26,
+      "upstream": [
+        {
+          "identity": "AVEL",
+          "em_section_weight": 12.0
+        },
+        {
+          "identity": "VD1",
+          "em_section_weight": 8.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "DD1",
+          "em_section_weight": 12.0
+        },
+        {
+          "identity": "VD1",
+          "em_section_weight": 3.0
+        }
+      ],
+      "sources": [
+        "WA_VAn",
+        "Cook2019"
+      ]
+    },
+    "VA2": {
+      "identity": "VA2",
+      "neuron_class": "VA",
+      "type": "运动",
+      "function": "体部运动",
+      "function_status": "supported",
+      "summary": "运动·体部运动；上VD2/AVAL；下VD2/DD1",
+      "summary_characters": 26,
+      "upstream": [
+        {
+          "identity": "VD2",
+          "em_section_weight": 12.0
+        },
+        {
+          "identity": "AVAL",
+          "em_section_weight": 8.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "VD2",
+          "em_section_weight": 27.0
+        },
+        {
+          "identity": "DD1",
+          "em_section_weight": 20.0
+        }
+      ],
+      "sources": [
+        "WA_VAn",
+        "Cook2019"
+      ]
+    },
+    "VB1": {
+      "identity": "VB1",
+      "neuron_class": "VB",
+      "type": "运动/感觉",
+      "function": "前进及本体感觉",
+      "function_status": "supported",
+      "summary": "运动/感觉·前进及本体感觉；上RIML/RICR；下SAADL/RIML",
+      "summary_characters": 36,
+      "upstream": [
+        {
+          "identity": "RIML",
+          "em_section_weight": 8.0
+        },
+        {
+          "identity": "RICR",
+          "em_section_weight": 7.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "SAADL",
+          "em_section_weight": 18.0
+        },
+        {
+          "identity": "RIML",
+          "em_section_weight": 10.0
+        }
+      ],
+      "sources": [
+        "WA_VBn",
+        "Cook2019"
+      ]
+    },
+    "VB2": {
+      "identity": "VB2",
+      "neuron_class": "VB",
+      "type": "运动/感觉",
+      "function": "前进及本体感觉",
+      "function_status": "supported",
+      "summary": "运动/感觉·前进及本体感觉；上VD2/AVBL；下DD1/VD2",
+      "summary_characters": 32,
+      "upstream": [
+        {
+          "identity": "VD2",
+          "em_section_weight": 4.0
+        },
+        {
+          "identity": "AVBL",
+          "em_section_weight": 3.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "DD1",
+          "em_section_weight": 30.0
+        },
+        {
+          "identity": "VD2",
+          "em_section_weight": 14.0
+        }
+      ],
+      "sources": [
+        "WA_VBn",
+        "Cook2019"
+      ]
+    },
+    "VB3": {
+      "identity": "VB3",
+      "neuron_class": "VB",
+      "type": "运动/感觉",
+      "function": "前进及本体感觉",
+      "function_status": "supported",
+      "summary": "运动/感觉·前进及本体感觉；上VA4/VA3；下DD2/VA4",
+      "summary_characters": 31,
+      "upstream": [
+        {
+          "identity": "VA4",
+          "em_section_weight": 8.0
+        },
+        {
+          "identity": "VA3",
+          "em_section_weight": 3.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "DD2",
+          "em_section_weight": 36.0
+        },
+        {
+          "identity": "VA4",
+          "em_section_weight": 10.0
+        }
+      ],
+      "sources": [
+        "WA_VBn",
+        "Cook2019"
+      ]
+    },
+    "VD1": {
+      "identity": "VD1",
+      "neuron_class": "VD",
+      "type": "运动",
+      "function": "协调体部运动",
+      "function_status": "supported",
+      "summary": "运动·协调体部运动；上AS1/DB1；下VA1/VB1",
+      "summary_characters": 27,
+      "upstream": [
+        {
+          "identity": "AS1",
+          "em_section_weight": 20.0
+        },
+        {
+          "identity": "DB1",
+          "em_section_weight": 18.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "VA1",
+          "em_section_weight": 8.0
+        },
+        {
+          "identity": "VB1",
+          "em_section_weight": 5.0
+        }
+      ],
+      "sources": [
+        "WA_VDn",
+        "Cook2019"
+      ]
+    },
+    "VD2": {
+      "identity": "VD2",
+      "neuron_class": "VD",
+      "type": "运动",
+      "function": "协调体部运动",
+      "function_status": "supported",
+      "summary": "运动·协调体部运动；上VA2/DB1；下VA2/VB2",
+      "summary_characters": 27,
+      "upstream": [
+        {
+          "identity": "VA2",
+          "em_section_weight": 27.0
+        },
+        {
+          "identity": "DB1",
+          "em_section_weight": 24.0
+        }
+      ],
+      "downstream": [
+        {
+          "identity": "VA2",
+          "em_section_weight": 12.0
+        },
+        {
+          "identity": "VB2",
+          "em_section_weight": 4.0
+        }
+      ],
+      "sources": [
+        "WA_VDn",
+        "Cook2019"
+      ]
+    }
+  }
+}

@@ -166,9 +166,15 @@ def load_query(path, *, file_type="auto", anchors=None, activity_file=None,
                  if key in h}
             a.update({k: h.attrs[k] for k in ["condition", "coordinate_frame", "coordinate_unit"]
                       if k in h.attrs})
+            if "metadata_json" in h:
+                a["metadata_json"] = h["metadata_json"][()]
+            elif "metadata_json" in h.attrs:
+                a["metadata_json"] = h.attrs["metadata_json"]
             for k, v in list(a.items()):
                 if isinstance(v, np.ndarray) and v.dtype.kind in "OS":
                     a[k] = v.astype(str)
+                elif isinstance(v, (bytes, np.bytes_)):
+                    a[k] = v.decode("utf-8")
     else:
         raise ValueError("Supported formats: NPZ, H5/HDF5, CSV/TSV, JSON.")
     known = (dict(zip(a.get("anchor_rows", []), a.get("anchor_names", []).astype(str)))

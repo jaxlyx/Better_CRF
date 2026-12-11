@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "better-crf"
-version = "2.1.1"
+version = "2.2.0"
 description = "Lightweight deployment package for C. elegans head-neuron identity inference"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -23,4 +23,4 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 better_crf = ["_model/*.npz", "_model/*.npz.part*", "_model/*.json", "_model/geometry/*.npz", "_model/geometry/*.npz.part*", "_model/geometry/*.json"]
-"better_crf.editor" = ["*.js"]
+"better_crf.editor" = ["*.js", "*.json"]

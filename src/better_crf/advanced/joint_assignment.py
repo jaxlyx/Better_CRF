@@ -45,6 +45,8 @@ class AssignmentProblem:
         self.edge_index[self.edges[:, 0], self.edges[:, 1]] = np.arange(len(self.edges))
         self.edge_index[self.edges[:, 1], self.edges[:, 0]] = np.arange(len(self.edges))
         self.free = np.flatnonzero(self.allowed.sum(axis=1) > 1)
+        self.move_backend = "cpu"
+        self._candidate_rows = {}
 
     @classmethod
     def from_engine(cls, engine, *, symmetry_atol=3e-5, chunk=64):
@@ -79,6 +81,7 @@ class AssignmentProblem:
             max_reverse_discrepancy=asymmetry,
             symmetry_atol=symmetry_atol, undirected_factor_count=1,
             canonical_factor="mean of reciprocal transposes; float32 roundoff only")
+        problem.move_backend = str(engine.device)
         return problem
 
     def indices(self, names):
@@ -145,6 +148,10 @@ class AssignmentProblem:
         if rows.shape != states.shape or rows.ndim != 2:
             raise ValueError("Expected one row/state vector per proposed move.")
         values = self.fields(y) if fields is None else fields
+        from .move_acceleration import accelerated_gains
+        accelerated = accelerated_gains(self, y, rows, states, values)
+        if accelerated is not None:
+            return accelerated
         old = y[rows]
         gain = (values[rows, states]-values[rows, old]).sum(axis=1)
         for a in range(rows.shape[1]):
@@ -157,6 +164,14 @@ class AssignmentProblem:
                     + self.pair_values(i, j, old[:, a], old[:, b]))
         gain[~self.allowed[rows, states].all(axis=1)] = -np.inf
         return gain
+
+    def candidate_rows(self, size):
+        """Reuse the same complete lexicographic pair/triple neighborhoods."""
+        if size not in self._candidate_rows:
+            rows = np.asarray(list(itertools.combinations(self.free, size)), int).reshape(-1, size)
+            rows.flags.writeable = False
+            self._candidate_rows[size] = rows
+        return self._candidate_rows[size]
 
 
 def local_improvement(problem, initial, *, max_moves=200, tolerance=1e-6,
@@ -172,8 +187,8 @@ def local_improvement(problem, initial, *, max_moves=200, tolerance=1e-6,
     before = problem.score(y)
     fields = problem.fields(y)
     free = problem.free
-    pairs = np.asarray(list(itertools.combinations(free, 2)), int).reshape(-1, 2)
-    triples = np.asarray(list(itertools.combinations(free, 3)), int).reshape(-1, 3) \
+    pairs = problem.candidate_rows(2)
+    triples = problem.candidate_rows(3) \
         if triple_cycles else np.empty((0, 3), int)
     trace, stationary = [], False
     value = before

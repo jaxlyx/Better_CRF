@@ -1,10 +1,10 @@
 """Versioned user inference, portable annotation export and blind pose handling."""
 from __future__ import annotations
-from dataclasses import asdict,replace
+from dataclasses import asdict
 from pathlib import Path
 import numpy as np,pandas as pd
 from ..data import load_query,read_json,write_json,sha256
-from .engine import Config21,load,solve,feature_inputs
+from .engine import Config21,load,solve
 
 
 def compatibility_geometry(resource):
@@ -63,6 +63,7 @@ def export(result,query,folder,resource_folder,config,*,pose_info=None,input_fil
     np.savez_compressed(folder/'confidence_features.npz',**result['confidence_features'])
     save=dict(version='2.1',input_file=str(input_file) if input_file else None,resource_folder=str(resource_folder),
         config=asdict(config),diagnostics=result['diagnostics'],pose_hypotheses=pose_info,
+        preprocessing=result.get('preprocessing'),
         calibration_status=calibration_status,
         prediction_is_ground_truth=False,coordinate_order=['AP','DV','LR'],
         resource_metadata_sha256=sha256(Path(resource_folder)/'metadata.json'))
@@ -80,7 +81,8 @@ def json_compatible(value):
 
 
 def predict_file(input_file,resource_folder,output_folder,*,file_type='auto',anchors=None,
-                 activity_file=None,config=None,coordinate_frame=None,registration='auto'):
+                 activity_file=None,config=None,coordinate_frame=None,registration='auto',
+                 scale_normalization='rms'):
     resource_folder=Path(resource_folder);res=load(resource_folder)
     cfg=config or Config21(**read_json(resource_folder/'config.json'))
     if isinstance(cfg,dict):cfg=Config21(**cfg)
@@ -88,22 +90,13 @@ def predict_file(input_file,resource_folder,output_folder,*,file_type='auto',anc
     query=load_query(input_file,file_type=file_type,anchors=anchors,activity_file=activity_file,
                      coordinate_frame=coordinate_frame)
     folder=Path(output_folder);folder.mkdir(parents=True,exist_ok=True)
-    pose_info=None
-    if query.coordinate_frame=='native' and (registration=='blind' or (registration=='auto' and len(query.anchors)<4)):
-        if query.anchors:raise ValueError('A partially anchored native query needs at least four noncoplanar declared anchors.')
-        from ..geometry import registration_poses
-        poses=registration_poses(query.xyz,res['positions']['position_mean'])
-        f=feature_inputs(query,res);results=[]
-        for pose in poses:
-            q=replace(query,xyz=pose['xyz'],coordinate_frame='AP_DV_LR')
-            results.append(solve(res,q,cfg,features=f))
-        values=[r['diagnostics'].get('final_augmented_score',r['diagnostics']['final_score_parts']['total']) for r in results]
-        chosen=int(np.argmax(values));result=results[chosen]
-        pose_info=dict(selected=chosen,joint_scores=values,orientation_verified=False,
-                       method='fixed blind rigid candidates selected by model score; no scale fit')
+    from ..preprocessing import infer_query,save_preprocessing
+    result,prepared,alternatives=infer_query(res,query,cfg,registration=registration,
+                                            scale_normalization=scale_normalization,solver=solve)
+    pose_info=result.get('pose_hypotheses')
+    if alternatives:
         np.savez_compressed(folder/'pose_hypotheses.npz',
-            **{f'pose_{i}_xyz':r['xyz'] for i,r in enumerate(results)},
-            **{f'pose_{i}_prediction':r['prediction'] for i,r in enumerate(results)})
-    else:
-        result=solve(res,query,cfg)
-    return export(result,query,folder,resource_folder,cfg,pose_info=pose_info,input_file=input_file)
+            **{f'pose_{i}_xyz':r['xyz'] for i,r in enumerate(alternatives)},
+            **{f'pose_{i}_prediction':r['prediction'] for i,r in enumerate(alternatives)})
+    save_preprocessing(folder,query,prepared,res['positions']['position_mean'])
+    return export(result,prepared,folder,resource_folder,cfg,pose_info=pose_info,input_file=input_file)

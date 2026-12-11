@@ -38,6 +38,11 @@ class AnnotationRun:
         self.saved = self.server.session.save("annotations.json")
         return self.saved
 
+    def export_html(self, path=None):
+        """Save annotations and an independent three-dimensional/activity HTML."""
+        from .editor.export import export_annotation_html
+        return export_annotation_html(self, path)
+
     def close(self):
         """Stop only this run's local server."""
         self.server.shutdown()
@@ -46,7 +51,8 @@ class AnnotationRun:
 
 def run_annotation(input_file, output_folder, *, file_type="auto", display_activity=None,
                    activity_file=None, anchors=None, coordinate_frame=None,
-                   registration="auto", resource=None, config=None, port=0, resume=True):
+                   registration="auto", scale_normalization="rms",
+                   resource=None, config=None, port=0, resume=True):
     """Infer once, save CSV/JSON/NPZ, and start the ratio/behavior annotation site.
 
     Input formats follow the Query interface protocol. Session-H5 recordings
@@ -70,7 +76,8 @@ def run_annotation(input_file, output_folder, *, file_type="auto", display_activ
     server = model.edit(
         source, output, port=port, display_activity=display_activity,
         file_type=kind, activity_file=activity_file, anchors=anchors,
-        coordinate_frame=coordinate_frame, registration=registration)
+        coordinate_frame=coordinate_frame, registration=registration,
+        scale_normalization=scale_normalization)
     try:
         if saved_path.exists():
             # Signature checks protect existing edits from another input/model.
@@ -102,6 +109,7 @@ def run_annotation(input_file, output_folder, *, file_type="auto", display_activ
             file_type=kind, url=url, editor_html=html_path.name,
             csv=Path(saved["csv"]).name, session=Path(saved["path"]).name,
             query=Path(saved["query"]).name,
+            preprocessing="preprocessing.json", scale_normalization=scale_normalization,
             website_requires_running_kernel=True, saved_session_resumable=True)
         (output / "annotation_run.json").write_text(
             json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

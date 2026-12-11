@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .advanced.engine import Config21, feature_inputs, load, solve
+from .advanced.engine import Config21, load, solve
 from .data import Query, default_resource_folder, read_json
 
 
@@ -44,11 +44,9 @@ class Model:
         other.config = replace(self.config, **overrides).validate()
         return other
 
-    def predict(self, query: Query, *, registration="auto"):
+    def predict(self, query: Query, *, registration="auto", scale_normalization="rms"):
         if not isinstance(query, Query):
             raise TypeError("predict expects a Query; use load_query for a file.")
-        if registration not in {"auto", "anchors", "blind"}:
-            raise ValueError("registration must be auto, anchors or blind.")
         q = query.validate()
         # Sparse higher-order observation banks are deliberately not deployment
         # data. External resource directories may supply them.
@@ -60,24 +58,9 @@ class Model:
         for name in required:
             if not (self.resource_folder / name).is_file():
                 raise ValueError(f"This optional branch requires {name} in an external resource directory.")
-        blind = q.coordinate_frame == "native" and (
-            registration == "blind" or (registration == "auto" and len(q.anchors) < 4))
-        if blind:
-            if q.anchors:
-                raise ValueError("A partially anchored native query needs four noncoplanar anchors.")
-            from .geometry import registration_poses
-            poses = registration_poses(q.xyz, self.priors["positions"]["position_mean"])
-            features = feature_inputs(q, self.priors)
-            results = [solve(self.priors, replace(q, xyz=p["xyz"], coordinate_frame="AP_DV_LR"),
-                             self.config, features=features) for p in poses]
-            scores = [r["diagnostics"].get("final_augmented_score",
-                      r["diagnostics"]["final_score_parts"]["total"]) for r in results]
-            chosen = int(np.argmax(scores))
-            result = results[chosen]
-            result["pose_hypotheses"] = dict(selected=chosen, joint_scores=scores,
-                orientation_verified=False, method="blind rigid hypotheses; no scale fit")
-        else:
-            result = solve(self.priors, q, self.config)
+        from .preprocessing import infer_query
+        result, _, _ = infer_query(self.priors, q, self.config, registration=registration,
+                                   scale_normalization=scale_normalization, solver=solve)
         result["score"] = result["confidence_features"]["normalised_full_score_margin"]
         result["confidence"] = np.full(len(q.xyz), np.nan)
         return result
@@ -97,8 +80,9 @@ class Model:
         return start_background(session, port=port, display_activity=display_activity)
 
 
-def annotate(query, *, resource=None, config=None, registration="auto"):
-    return Model(resource, config).predict(query, registration=registration)
+def annotate(query, *, resource=None, config=None, registration="auto", scale_normalization="rms"):
+    return Model(resource, config).predict(query, registration=registration,
+                                          scale_normalization=scale_normalization)
 
 
 def start_editor(input_file, output_folder, *, resource=None, config=None, **kwargs):

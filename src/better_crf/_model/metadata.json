@@ -1,6 +1,6 @@
 {
   "version": "2.1",
-  "package_version": "2.1.1",
+  "package_version": "2.2.0",
   "backend": "advanced21",
   "source_release": "CRF_V1 2.1 / selected 2026-11-18",
   "source_config_sha256": "9eaed4e2850091da42df5d12e3b6911bc682c4ccc289307b73c2aa76527162c4",
@@ -21,13 +21,13 @@
   "runtime_template_storage": "The original activity scorer converts location/scale fields to torch.float32. These are stored in that same effective precision; support shrinkage keeps float64.",
   "resource_layout": "Large NPZ resources use lossless contiguous parts with SHA256 manifests. Loading reconstructs identical NPZ bytes in memory.",
   "checksums": {
-    "config.json": "9eaed4e2850091da42df5d12e3b6911bc682c4ccc289307b73c2aa76527162c4",
+    "config.json": "7fd82534164d25c081e002747466bed66b9fd628cfbcd737da2e10c4bf7fd084",
     "continuous_templates.npz": "d8a3648f6aa0ffd6541f15a10c893a5b903a66cf5def2e538fbc266382d2d73c",
-    "feature_settings.json": "749ac841c56b71300119f49b536680a8b410953bd28974197d5a279a141a90f1",
+    "feature_settings.json": "cb2f3cbed4ed36e6e3f858a1999e51728bc1ff8a9526abe83adf6481ebcaf4b0",
     "geometry/pairwise_priors.npz.part000": "18410afb86e2566b692d84197ea3be1b0248d903c02b8bf84495170dd0867262",
     "geometry/pairwise_priors.npz.part001": "531eee19d2259de02a9227cdbb158c33480771661399f5f522112d371cb14b04",
     "geometry/pairwise_priors.npz.part002": "b1bb28c20f80e795a193e9ad24d070afe5025f42e980bba3217994a3752954cf",
-    "geometry/pairwise_priors.npz.parts.json": "71862bd606e02cf5d9c252fa8d55a2ad4b25b32b161a4c56df271e902c8e30d2",
+    "geometry/pairwise_priors.npz.parts.json": "66628c2950fde3f18ce7f48c354bb809115583a45c18ded8e9e7dcaf93d8a11d",
     "geometry/position_priors.npz": "075b4ecc3b65e22a049e0c88e7bad283271c524f867d376485ccfa464317e6bb",
     "pair_templates.npz.part000": "b9c87fd8547f33d277028dbe13791643c95a809e61ef2bd225e82b4b13375505",
     "pair_templates.npz.part001": "90e7fd1b68115798b9d5c6d228635c91503f0185b6b63e25690a3d7031fdc421",
@@ -36,9 +36,9 @@
     "pair_templates.npz.part004": "6a4b9af7f5f87d8ecc48e95396513f0f4f493c74f433e903201a8379d32d7224",
     "pair_templates.npz.part005": "50db216d71dbdf4083e630f741f122e13e45fbf4cb556daa4a3ebf36012bef2b",
     "pair_templates.npz.part006": "a8dc026cb78a109802e271fbfefe4442f10410289b5696c22bdfc10c351a44b9",
-    "pair_templates.npz.parts.json": "eeb4c467193fe7ecd986e2b613918f7d6ce18343e2013c4f569c11cf5e6856ef",
-    "performance.json": "a84ca9c7b1411d4c9951acc9f07cf9eeadf4fc49a36b4e9e9a8aa426116ca5eb",
-    "geometry/metadata.json": "c70ac41cc5fd3a9bfe5e9498ff15ce1677e4b999ae768f3ce7800fdc108a6c2f"
+    "pair_templates.npz.parts.json": "4cfa54bd1596ff51ba5134bb8564bb241efc89817c580c376e0dc2fa5065b7f0",
+    "performance.json": "0ac84a2ae00c7e6c18870658ae7181ef7bb924b38da3446bfaba18fdf7a0e245",
+    "geometry/metadata.json": "40e946bdc525b1e36f9e69bfdbfcfe0b30c2050699d2756c6e1cc7c5af96c5d0"
   },
-  "signature": "c8edc01b453d963fa2bcac186291bd2b56f19e302518f86f823aa743d82febbc"
+  "signature": "c433c4c6f8690d695a91c9130b122a24a8047bcd9146ee62708942c1fe0686b6"
 }

@@ -2,7 +2,7 @@
 
 This deployment snapshot comes from jaxlyx's CRF_V1 release 2.1, with the
 configuration selected on November 18, 2026 and the ratio/behavior annotation
-editor added that day. The distribution version is 2.1.1; the mathematical
+editor added that day. The distribution version is 2.2.0; the mathematical
 model remains CRF 2.1.
 
 The fitted anatomy contains 191 head-neuron identities from the curated

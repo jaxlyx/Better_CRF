@@ -9,7 +9,7 @@ from .api import Config, Model, annotate, default_config, start_editor
 from .data import Query, default_resource_folder, load_query, save_query
 from .workflow import AnnotationRun, run_annotation
 
-__version__ = "2.1.1"
+__version__ = "2.2.0"
 __all__ = ["Config", "Model", "Query", "annotate", "default_config", "load_query",
            "save_query", "default_resource_folder", "start_editor", "AnnotationRun",
            "run_annotation"]

@@ -13,7 +13,7 @@ MODEL = ROOT / "src/better_crf/_model"
 PATTERNS = {
     "pyproject.toml": r'(?m)^(version\s*=\s*")[^"]+("\s*)$',
     "src/better_crf/__init__.py": r'(?m)^(__version__\s*=\s*")[^"]+("\s*)$',
-    "README.md": r'(deployment package \*\*)[^*]+(\*\*)',
+    "README.md": r'(软件发行版本：\*\*)[^*]+(\*\*)',
     "NOTICE.md": r'(The distribution version is )[^;]+(;)',
     "info/INTERFACE_PROTOCOL.md": r'(?m)^(Package )[^;]+(;)',
 }

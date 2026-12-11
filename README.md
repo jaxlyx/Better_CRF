@@ -4,9 +4,6 @@ A portable **C. elegans head-neuron identity model**: geometry, locomotion
 coupling, within-animal activity relationships, and a local manual annotation
 editor. Model **2.1**, deployment package **2.1.1**.
 
-本仓库仅保留推理核心、当前最优参数、拟合先验、交互界面、接口协议、两个核心检验 Notebook 和一个数据标注入口。
-原始成像、活动记录、个人标注、训练观测库及历史实验输出均不随包发布。
-
 ## Install
 
 Python 3.11 or later; CPU or an appropriate PyTorch CUDA installation.

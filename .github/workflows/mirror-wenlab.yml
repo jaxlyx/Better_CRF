@@ -1,0 +1,55 @@
+name: Mirror to Wenlab
+
+on:
+  push:
+  create:
+  delete:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-to-wenlab
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    if: github.repository == 'jaxlyx/Better_CRF' && vars.WENLAB_MIRROR_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Synchronize branches and tags
+        shell: bash
+        env:
+          MIRROR_SSH_KEY: ${{ secrets.WENLAB_MIRROR_SSH_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ -z "$MIRROR_SSH_KEY" ]; then
+            echo "Repository secret WENLAB_MIRROR_SSH_KEY is required." >&2
+            exit 1
+          fi
+          umask 077
+          key_file="$RUNNER_TEMP/wenlab-mirror-key"
+          known_hosts="$RUNNER_TEMP/wenlab-mirror-known-hosts"
+          printf '%s\n' "$MIRROR_SSH_KEY" > "$key_file"
+          python3 - <<'PY' > "$known_hosts"
+          import json
+          import os
+          import urllib.request
+
+          request = urllib.request.Request(
+              "https://api.github.com/meta",
+              headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                       "User-Agent": "Better-CRF-mirror"},
+          )
+          with urllib.request.urlopen(request, timeout=30) as response:
+              for key in json.load(response)["ssh_keys"]:
+                  print("github.com " + key)
+          PY
+          export GIT_SSH_COMMAND="ssh -i \"$key_file\" -o IdentitiesOnly=yes -o UserKnownHostsFile=\"$known_hosts\" -o StrictHostKeyChecking=yes"
+          git clone --mirror https://github.com/jaxlyx/Better_CRF.git mirror.git
+          git -C mirror.git remote add wenlab git@github.com:Wenlab/Better_CRF.git
+          git -C mirror.git push --atomic --prune wenlab \
+            '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'

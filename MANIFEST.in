@@ -1,7 +1,7 @@
 include README.md NOTICE.md CHANGELOG.md RELEASE.md .gitattributes
 recursive-include info *.md
 recursive-include demo *.py *.ipynb
-recursive-include scripts *.py
+recursive-include scripts *.py *.ps1
 recursive-include tests *.py *.js
 prune outputs
 prune output

@@ -242,3 +242,12 @@ python scripts/release_version.py 2.2.1
 ```
 
 版本采用 `主版本.次版本.修订号`，Git 标签采用 `v2.2.0` 形式。保留已发布标签，通过新版本记录后续变化。完整流程与命令见[发布指南](RELEASE.md)。
+
+## Wenlab 组织镜像
+
+个人主库 [jaxlyx/Better_CRF](https://github.com/jaxlyx/Better_CRF) 向组织镜像
+[Wenlab/Better_CRF](https://github.com/Wenlab/Better_CRF) 单向同步全部分支和版本标签。
+继续在个人主库开发、提交和发布；推送后由 GitHub Actions 更新组织镜像。
+也可以使用脚本手动补同步。
+镜像按主库覆盖和删除对应引用，组织镜像用于查看、克隆和备份，不独立开发。
+配置、手动补同步与验证方法见[镜像同步说明](info/MIRROR_SYNC.md)。
